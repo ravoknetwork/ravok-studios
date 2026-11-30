@@ -225,7 +225,6 @@
             <a onclick="abrirAba('aba-afazeres', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-list-check"></i> Afazeres (Kanban)</a>
             <a onclick="abrirAba('aba-ideias', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-lightbulb"></i> Painel de Ideias</a>
             <a onclick="abrirAba('aba-lore', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-book-journal-whills"></i> Lore & História</a>
-            <a onclick="abrirAba('aba-progresso', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-chart-line"></i> Progresso do Servidor</a>
             <a onclick="abrirAba('aba-cargos', this); carregarDadosDiscord();" class="nav-item"><i class="fa-solid fa-user-shield"></i> Cargos & Equipe</a>
             <a onclick="abrirAba('aba-config', this)" class="nav-item"><i class="fa-solid fa-gear"></i> Configurações</a>
             <a onclick="abrirAba('aba-staff', this); carregarUsuarios();" class="nav-item"><i class="fa-solid fa-users-gear"></i> Acessos Painel</a>
@@ -260,9 +259,9 @@
                     <div class="stat-sub" id="st-canais-cargos">0 Canais • 0 Cargos</div>
                 </div>
                 <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-rocket text-cyan"></i> Progresso do Jogo</div>
-                    <div class="stat-value" id="st-progresso">0%</div>
-                    <div class="stat-sub" id="st-versao">v0.1.0-ALPHA</div>
+                    <div class="card-title"><i class="fa-solid fa-cubes text-cyan"></i> Rede Ravok</div>
+                    <div class="stat-value" id="st-versao">1.21.x</div>
+                    <div class="stat-sub">100% Minecraft • Loja /resgatar</div>
                 </div>
                 <div class="card">
                     <div class="card-title"><i class="fa-solid fa-list-check text-cyan"></i> Produção Dev</div>
@@ -278,50 +277,44 @@
                     Construtor Automático do Servidor Discord — RAVOK STUDIOS (1-Clique)
                 </div>
                 <div class="card-desc">
-                    Assim que o bot <strong>RAVOK</strong> entra no servidor (ou quando você clica no botão abaixo), ele cria automaticamente <strong>todos os 15 cargos hierárquicos</strong>, <strong>todas as categorias e canais do seu modelo</strong> + a categoria privada <strong>— Estúdio & Dev</strong> e já envia todos os painéis com botões e modais!
+                    Assim que o bot <strong>RAVOK</strong> entra no servidor (ou quando você clica no botão abaixo), ele cria automaticamente <strong>todos os cargos hierárquicos</strong>, <strong>todas as categorias estilizadas da Rede Ravok</strong> + a categoria privada <strong>══════════ Staff ══════════</strong> (com salas de voz próprias) e já envia todos os painéis com banners, botões e modais!
                 </div>
 
                 <div class="tree-grid">
                     <div class="tree-cat">
                         <strong>📌 Topo (Recepção)</strong>
-                        <div>👋｜introdução</div>
-                        <div>📩｜ajuda</div>
+                        <div>🎉｜𝗯𝗼𝗮𝘀-𝘃𝗶𝗻𝗱𝗮𝘀</div>
+                        <div>👋｜𝗶𝗻𝘁𝗿𝗼𝗱𝘂𝗰̧𝗮̃𝗼</div>
+                        <div>📩｜𝗮𝗷𝘂𝗱𝗮</div>
                     </div>
                     <div class="tree-cat">
-                        <strong>════════ Ravok Studios ════════</strong>
-                        <div>📯｜anúncios</div>
-                        <div>👀｜spoilers</div>
-                        <div>🖥️｜status (Status Minecraft Live)</div>
-                        <div>🏹｜eventos</div>
-                        <div>🗓️｜atualizações</div>
+                        <strong>════════ 𝗥𝗮𝘃𝗼𝗸 𝗦𝘁𝘂𝗱𝗶𝗼𝘀 ════════</strong>
+                        <div>📯｜𝗮𝗻𝘂́𝗻𝗰𝗶𝗼𝘀 • 👀｜𝘀𝗽𝗼𝗶𝗹𝗲𝗿𝘀</div>
+                        <div>🖥️｜𝘀𝘁𝗮𝘁𝘂𝘀 (Status Minecraft Live)</div>
+                        <div>🏹｜𝗲𝘃𝗲𝗻𝘁𝗼𝘀 • 🗓️｜𝗮𝘁𝘂𝗮𝗹𝗶𝘇𝗮𝗰̧𝗼̃𝗲𝘀</div>
                     </div>
                     <div class="tree-cat">
-                        <strong>═════════ Comunidade ═════════</strong>
-                        <div>💬｜chat</div>
-                        <div>✨｜vips</div>
-                        <div>📷｜mídia</div>
-                        <div>❓｜dúvidas</div>
+                        <strong>═════════ 𝗖𝗼𝗺𝘂𝗻𝗶𝗱𝗮𝗱𝗲 ═════════</strong>
+                        <div>💬｜𝗰𝗵𝗮𝘁 • 🎵｜𝗺𝘂́𝘀𝗶𝗰𝗮 (Jockie)</div>
+                        <div>✨｜𝘃𝗶𝗽𝘀 • 📷｜𝗺𝗶́𝗱𝗶𝗮 • ❓｜𝗱𝘂́𝘃𝗶𝗱𝗮𝘀</div>
                     </div>
                     <div class="tree-cat">
-                        <strong>═══════════ Portal & Atividade ═══════════</strong>
-                        <div>🐛｜bugs | 💡｜sugestões</div>
-                        <div>📋｜formulários</div>
-                        <div>🔄｜staff-log | 📝｜enquetes | 🎁｜sorteios</div>
+                        <strong>═══════════ 𝗣𝗼𝗿𝘁𝗮𝗹 & 𝗔𝘁𝗶𝘃𝗶𝗱𝗮𝗱𝗲 ═══════════</strong>
+                        <div>🐛｜𝗯𝘂𝗴𝘀 • 💡｜𝘀𝘂𝗴𝗲𝘀𝘁𝗼̃𝗲𝘀</div>
+                        <div>📋｜𝗳𝗼𝗿𝗺𝘂𝗹𝗮́𝗿𝗶𝗼𝘀 • 🔄｜𝘀𝘁𝗮𝗳𝗳-𝗹𝗼𝗴</div>
+                        <div>📝｜𝗲𝗻𝗾𝘂𝗲𝘁𝗲𝘀 • 🎁｜𝘀𝗼𝗿𝘁𝗲𝗶𝗼𝘀</div>
                     </div>
                     <div class="tree-cat">
-                        <strong>══════════ Partners & Voz ══════════</strong>
-                        <div>🗂️｜informações | 🎬｜divulgação | 🤝｜parcerias</div>
-                        <div>🎮｜Jogando #1 e #2 (00/15)</div>
-                        <div>💬｜Sala Comunidade #1 | ✨｜Sala de VIPs #1</div>
-                        <div>💻｜Estúdio Roblox #1 | 😴｜Sala de Ausentes</div>
+                        <strong>══════════ 𝗣𝗮𝗿𝘁𝗻𝗲𝗿𝘀 & 𝗩𝗼𝘇 ══════════</strong>
+                        <div>🗂️｜𝗶𝗻𝗳𝗼𝗿𝗺𝗮𝗰̧𝗼̃𝗲𝘀 • 🎬｜𝗱𝗶𝘃𝘂𝗹𝗴𝗮𝗰̧𝗮̃𝗼 • 🤝｜𝗽𝗮𝗿𝗰𝗲𝗿𝗶𝗮𝘀</div>
+                        <div>🎮｜𝗝𝗼𝗴𝗮𝗻𝗱𝗼 #𝟭 e #𝟮 • 💬｜𝗦𝗮𝗹𝗮 𝗖𝗼𝗺𝘂𝗻𝗶𝗱𝗮𝗱𝗲 #𝟭</div>
+                        <div>✨｜𝗦𝗮𝗹𝗮 𝗱𝗲 𝗩𝗜𝗣𝘀 #𝟭 • 😴｜𝗦𝗮𝗹𝗮 𝗱𝗲 𝗔𝘂𝘀𝗲𝗻𝘁𝗲𝘀</div>
                     </div>
                     <div class="tree-cat" style="border-color: var(--accent-cyan);">
-                        <strong>════════ Estúdio & Dev ════════</strong>
-                        <div>🎛️｜painel-dev (Todos os Modais)</div>
-                        <div>💡｜ideias-dev | 📖｜lore-do-jogo</div>
-                        <div>✅｜afazeres (Quadro Kanban)</div>
-                        <div>📊｜progresso | 🎭｜cargos-equipe</div>
-                        <div>💬｜chat-equipe | 📦｜assets-studio</div>
+                        <strong>══════════ 𝗦𝘁𝗮𝗳𝗳 ══════════</strong>
+                        <div>🎛️｜𝗽𝗮𝗶𝗻𝗲𝗹-𝗱𝗲𝘃 • 💡｜𝗶𝗱𝗲𝗶𝗮𝘀-𝗱𝗲𝘃 • 📖｜𝗹𝗼𝗿𝗲-𝗱𝗼-𝗷𝗼𝗴𝗼</div>
+                        <div>✅｜𝗮𝗳𝗮𝘇𝗲𝗿𝗲𝘀 • 🎭｜𝗰𝗮𝗿𝗴𝗼𝘀-𝗲𝗾𝘂𝗶𝗽𝗲 • 💬｜𝗰𝗵𝗮𝘁-𝗲𝗾𝘂𝗶𝗽𝗲 • 📦｜𝗮𝘀𝘀𝗲𝘁𝘀-𝘀𝘁𝘂𝗱𝗶𝗼</div>
+                        <div>💻｜𝗘𝘀𝘁𝘂́𝗱𝗶𝗼 𝗠𝗶𝗻𝗲𝗰𝗿𝗮𝗳𝘁 #𝟭 • 🏗️｜𝗖𝗼𝗻𝘀𝘁𝗿𝘂𝗰̧𝗮̃𝗼 • 🧊｜𝗠𝗼𝗱𝗲𝗹𝗮𝗴𝗲𝗺 • 🎙️｜𝗥𝗲𝘂𝗻𝗶𝗮̃𝗼 𝗗𝗲𝘃</div>
                     </div>
                 </div>
 
@@ -516,8 +509,7 @@
                     <div class="form-group" style="flex: 1;"><label>Qual Painel / Modal Postar?</label>
                         <select id="sys-tipo" class="select-dark" onchange="mudouSistemaOficial()">
                             <option value="central_dev">🎛️ Central Dev (Todos os Modais da Equipe)</option>
-                            <option value="progresso_dev">📊 Painel de Progresso do Jogo (Barras %)</option>
-                            <option value="cargos_dev">🎭 Seletor de Cargos da Equipe Dev (Roblox Studio)</option>
+                            <option value="cargos_dev">🎭 Seletor de Cargos da Equipe Dev (Minecraft)</option>
                             <option value="ticket">📩 Central de Ajuda & Tickets</option>
                             <option value="recrutamento">📋 Formulário de Recrutamento (Dev & Staff)</option>
                             <option value="bugs">🐛 Portal de Reportar Bugs (Modal QA)</option>
@@ -833,7 +825,7 @@
                     document.getElementById('st-bot-nome').innerText = data.bot_nome;
                     document.getElementById('st-membros').innerText = `${data.membros_total} Membros`;
                     document.getElementById('st-canais-cargos').innerText = `${data.canais_total} Canais • ${data.cargos_total} Cargos`;
-                    document.getElementById('st-progresso').innerText = `${data.progresso_geral}%`;
+                    if (document.getElementById('st-progresso')) document.getElementById('st-progresso').innerText = `${data.progresso_geral || 0}%`;
                     document.getElementById('st-versao').innerText = data.versao_jogo;
                     document.getElementById('st-tasks').innerText = `${data.tasks_concluidas} / ${data.tasks_concluidas + data.tasks_pendentes}`;
                     document.getElementById('st-ideias-lore').innerText = `${data.ideias_total} Ideias • ${data.lore_total} Lores`;
