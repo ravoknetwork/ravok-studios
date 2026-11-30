@@ -3,147 +3,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAVOK PORTAL — Sugestões & Comunidade</title>
+    <title>Ravok Portal — Sugestões & Comunidade | RAVOK STUDIOS</title>
     <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/assets/ravok-theme.css">
     <style>
-        :root {
-            --bg-main: #060911;
-            --bg-card: #0b1224;
-            --accent-gold: #f5c542;
-            --accent-gold-light: #ffe9a0;
-            --accent-cyan: #00d2ff;
-            --text-main: #f4f6fc;
-            --text-muted: #9aa7c2;
-            --border-subtle: rgba(245, 197, 66, 0.14);
-            --border-gold: rgba(245, 197, 66, 0.42);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            background-image:
-                radial-gradient(circle at 20% 0%, rgba(18, 58, 143, 0.28), transparent 45%),
-                radial-gradient(circle at 80% 10%, rgba(0, 210, 255, 0.12), transparent 40%);
-            min-height: 100vh;
-        }
-        header {
-            position: sticky; top: 0; z-index: 100;
-            background: rgba(6, 9, 17, 0.9); backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .nav-container {
-            max-width: 1280px; margin: 0 auto; padding: 14px 28px;
-            display: flex; justify-content: space-between; align-items: center; gap: 16px;
-        }
-        .brand { display: flex; align-items: center; gap: 12px; font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.2rem; color: var(--text-main); text-decoration: none; }
-        .brand span { color: var(--accent-gold); }
-        .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: 0.2s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold-light); }
-        .btn-nav {
-            background: linear-gradient(135deg, var(--accent-gold), #d99b1c);
-            color: #060911 !important; padding: 9px 18px; border-radius: 10px; font-weight: 800 !important;
+        .portal-wrap {
+            padding: 36px 0 40px;
         }
 
-        .container { max-width: 1200px; margin: 0 auto; padding: 42px 24px 80px; }
-        .hero-portal {
-            text-align: center; margin-bottom: 38px;
-        }
-        .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; background: rgba(0,210,255,0.12); border: 1px solid rgba(0,210,255,0.35); color: var(--accent-cyan); font-size: 0.78rem; font-weight: 800; margin-bottom: 14px; }
-        .hero-portal h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; margin-bottom: 10px; }
-        .hero-portal h1 span { color: var(--accent-gold); }
-        .hero-portal p { color: var(--text-muted); max-width: 680px; margin: 0 auto; line-height: 1.6; }
-
-        .portal-layout { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
-        @media (max-width: 900px) { .portal-layout { grid-template-columns: 1fr; } }
-
-        .card {
-            background: linear-gradient(155deg, #0d162e 0%, #080d1b 100%);
-            border: 1px solid var(--border-gold); border-radius: 18px; padding: 24px;
-        }
-        .card h3 { font-size: 1.15rem; color: var(--accent-gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
-        .input-dark, .select-dark, .textarea-dark {
-            width: 100%; background: rgba(6,9,17,0.85); border: 1px solid var(--border-subtle); color: #fff;
-            padding: 11px 13px; border-radius: 10px; font-size: 0.9rem; outline: none;
-        }
-        .input-dark:focus, .textarea-dark:focus { border-color: var(--accent-cyan); }
-        .textarea-dark { min-height: 105px; resize: vertical; }
-        .btn-gold {
-            width: 100%; border: none; border-radius: 10px; padding: 12px; font-weight: 800; cursor: pointer;
-            background: linear-gradient(135deg, var(--accent-gold), #d99b1c); color: #060911; font-size: 0.92rem;
+        /* HERO */
+        .portal-hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+            padding: 34px 36px;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(0, 210, 255, 0.16), transparent 50%),
+                radial-gradient(circle at 12% 88%, rgba(245, 197, 66, 0.11), transparent 45%),
+                linear-gradient(145deg, rgba(14, 22, 44, 0.94) 0%, rgba(7, 11, 22, 0.98) 100%);
+            border: 1px solid var(--border-cyan);
+            box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 30px;
         }
 
-        .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-        .f-btn {
-            background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-muted);
-            padding: 8px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        .portal-hero h1 {
+            font-family: 'Oxanium', sans-serif;
+            font-size: clamp(1.9rem, 4vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 12px 0 10px;
         }
-        .f-btn.active, .f-btn:hover { background: rgba(245,197,66,0.16); border-color: var(--accent-gold); color: var(--accent-gold-light); }
 
+        .portal-hero h1 span {
+            background: linear-gradient(135deg, #fff3c4, #f5c542);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .portal-hero p {
+            color: var(--text-2);
+            max-width: 560px;
+            font-size: 0.94rem;
+        }
+
+        .portal-stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .p-stat {
+            min-width: 112px;
+            padding: 14px 18px;
+            border-radius: 15px;
+            background: rgba(5, 8, 16, 0.78);
+            border: 1px solid var(--border-1);
+            text-align: center;
+        }
+
+        .p-stat-val {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-1);
+            line-height: 1.1;
+        }
+
+        .p-stat-lbl {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-top: 4px;
+        }
+
+        /* MAIN LAYOUT */
+        .portal-layout {
+            display: grid;
+            grid-template-columns: 375px 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        @media (max-width: 940px) {
+            .portal-layout { grid-template-columns: 1fr; }
+        }
+
+        /* LEFT FORM CARD */
+        .submit-card {
+            position: sticky;
+            top: 86px;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(160deg, rgba(14, 22, 43, 0.92) 0%, rgba(7, 11, 22, 0.96) 100%);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card);
+        }
+
+        @media (max-width: 940px) {
+            .submit-card { position: static; }
+        }
+
+        .submit-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .submit-head img {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-gold);
+            image-rendering: pixelated;
+            background: #060911;
+        }
+
+        .submit-head h3 {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 1.15rem;
+            color: var(--gold-bright);
+        }
+
+        .submit-head span {
+            font-size: 0.74rem;
+            color: var(--text-3);
+            display: block;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-2);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .f-input, .f-select, .f-textarea {
+            width: 100%;
+            background: rgba(5, 8, 16, 0.88);
+            border: 1px solid var(--border-2);
+            color: var(--text-1);
+            padding: 11px 13px;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .f-input:focus, .f-select:focus, .f-textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.12);
+        }
+
+        .f-textarea {
+            min-height: 112px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        /* FEED TOOLBAR */
+        .feed-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .f-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-1);
+            color: var(--text-2);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .f-pill:hover {
+            color: var(--text-1);
+            border-color: var(--border-2);
+        }
+
+        .f-pill.active {
+            background: rgba(245, 197, 66, 0.16);
+            border-color: var(--gold);
+            color: var(--gold-bright);
+        }
+
+        .sort-select {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-1);
+            color: var(--text-2);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* SUGGESTION CARDS */
         .sug-card {
-            background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-gold);
-            border-radius: 14px; padding: 20px; margin-bottom: 14px;
+            display: grid;
+            grid-template-columns: 74px 1fr;
+            gap: 18px;
+            padding: 20px;
+            margin-bottom: 14px;
+            border-radius: 18px;
+            background: linear-gradient(160deg, rgba(13, 21, 41, 0.86) 0%, rgba(7, 11, 22, 0.95) 100%);
+            border: 1px solid var(--border-1);
+            transition: transform 0.2s, border-color 0.2s;
         }
-        .sug-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-        .badge { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,0.06); }
-        .badge-nova { background: rgba(0,210,255,0.15); color: var(--accent-cyan); }
-        .badge-analise { background: rgba(245,197,66,0.15); color: var(--accent-gold-light); }
-        .badge-aprovada { background: rgba(34,197,94,0.16); color: #4ade80; }
-        .sug-card h4 { font-size: 1.12rem; margin-bottom: 8px; color: #fff; }
-        .sug-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
-        .vote-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-        .vote-btns { display: flex; gap: 10px; }
-        .v-btn {
-            display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 9px;
-            background: rgba(255,255,255,0.05); border: 1px solid var(--border-subtle); color: #fff;
-            font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+
+        .sug-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-2);
         }
-        .v-btn:hover { border-color: var(--accent-gold); background: rgba(245,197,66,0.12); }
-        .v-btn img { width: 18px; height: 18px; image-rendering: pixelated; }
-        footer { border-top: 1px solid var(--border-subtle); padding: 34px 20px; text-align: center; color: var(--text-muted); font-size: 0.84rem; background: #04070d; }
+
+        @media (max-width: 540px) {
+            .sug-card { grid-template-columns: 1fr; gap: 14px; }
+            .vote-col { flex-direction: row !important; }
+        }
+
+        .vote-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .vote-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 9px 8px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--border-1);
+            color: var(--text-1);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .vote-btn img {
+            width: 18px;
+            height: 18px;
+            image-rendering: pixelated;
+        }
+
+        .vote-btn.up:hover {
+            background: rgba(34, 197, 94, 0.14);
+            border-color: var(--emerald);
+            color: #86efac;
+        }
+
+        .vote-btn.down:hover {
+            background: rgba(244, 63, 94, 0.14);
+            border-color: var(--rose);
+            color: #fda4af;
+        }
+
+        .sug-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .sug-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tag-id {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-2);
+        }
+
+        .tag-cat {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 210, 255, 0.22);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 99px;
+        }
+
+        .status-pill::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .st-nova { background: rgba(0, 210, 255, 0.14); color: var(--cyan); }
+        .st-analise { background: rgba(245, 197, 66, 0.15); color: var(--gold-bright); }
+        .st-aprovada { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+
+        .sug-title {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--text-1);
+            margin-bottom: 7px;
+        }
+
+        .sug-desc {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.62;
+            margin-bottom: 14px;
+        }
+
+        .sug-author {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.78rem;
+            color: var(--text-3);
+        }
+
+        .sug-author img {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            image-rendering: pixelated;
+        }
+
+        .sug-author strong {
+            color: var(--text-2);
+        }
     </style>
 </head>
 <body>
-    <header>
-        <div class="nav-container">
-            <a href="/" class="brand">
-                <img src="/assets/logo.jpg" alt="Ravok" style="width:40px; height:40px; border-radius:10px; border:1px solid var(--border-gold);">
-                RAVOK <span>PORTAL</span>
+    <div class="rvk-bg-glow"></div>
+    <div class="rvk-bg-grid"></div>
+
+    <header class="rvk-header">
+        <div class="rvk-nav">
+            <a href="/" class="rvk-brand">
+                <img src="/assets/logo.jpg" alt="Ravok Studios" class="rvk-brand-logo">
+                <div class="rvk-brand-text">
+                    <span class="rvk-brand-name">RAVOK <span>PORTAL</span></span>
+                    <span class="rvk-brand-sub">Sugestões • Comunidade</span>
+                </div>
             </a>
-            <nav class="nav-links">
-                <a href="/">Início</a>
-                <a href="/loja">Loja</a>
-                <a href="/portal" class="active">Portal</a>
-                <a href="/painel" class="btn-nav"><i class="fa-solid fa-sliders"></i> Painel Dev</a>
+
+            <nav class="rvk-nav-center">
+                <a href="/" class="rvk-nav-link"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="/loja" class="rvk-nav-link"><i class="fa-solid fa-bag-shopping"></i> Loja</a>
+                <a href="/portal" class="rvk-nav-link active"><i class="fa-solid fa-lightbulb"></i> Portal</a>
             </nav>
+
+            <div class="rvk-nav-right">
+                <a href="/painel" class="rvk-btn-staff"><i class="fa-solid fa-shield-halved"></i> Staff</a>
+            </div>
         </div>
     </header>
 
-    <div class="container">
-        <div class="hero-portal">
-            <div class="pill"><i class="fa-solid fa-lightbulb"></i> VOZ DA COMUNIDADE • SINCRONIZADO COM O DISCORD</div>
-            <h1>RAVOK <span>PORTAL</span></h1>
-            <p>Envie sugestões para o servidor de Minecraft, vote nas ideias de outros jogadores e acompanhe tudo o que está em análise ou aprovado pela equipe <strong>RAVOK STUDIOS</strong>.</p>
-        </div>
+    <main class="rvk-container portal-wrap">
+        <!-- HERO -->
+        <section class="portal-hero">
+            <div>
+                <div class="rvk-badge rvk-badge-cyan"><i class="fa-brands fa-discord"></i> Sincronizado com #💡｜𝘀𝘂𝗴𝗲𝘀𝘁𝗼̃𝗲𝘀</div>
+                <h1>VOZ DA <span>COMUNIDADE</span></h1>
+                <p>Envie ideias para o servidor de Minecraft, vote nas melhores propostas dos jogadores e acompanhe o que está sendo aprovado pela equipe <strong>RAVOK STUDIOS</strong>.</p>
+            </div>
+            <div class="portal-stats">
+                <div class="p-stat">
+                    <div class="p-stat-val" id="ps-total">0</div>
+                    <div class="p-stat-lbl">Sugestões</div>
+                </div>
+                <div class="p-stat">
+                    <div class="p-stat-val" style="color:var(--gold);" id="ps-analise">0</div>
+                    <div class="p-stat-lbl">Em Análise</div>
+                </div>
+                <div class="p-stat">
+                    <div class="p-stat-val" style="color:var(--emerald);" id="ps-aprovadas">0</div>
+                    <div class="p-stat-lbl">Aprovadas</div>
+                </div>
+            </div>
+        </section>
 
+        <!-- LAYOUT -->
         <div class="portal-layout">
-            <div class="card">
-                <h3><i class="fa-solid fa-paper-plane"></i> Enviar Nova Sugestão</h3>
-                <div class="form-group">
-                    <label>⛏️ Seu Nick no Minecraft</label>
-                    <input id="p-autor" class="input-dark" placeholder="Ex: GuiiLew">
+            <!-- SUBMIT FORM -->
+            <aside class="submit-card">
+                <div class="submit-head">
+                    <img id="portal-avatar" src="https://mc-heads.net/avatar/Steve/64" alt="Skin">
+                    <div>
+                        <h3>Nova Sugestão</h3>
+                        <span>Vai direto pro Portal e pro Discord</span>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>📌 Título da Sugestão</label>
-                    <input id="p-titulo" class="input-dark" placeholder="Ex: Novo evento semanal de PvP">
+
+                <div class="field">
+                    <label>Seu Nick no Minecraft</label>
+                    <input id="p-autor" class="f-input" placeholder="Ex: GuiiLew" oninput="atualizarAvatarPortal(this.value)">
                 </div>
-                <div class="form-group">
-                    <label>📂 Categoria</label>
-                    <select id="p-cat" class="select-dark">
+
+                <div class="field">
+                    <label>Título da Sugestão</label>
+                    <input id="p-titulo" class="f-input" placeholder="Ex: Novo evento semanal de PvP">
+                </div>
+
+                <div class="field">
+                    <label>Categoria</label>
+                    <select id="p-cat" class="f-select">
                         <option>Gameplay</option>
                         <option>Economia & Loja</option>
                         <option>Mapas & Builds</option>
@@ -151,92 +471,167 @@
                         <option>Discord</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label>📝 Detalhes da Ideia</label>
-                    <textarea id="p-desc" class="textarea-dark" placeholder="Explique como sua ideia funcionaria na Rede Ravok..."></textarea>
-                </div>
-                <button class="btn-gold" onclick="enviarSugestao()"><i class="fa-solid fa-rocket"></i> Publicar no Portal & Discord</button>
-                <div id="p-msg" style="font-size:0.82rem; margin-top:10px; text-align:center; color:var(--accent-cyan);"></div>
-            </div>
 
-            <div>
-                <div class="filters">
-                    <button class="f-btn active" onclick="filtrarStatus('todas', this)">Todas</button>
-                    <button class="f-btn" onclick="filtrarStatus('Nova Sugestão', this)">🔥 Nova Sugestão</button>
-                    <button class="f-btn" onclick="filtrarStatus('Em Análise', this)">🔍 Em Análise</button>
-                    <button class="f-btn" onclick="filtrarStatus('Aprovada', this)">✅ Aprovada</button>
-                    <button class="f-btn" onclick="filtrarStatus('Implementada', this)">🛠️ Implementada</button>
+                <div class="field">
+                    <label>Detalhes da Ideia</label>
+                    <textarea id="p-desc" class="f-textarea" placeholder="Explique como sua ideia funcionaria na Rede Ravok..."></textarea>
                 </div>
+
+                <button class="btn-rvk btn-rvk-gold" style="width:100%;" onclick="enviarSugestao()">
+                    <i class="fa-solid fa-paper-plane"></i> Publicar Sugestão
+                </button>
+                <div id="p-msg" style="font-size:0.8rem; margin-top:10px; text-align:center; color:var(--cyan);"></div>
+            </aside>
+
+            <!-- FEED -->
+            <section>
+                <div class="feed-bar">
+                    <div class="filter-pills">
+                        <button class="f-pill active" onclick="filtrarStatus('todas', this)">Todas</button>
+                        <button class="f-pill" onclick="filtrarStatus('Nova Sugestão', this)">🔥 Novas</button>
+                        <button class="f-pill" onclick="filtrarStatus('Em Análise', this)">🔍 Em Análise</button>
+                        <button class="f-pill" onclick="filtrarStatus('Aprovada', this)">✅ Aprovadas</button>
+                        <button class="f-pill" onclick="filtrarStatus('Implementada', this)">🛠️ Implementadas</button>
+                    </div>
+                    <select id="sort-select" class="sort-select" onchange="renderLista()">
+                        <option value="votos">Ordenar: Mais Votadas</option>
+                        <option value="recentes">Ordenar: Mais Recentes</option>
+                    </select>
+                </div>
+
                 <div id="lista-sugestoes"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="rvk-footer">
+        <div class="rvk-footer-inner">
+            <a href="/" class="rvk-brand">
+                <img src="/assets/logo.jpg" alt="Ravok" class="rvk-brand-logo" style="width:34px;height:34px;">
+                <div class="rvk-brand-text">
+                    <span class="rvk-brand-name" style="font-size:1rem;">RAVOK <span>PORTAL</span></span>
+                    <span class="rvk-brand-sub">Rede Ravok • Comunidade</span>
+                </div>
+            </a>
+            <div class="rvk-footer-links">
+                <a href="/">Início</a>
+                <a href="/loja">Loja Oficial</a>
+                <a href="/portal">Ravok Portal</a>
+                <a href="/painel">Painel Staff</a>
             </div>
         </div>
-    </div>
-
-    <footer>
-        <strong>RAVOK PORTAL • REDE RAVOK</strong> — Integrado automaticamente ao fórum <strong>#💡｜𝘀𝘂𝗴𝗲𝘀𝘁𝗼̃𝗲𝘀</strong> do Discord.
+        <div class="rvk-footer-copy">
+            <span>© 2026 RAVOK STUDIOS • Integrado ao canal <strong>#💡｜𝘀𝘂𝗴𝗲𝘀𝘁𝗼̃𝗲𝘀</strong> do Discord.</span>
+            <span>Não somos afiliados à Mojang AB ou Microsoft.</span>
+        </div>
     </footer>
+
+    <div class="rvk-toast" id="rvk-toast"><i class="fa-solid fa-check-circle" style="color:var(--gold);"></i><span id="rvk-toast-msg"></span></div>
 
     <script>
         let sugestoesCache = [];
         let filtroAtual = 'todas';
 
-        function badgeClasse(st) {
-            if (st === 'Aprovada' || st === 'Implementada') return 'badge-aprovada';
-            if (st === 'Em Análise') return 'badge-analise';
-            return 'badge-nova';
+        function showToast(msg) {
+            const t = document.getElementById('rvk-toast');
+            document.getElementById('rvk-toast-msg').innerText = msg;
+            t.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+        }
+
+        function atualizarAvatarPortal(val) {
+            const n = val.trim();
+            if (n) localStorage.setItem('ravok_mc_nick', n);
+            document.getElementById('portal-avatar').src = `https://mc-heads.net/avatar/${encodeURIComponent(n || 'Steve')}/64`;
+        }
+
+        function statusClasse(st) {
+            if (st === 'Aprovada' || st === 'Implementada') return 'st-aprovada';
+            if (st === 'Em Análise') return 'st-analise';
+            return 'st-nova';
         }
 
         function filtrarStatus(st, btn) {
             filtroAtual = st;
-            document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderLista();
         }
 
+        function atualizarStats() {
+            document.getElementById('ps-total').innerText = sugestoesCache.length;
+            document.getElementById('ps-analise').innerText = sugestoesCache.filter(s => s.status === 'Em Análise').length;
+            document.getElementById('ps-aprovadas').innerText = sugestoesCache.filter(s => s.status === 'Aprovada' || s.status === 'Implementada').length;
+        }
+
         function renderLista() {
             const box = document.getElementById('lista-sugestoes');
-            const lista = filtroAtual === 'todas' ? sugestoesCache : sugestoesCache.filter(s => s.status === filtroAtual);
+            let lista = filtroAtual === 'todas' ? [...sugestoesCache] : sugestoesCache.filter(s => s.status === filtroAtual);
+            const sort = document.getElementById('sort-select')?.value || 'votos';
+            if (sort === 'votos') {
+                lista.sort((a, b) => ((b.votos_sim || 0) - (b.votos_nao || 0)) - ((a.votos_sim || 0) - (a.votos_nao || 0)));
+            }
+
             if (!lista.length) {
-                box.innerHTML = '<div class="sug-card"><p>Nenhuma sugestão nesta categoria ainda — seja o primeiro a enviar ao lado!</p></div>';
+                box.innerHTML = '<div class="rvk-card" style="padding:40px;text-align:center;color:var(--text-2);"><i class="fa-solid fa-lightbulb" style="font-size:2rem;color:var(--gold);margin-bottom:10px;display:block;"></i>Nenhuma sugestão nesta categoria ainda — envie a primeira ao lado!</div>';
                 return;
             }
+
             box.innerHTML = lista.map(s => `
-                <div class="sug-card">
-                    <div class="sug-meta">
-                        <div>
-                            <span class="badge">${s.id}</span>
-                            <span class="badge">${s.categoria}</span>
-                        </div>
-                        <span class="badge ${badgeClasse(s.status)}">${s.status}</span>
+                <article class="sug-card">
+                    <div class="vote-col">
+                        <button class="vote-btn up" onclick="votar('${s.id}', 'sim')" title="Apoiar ideia">
+                            <img src="/assets/emojis/ravok_sim.png" alt="Sim">
+                            <span>${s.votos_sim || 0}</span>
+                        </button>
+                        <button class="vote-btn down" onclick="votar('${s.id}', 'nao')" title="Não apoiar">
+                            <img src="/assets/emojis/ravok_nao.png" alt="Não">
+                            <span>${s.votos_nao || 0}</span>
+                        </button>
                     </div>
-                    <h4>${s.titulo}</h4>
-                    <p>${s.descricao}</p>
-                    <div class="vote-bar">
-                        <div class="vote-btns">
-                            <button class="v-btn" onclick="votar('${s.id}', 'sim')"><img src="/assets/emojis/ravok_sim.png" alt="Sim"> ${s.votos_sim || 0}</button>
-                            <button class="v-btn" onclick="votar('${s.id}', 'nao')"><img src="/assets/emojis/ravok_nao.png" alt="Não"> ${s.votos_nao || 0}</button>
+                    <div>
+                        <div class="sug-top">
+                            <div class="sug-tags">
+                                <span class="tag-id">${s.id}</span>
+                                <span class="tag-cat">${s.categoria}</span>
+                            </div>
+                            <span class="status-pill ${statusClasse(s.status)}">${s.status}</span>
                         </div>
-                        <span style="font-size:0.78rem; color:var(--text-muted);">Por <strong>${s.autor}</strong> • ${s.criado_em || ''}</span>
+                        <h4 class="sug-title">${s.titulo}</h4>
+                        <p class="sug-desc">${s.descricao}</p>
+                        <div class="sug-author">
+                            <img src="https://mc-heads.net/avatar/${encodeURIComponent(s.autor || 'Steve')}/32" alt="${s.autor}">
+                            <span>Enviado por <strong>${s.autor}</strong>${s.criado_em ? ` • ${s.criado_em}` : ''}</span>
+                        </div>
                     </div>
-                </div>
+                </article>
             `).join('');
         }
 
         async function carregarPortal() {
+            const savedNick = localStorage.getItem('ravok_mc_nick') || '';
+            if (savedNick && !document.getElementById('p-autor').value) {
+                document.getElementById('p-autor').value = savedNick;
+                atualizarAvatarPortal(savedNick);
+            }
             try {
                 const r = await fetch('/api/portal_sugestoes');
                 const d = await r.json();
                 if (d.sugestoes) {
                     sugestoesCache = d.sugestoes;
+                    atualizarStats();
                     renderLista();
+                    return;
                 }
-            } catch (_) {
-                sugestoesCache = [
-                    { id: 'SUG-001', titulo: 'Sistema de Clãs e Guerras Semanais', categoria: 'Gameplay', autor: 'GuiiLew', descricao: 'Permitir que jogadores criem clãs e disputem eventos semanais na Rede Ravok.', status: 'Em Análise', votos_sim: 12, votos_nao: 1, criado_em: 'Hoje' },
-                    { id: 'SUG-002', titulo: 'Cosméticos de Dragão Dourado', categoria: 'Cosméticos', autor: 'Comunidade', descricao: 'Partículas temáticas desbloqueáveis jogando ou na Loja Oficial.', status: 'Aprovada', votos_sim: 19, votos_nao: 0, criado_em: 'Hoje' }
-                ];
-                renderLista();
-            }
+            } catch (_) {}
+
+            sugestoesCache = [
+                { id: 'SUG-001', titulo: 'Sistema de Clãs e Guerras Semanais', categoria: 'Gameplay', autor: 'GuiiLew', descricao: 'Permitir que jogadores criem clãs e disputem eventos semanais valendo recompensas exclusivas na Rede Ravok.', status: 'Em Análise', votos_sim: 12, votos_nao: 1, criado_em: 'Hoje' },
+                { id: 'SUG-002', titulo: 'Cosméticos de Dragão Dourado', categoria: 'Cosméticos', autor: 'Comunidade', descricao: 'Partículas temáticas desbloqueáveis jogando eventos ou disponíveis na Loja Oficial.', status: 'Aprovada', votos_sim: 19, votos_nao: 0, criado_em: 'Hoje' }
+            ];
+            atualizarStats();
+            renderLista();
         }
 
         async function enviarSugestao() {
@@ -244,10 +639,10 @@
             const titulo = document.getElementById('p-titulo').value.trim();
             const categoria = document.getElementById('p-cat').value;
             const descricao = document.getElementById('p-desc').value.trim();
-            if (!titulo || !descricao) return alert('Preencha o título e os detalhes da sugestão!');
+            if (!titulo || !descricao) return showToast('Preencha o título e os detalhes da sugestão!');
 
             const msg = document.getElementById('p-msg');
-            msg.innerText = 'Enviando para o Portal e Discord...';
+            msg.innerText = 'Publicando no Portal e Discord...';
             try {
                 const r = await fetch('/api/portal_sugestoes', {
                     method: 'POST',
@@ -256,7 +651,8 @@
                 });
                 const d = await r.json();
                 if (d.status === 'sucesso') {
-                    msg.innerText = '✅ Sugestão publicada no Ravok Portal e no Discord!';
+                    msg.innerText = '';
+                    showToast('Sugestão publicada no Portal e no Discord!');
                     document.getElementById('p-titulo').value = '';
                     document.getElementById('p-desc').value = '';
                     carregarPortal();
@@ -276,8 +672,13 @@
                     body: JSON.stringify({ id, tipo })
                 });
                 const d = await r.json();
-                if (d.status === 'sucesso') carregarPortal();
-            } catch (_) {}
+                if (d.status === 'sucesso') {
+                    showToast('Voto registrado!');
+                    carregarPortal();
+                }
+            } catch (_) {
+                showToast('Não foi possível votar com o bot offline.');
+            }
         }
 
         carregarPortal();
