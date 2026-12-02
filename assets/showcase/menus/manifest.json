@@ -5,18 +5,27 @@
     "tag": "SHOP CONFIG",
     "accent": "#f5c542",
     "title": "Shop Config — Loja Geral",
-    "desc": "Economia completa do Survival com menus de blocos, farms, decoração, compra por quantidade e venda rápida.",
+    "desc": "Economia completa do Survival com todos os 13 menus padronizados na identidade RAVOK (blocos, minérios, farms, compra e venda).",
     "cmds": [
       "/shop",
       "/sellall",
-      "ShopGUI"
+      "13 Menus"
     ],
     "imgs": [
       "/assets/showcase/menus/shop_0_cover.jpg",
       "/assets/showcase/menus/shop_1.jpg",
       "/assets/showcase/menus/shop_2.jpg",
       "/assets/showcase/menus/shop_3.jpg",
-      "/assets/showcase/menus/shop_4.jpg"
+      "/assets/showcase/menus/shop_4.jpg",
+      "/assets/showcase/menus/shop_5.jpg",
+      "/assets/showcase/menus/shop_6.jpg",
+      "/assets/showcase/menus/shop_7.jpg",
+      "/assets/showcase/menus/shop_8.jpg",
+      "/assets/showcase/menus/shop_9.jpg",
+      "/assets/showcase/menus/shop_10.jpg",
+      "/assets/showcase/menus/shop_11.jpg",
+      "/assets/showcase/menus/shop_12.jpg",
+      "/assets/showcase/menus/shop_13.jpg"
     ]
   },
   {
@@ -25,18 +34,28 @@
     "tag": "COINSHOP CONFIG",
     "accent": "#fbbf24",
     "title": "CoinShop Config — Loja de Coins",
-    "desc": "Loja premium de Coins com 18 ícones 16×16 exclusivos: Ranks, Chaves, Pets, Mochilas, Partículas e Skins.",
+    "desc": "Loja premium com todos os 13 submenus RAVOK: Ranks, Chaves, Encantamentos, Comandos, Fly, Mochilas, Terrenos, Pets, Partículas e Emotes.",
     "cmds": [
       "/coinshop",
-      "18 Ícones 16×16",
-      "Coins"
+      "13 Menus",
+      "18 Ícones 16×16"
     ],
     "imgs": [
       "/assets/showcase/menus/coinshop_0_cover.jpg",
       "/assets/showcase/menus/coinshop_1.jpg",
       "/assets/showcase/menus/coinshop_2.jpg",
       "/assets/showcase/menus/coinshop_3.jpg",
-      "/assets/showcase/menus/coinshop_4.jpg"
+      "/assets/showcase/menus/coinshop_4.jpg",
+      "/assets/showcase/menus/coinshop_5.jpg",
+      "/assets/showcase/menus/coinshop_6.jpg",
+      "/assets/showcase/menus/coinshop_7.jpg",
+      "/assets/showcase/menus/coinshop_8.jpg",
+      "/assets/showcase/menus/coinshop_9.jpg",
+      "/assets/showcase/menus/coinshop_10.jpg",
+      "/assets/showcase/menus/coinshop_11.jpg",
+      "/assets/showcase/menus/coinshop_12.jpg",
+      "/assets/showcase/menus/coinshop_13.jpg",
+      "/assets/showcase/menus/coinshop_14.jpg"
     ]
   },
   {
@@ -45,36 +64,100 @@
     "tag": "LEILÃO & BAÚ",
     "accent": "#00d2ff",
     "title": "Leilão & Loja de Baú",
-    "desc": "Compre e venda itens com outros jogadores no mercado global (/leilao) ou monte sua própria loja de baú.",
+    "desc": "Todos os 6 menus do Mercado de Leilão (/leilao) + 4 menus da Loja de Baú (ChestShop, Banco, Produtos e Configurações).",
     "cmds": [
       "/leilao",
       "ChestShop",
-      "Economia"
+      "10 Menus"
     ],
     "imgs": [
       "/assets/showcase/menus/leilao_0_cover.jpg",
       "/assets/showcase/menus/leilao_1.jpg",
       "/assets/showcase/menus/leilao_2.jpg",
       "/assets/showcase/menus/leilao_3.jpg",
-      "/assets/showcase/menus/leilao_4.jpg"
+      "/assets/showcase/menus/leilao_4.jpg",
+      "/assets/showcase/menus/leilao_5.jpg",
+      "/assets/showcase/menus/leilao_6.jpg",
+      "/assets/showcase/menus/leilao_7.jpg",
+      "/assets/showcase/menus/leilao_8.jpg",
+      "/assets/showcase/menus/leilao_9.jpg",
+      "/assets/showcase/menus/leilao_10.jpg"
+    ]
+  },
+  {
+    "id": "passe",
+    "cat": "economia",
+    "tag": "PASSE DE BATALHA",
+    "accent": "#ec4899",
+    "title": "Passe de Batalha (BattlePass)",
+    "desc": "Passe de Temporada 100% refeito na identidade RAVOK com Portal, Recompensas, Missões Diárias, Visão Geral e Semanas.",
+    "cmds": [
+      "/passe",
+      "5 Menus",
+      "Temporada"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/passe_0_cover.jpg",
+      "/assets/showcase/menus/passe_1.jpg",
+      "/assets/showcase/menus/passe_2.jpg",
+      "/assets/showcase/menus/passe_3.jpg",
+      "/assets/showcase/menus/passe_4.jpg",
+      "/assets/showcase/menus/passe_5.jpg"
+    ]
+  },
+  {
+    "id": "quests",
+    "cat": "aventura",
+    "tag": "MISSÕES & QUESTS",
+    "accent": "#22c55e",
+    "title": "Missões & Quests Config",
+    "desc": "Sistema completo de missões diárias e progressivas com menus RAVOK de categorias, acompanhamento e recompensas.",
+    "cmds": [
+      "/missoes",
+      "/quests",
+      "3 Menus"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/quests_0_cover.jpg",
+      "/assets/showcase/menus/quests_1.jpg",
+      "/assets/showcase/menus/quests_2.jpg",
+      "/assets/showcase/menus/quests_3.jpg"
+    ]
+  },
+  {
+    "id": "rankings",
+    "cat": "interface",
+    "tag": "RANKINGS & TOPS",
+    "accent": "#f59e0b",
+    "title": "Rankings & Leaderboards",
+    "desc": "Menu padronizado RAVOK para acompanhar os maiores ricos, mineradores, caçadores e tempos online do Reino Escondido.",
+    "cmds": [
+      "/top",
+      "/rankings",
+      "Leaderboards"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/rankings_0_cover.jpg",
+      "/assets/showcase/menus/rankings_1.jpg"
     ]
   },
   {
     "id": "correio",
     "cat": "interface",
-    "tag": "CORREIO CONFIG",
-    "accent": "#22c55e",
-    "title": "Correio Config — Caixa Postal",
-    "desc": "Sistema de correio próprio para receber prêmios de eventos, entregas e presentes sem perder itens.",
+    "tag": "CORREIO & TROCAS",
+    "accent": "#10b981",
+    "title": "Correio & Trocas Seguras",
+    "desc": "Receba prêmios e entregas no Correio in-game e negocie itens com segurança total usando o menu de trocas.",
     "cmds": [
       "/correio",
-      "Caixa Postal",
-      "ravok_correio.sk"
+      "/trocar",
+      "3 Menus"
     ],
     "imgs": [
       "/assets/showcase/menus/correio_0_cover.jpg",
       "/assets/showcase/menus/correio_1.jpg",
-      "/assets/showcase/menus/correio_2.jpg"
+      "/assets/showcase/menus/correio_2.jpg",
+      "/assets/showcase/menus/correio_3.jpg"
     ]
   },
   {
@@ -82,39 +165,20 @@
     "cat": "aventura",
     "tag": "MASMORRA CONFIG",
     "accent": "#f43f5e",
-    "title": "Masmorras Config — Dungeons",
-    "desc": "Explore masmorras autorais com bosses, missões internas, encantador próprio e recompensas exclusivas.",
+    "title": "Masmorras & Dungeons",
+    "desc": "Dungeons autorais com missões internas, bosses lendários, encantador exclusivo e recompensas raras.",
     "cmds": [
       "/masmorra",
       "Masmorra Boreal",
-      "Bosses"
+      "5 Menus"
     ],
     "imgs": [
       "/assets/showcase/menus/masmorra_0_cover.jpg",
       "/assets/showcase/menus/masmorra_1.jpg",
       "/assets/showcase/menus/masmorra_2.jpg",
       "/assets/showcase/menus/masmorra_3.jpg",
-      "/assets/showcase/menus/masmorra_4.jpg"
-    ]
-  },
-  {
-    "id": "passe",
-    "cat": "economia",
-    "tag": "PASSE & TROCAS",
-    "accent": "#ec4899",
-    "title": "Passe de Batalha & Trocas",
-    "desc": "Complete desafios semanais e diários no Passe de Temporada e faça trocas 100% seguras entre jogadores.",
-    "cmds": [
-      "/passe",
-      "/trocar",
-      "/bolsa"
-    ],
-    "imgs": [
-      "/assets/showcase/menus/passe_0_cover.jpg",
-      "/assets/showcase/menus/passe_1.jpg",
-      "/assets/showcase/menus/passe_2.jpg",
-      "/assets/showcase/menus/passe_3.jpg",
-      "/assets/showcase/menus/passe_4.jpg"
+      "/assets/showcase/menus/masmorra_4.jpg",
+      "/assets/showcase/menus/masmorra_5.jpg"
     ]
   },
   {
@@ -122,39 +186,20 @@
     "cat": "aventura",
     "tag": "SKILLS & JOBS",
     "accent": "#38bdf8",
-    "title": "Skills & Profissões (Jobs)",
-    "desc": "Evolua suas habilidades no AuraSkills, desbloqueie poderes passivos e ganhe dinheiro trabalhando em Jobs.",
+    "title": "Skills & Profissões",
+    "desc": "Evolua suas habilidades, desbloqueie atributos permanentes e confira todas as fontes de XP no Survival.",
     "cmds": [
       "/skills",
       "/jobs",
-      "AuraSkills"
+      "5 Menus"
     ],
     "imgs": [
       "/assets/showcase/menus/skills_0_cover.jpg",
       "/assets/showcase/menus/skills_1.jpg",
       "/assets/showcase/menus/skills_2.jpg",
       "/assets/showcase/menus/skills_3.jpg",
-      "/assets/showcase/menus/skills_4.jpg"
-    ]
-  },
-  {
-    "id": "cosmeticos",
-    "cat": "interface",
-    "tag": "COSMÉTICOS & PETS",
-    "accent": "#a855f7",
-    "title": "Cosméticos, Pets & Skins",
-    "desc": "Personalize seu personagem com chapéus, partículas, pets companheiros e skins exclusivas de armas/ferramentas.",
-    "cmds": [
-      "/cosmeticos",
-      "/pets",
-      "/skins"
-    ],
-    "imgs": [
-      "/assets/showcase/menus/cosmeticos_0_cover.jpg",
-      "/assets/showcase/menus/cosmeticos_1.jpg",
-      "/assets/showcase/menus/cosmeticos_2.jpg",
-      "/assets/showcase/menus/cosmeticos_3.jpg",
-      "/assets/showcase/menus/cosmeticos_4.jpg"
+      "/assets/showcase/menus/skills_4.jpg",
+      "/assets/showcase/menus/skills_5.jpg"
     ]
   },
   {
@@ -163,58 +208,66 @@
     "tag": "CAIXAS & KITS",
     "accent": "#f59e0b",
     "title": "Caixas (Crates) & Kits",
-    "desc": "Veja todas as recompensas das Caixas Comum, Rara, Épica e Superior e resgate seus kits diários e VIPs.",
+    "desc": "Veja as recompensas das Caixas de Voto, Comum, Rara, Épica e Superior e resgate seus kits do servidor.",
     "cmds": [
       "/warp caixas",
       "/kits",
-      "Crates"
+      "8 Menus"
     ],
     "imgs": [
       "/assets/showcase/menus/crates_0_cover.jpg",
       "/assets/showcase/menus/crates_1.jpg",
       "/assets/showcase/menus/crates_2.jpg",
       "/assets/showcase/menus/crates_3.jpg",
-      "/assets/showcase/menus/crates_4.jpg"
+      "/assets/showcase/menus/crates_4.jpg",
+      "/assets/showcase/menus/crates_5.jpg",
+      "/assets/showcase/menus/crates_6.jpg",
+      "/assets/showcase/menus/crates_7.jpg",
+      "/assets/showcase/menus/crates_8.jpg"
     ]
   },
   {
-    "id": "warps",
+    "id": "cosmeticos",
     "cat": "interface",
-    "tag": "WARPS, RTP & TAGS",
-    "accent": "#00d2ff",
-    "title": "Warps, Teleporte & Tags",
-    "desc": "Viaje rápido pelos mundos com o menu de RTP, crie warps públicos (/pw) e equipe tags exclusivas no chat.",
+    "tag": "COSMÉTICOS & PETS",
+    "accent": "#a855f7",
+    "title": "Cosméticos, Pets & Skins",
+    "desc": "Personalize seu personagem com chapéus, partículas, efeitos de morte/projétil e companheiros pets.",
     "cmds": [
-      "/warps",
-      "/rtp",
-      "/tags"
+      "/cosmeticos",
+      "/pets",
+      "6 Menus"
     ],
     "imgs": [
-      "/assets/showcase/menus/warps_0_cover.jpg",
-      "/assets/showcase/menus/warps_1.jpg",
-      "/assets/showcase/menus/warps_2.jpg",
-      "/assets/showcase/menus/warps_3.jpg",
-      "/assets/showcase/menus/warps_4.jpg"
+      "/assets/showcase/menus/cosmeticos_0_cover.jpg",
+      "/assets/showcase/menus/cosmeticos_1.jpg",
+      "/assets/showcase/menus/cosmeticos_2.jpg",
+      "/assets/showcase/menus/cosmeticos_3.jpg",
+      "/assets/showcase/menus/cosmeticos_4.jpg",
+      "/assets/showcase/menus/cosmeticos_5.jpg",
+      "/assets/showcase/menus/cosmeticos_6.jpg"
     ]
   },
   {
     "id": "esc",
     "cat": "interface",
-    "tag": "ESC & GUIA",
+    "tag": "ESC, WARPS & TAGS",
     "accent": "#38bdf8",
-    "title": "Menu ESC & Guia do Servidor",
-    "desc": "Interface de pausa personalizada com botão do Discord, guia completo do servidor, configurações e rankings.",
+    "title": "Menu ESC, Warps & Tags",
+    "desc": "Interface de pausa personalizada com Discord, menu de teleporte (RTP/Warps), Guia do Servidor e Tags.",
     "cmds": [
       "Tecla ESC",
-      "/ajuda",
-      "/configs"
+      "/warps",
+      "/tags"
     ],
     "imgs": [
       "/assets/showcase/menus/esc_0_cover.jpg",
       "/assets/showcase/menus/esc_1.jpg",
       "/assets/showcase/menus/esc_2.jpg",
       "/assets/showcase/menus/esc_3.jpg",
-      "/assets/showcase/menus/esc_4.jpg"
+      "/assets/showcase/menus/esc_4.jpg",
+      "/assets/showcase/menus/esc_5.jpg",
+      "/assets/showcase/menus/esc_6.jpg"
     ]
   }
 ]

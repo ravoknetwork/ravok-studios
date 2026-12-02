@@ -1181,7 +1181,7 @@
             </div>
 
             <div class="filter-row">
-                <button class="tab-btn active" onclick="filtrarMenus('todos', this)">Todos (11)</button>
+                <button class="tab-btn active" onclick="filtrarMenus('todos', this)">Todos (12)</button>
                 <button class="tab-btn" onclick="filtrarMenus('economia', this)">💰 Economia & Lojas</button>
                 <button class="tab-btn" onclick="filtrarMenus('aventura', this)">⚔️ Aventura & Dungeons</button>
                 <button class="tab-btn" onclick="filtrarMenus('interface', this)">🎨 Interface & Social</button>
@@ -1377,7 +1377,7 @@
 
         async function carregarMenusManifest() {
             try {
-                const r = await fetch('/assets/showcase/menus/manifest.json?v=1');
+                const r = await fetch('/assets/showcase/menus/manifest.json?v=2');
                 MENUS_DATA = await r.json();
             } catch (_) {
                 MENUS_DATA = [];
