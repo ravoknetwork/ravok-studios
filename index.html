@@ -821,6 +821,144 @@
         .lore-quote { font-style: italic; color: var(--cyan); font-size: 0.85rem; padding-left: 12px; border-left: 2px solid var(--cyan); margin-bottom: 10px; }
         .lore-body { color: var(--text-2); font-size: 0.85rem; line-height: 1.65; }
 
+        /* RAVOK HOST SHOWCASE */
+        .rhost-shell {
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(0, 210, 255, 0.14), transparent 48%),
+                radial-gradient(circle at 88% 85%, rgba(245, 197, 66, 0.14), transparent 48%),
+                linear-gradient(155deg, rgba(12, 20, 40, 0.9) 0%, rgba(6, 10, 20, 0.96) 100%);
+            border: 1px solid var(--border-cyan);
+            box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(14px);
+        }
+
+        @media (max-width: 680px) { .rhost-shell { padding: 20px; } }
+
+        .rhost-top {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (max-width: 960px) { .rhost-top { grid-template-columns: 1fr; } }
+
+        .rhost-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .rhost-logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border-gold);
+            box-shadow: 0 0 28px rgba(245, 197, 66, 0.25);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .rhost-brand-row h3 {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .rhost-brand-row h3 span { color: var(--gold); }
+
+        .rhost-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 560px) { .rhost-features { grid-template-columns: 1fr; } }
+
+        .rhost-feat {
+            padding: 14px 15px;
+            border-radius: 14px;
+            background: rgba(5, 8, 16, 0.72);
+            border: 1px solid var(--border-1);
+        }
+
+        .rhost-feat i {
+            color: var(--cyan);
+            margin-right: 7px;
+        }
+
+        .rhost-feat h4 {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--text-1);
+        }
+
+        .rhost-feat p {
+            font-size: 0.78rem;
+            color: var(--text-2);
+            line-height: 1.55;
+        }
+
+        .rhost-preview-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rhost-screen-box {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            background: #050811;
+            aspect-ratio: 16 / 10;
+            cursor: zoom-in;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.72);
+        }
+
+        .rhost-screen-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .rhost-screen-box:hover img { transform: scale(1.02); }
+
+        .rhost-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            justify-content: center;
+        }
+
+        .rhost-tab {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-1);
+            color: var(--text-2);
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .rhost-tab:hover { color: var(--text-1); border-color: var(--border-2); }
+        .rhost-tab.active {
+            background: rgba(0, 210, 255, 0.16);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
         /* LIGHTBOX */
         .lightbox {
             position: fixed;
@@ -1190,21 +1328,60 @@
             <div class="menus-grid" id="menus-grid"></div>
         </section>
 
-        <!-- LORE OFICIAL -->
-        <section class="sec-block" id="lore">
+        <!-- RAVOK HOST — APP EXCLUSIVO DO ESTÚDIO -->
+        <section class="sec-block" id="ravok-host">
             <div class="sec-head">
                 <div>
-                    <span class="sec-kicker">UNIVERSO REINO ESCONDIDO</span>
-                    <h2 class="sec-title">LORE & <span>CRÔNICAS OFICIAIS</span></h2>
+                    <span class="sec-kicker">TECNOLOGIA PRÓPRIA • RAVOK STUDIOS</span>
+                    <h2 class="sec-title">CONHEÇA O <span>RAVOK HOST</span></h2>
                 </div>
-                <p class="sec-sub">Histórias, masmorras e segredos da Rede Ravok publicados pela equipe.</p>
+                <p class="sec-sub">Nosso aplicativo desktop exclusivo para criar, configurar e testar servidores de Minecraft localmente com infraestrutura profissional.</p>
             </div>
-            <div class="lore-grid" id="public-lore-grid">
-                <div class="lore-card">
-                    <span class="lore-meta">PRÓLOGO • REINO ESCONDIDO</span>
-                    <h3>O Despertar dos Dragões</h3>
-                    <div class="lore-quote">"Além das montanhas esquecidas, portais antigos se abriram revelando masmorras, relíquias e o Reino Escondido."</div>
-                    <div class="lore-body">Os capítulos oficiais publicados no Discord aparecem automaticamente aqui em tempo real.</div>
+
+            <div class="rhost-shell">
+                <div class="rhost-top">
+                    <div>
+                        <div class="rhost-brand-row">
+                            <img src="/assets/ravok-host/logo.png" alt="Logo Ravok Host" class="rhost-logo">
+                            <div>
+                                <span class="rvk-badge rvk-badge-cyan font-pixel" style="font-size:0.6rem;padding:4px 10px;margin-bottom:6px;">APP EXCLUSIVO</span>
+                                <h3>RAVOK <span>HOST</span></h3>
+                            </div>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--text-2);line-height:1.68;">
+                            Desenvolvido internamente pela equipe da <strong>RAVOK STUDIOS</strong>, o <strong>Ravok Host</strong> permite subir servidores locais para testes rápidos, editar arquivos e plugins com facilidade e sincronizar tudo direto com a nossa hospedagem oficial.
+                        </p>
+
+                        <div class="rhost-features">
+                            <div class="rhost-feat">
+                                <h4><i class="fa-solid fa-server"></i>Criação & Testes Locais</h4>
+                                <p>Crie e configure servidores Paper/Spigot localmente com console em tempo real, instalador e monitor de CPU/RAM.</p>
+                            </div>
+                            <div class="rhost-feat">
+                                <h4><i class="fa-solid fa-network-wired"></i>Ponte Direta SFTP</h4>
+                                <p>Conecte direto na hospedagem via SFTP para enviar mapas, plugins, skripts e configs testados sem erro.</p>
+                            </div>
+                            <div class="rhost-feat">
+                                <h4><i class="fa-brands fa-google-drive"></i>Backup no Google Drive</h4>
+                                <p>Backups automáticos enviados para o Google Drive para manter mundos e configurações sempre protegidos.</p>
+                            </div>
+                            <div class="rhost-feat">
+                                <h4><i class="fa-solid fa-globe"></i>Beta Testes com Playit.gg</h4>
+                                <p>Integração nativa com Playit.gg para liberar acesso externo instantâneo a beta-testers fora da rede local.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rhost-preview-wrap">
+                        <div class="rhost-screen-box" onclick="abrirZoomHost()">
+                            <img id="rhost-main-img" src="/assets/ravok-host/01_dashboard.png" alt="Ravok Host — Dashboard">
+                            <button class="menu-nav-btn prev" onclick="event.stopPropagation(); moverHostSlide(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="menu-nav-btn next" onclick="event.stopPropagation(); moverHostSlide(1)" aria-label="Próxima"><i class="fa-solid fa-chevron-right"></i></button>
+                            <span class="menu-slide-count" id="rhost-cnt">1/7</span>
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar</span>
+                        </div>
+                        <div class="rhost-tabs" id="rhost-tabs"></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1242,6 +1419,7 @@
                 <a href="#prints">Prints</a>
                 <a href="#skripts">Skripts</a>
                 <a href="#menus">Menus & Pack</a>
+                <a href="#ravok-host">Ravok Host</a>
                 <a href="/loja">Loja Oficial</a>
                 <a href="/portal">Ravok Portal</a>
                 <a href="/painel">Painel Staff</a>
@@ -1489,24 +1667,48 @@
             showToast(serverIP ? `IP "${serverIP}" copiado! Cole no Minecraft 1.21.11+` : 'IP da Rede Ravok copiado!');
         }
 
+        // ==================== RAVOK HOST SCREENSHOT GALLERY ====================
+        const RHOST_SLIDES = [
+            { img: '/assets/ravok-host/01_dashboard.png', label: 'Dashboard' },
+            { img: '/assets/ravok-host/02_console.png', label: 'Console' },
+            { img: '/assets/ravok-host/03_rede.png', label: 'Rede & Playit.gg' },
+            { img: '/assets/ravok-host/04_desempenho.png', label: 'Desempenho' },
+            { img: '/assets/ravok-host/05_arquivos.png', label: 'Arquivos & SFTP' },
+            { img: '/assets/ravok-host/06_configuracoes.png', label: 'Configurações' },
+            { img: '/assets/ravok-host/07_instalador.png', label: 'Instalador' }
+        ];
+        let rhostIdx = 0;
+
+        function renderHostTabs() {
+            const box = document.getElementById('rhost-tabs');
+            if (!box) return;
+            box.innerHTML = RHOST_SLIDES.map((s, i) => `
+                <button class="rhost-tab ${i === rhostIdx ? 'active' : ''}" onclick="irParaHostSlide(${i})">${s.label}</button>
+            `).join('');
+            document.getElementById('rhost-main-img').src = RHOST_SLIDES[rhostIdx].img;
+            document.getElementById('rhost-cnt').innerText = `${rhostIdx + 1}/${RHOST_SLIDES.length}`;
+        }
+
+        function irParaHostSlide(i) {
+            rhostIdx = i;
+            renderHostTabs();
+        }
+
+        function moverHostSlide(delta) {
+            rhostIdx = (rhostIdx + delta + RHOST_SLIDES.length) % RHOST_SLIDES.length;
+            renderHostTabs();
+        }
+
+        function abrirZoomHost() {
+            abrirZoomLista(RHOST_SLIDES.map(s => s.img), rhostIdx, `Ravok Host — ${RHOST_SLIDES[rhostIdx].label}`);
+        }
+
         async function carregarDados() {
             try {
                 const r = await fetch(`${API_URL}/public_overview`);
                 const data = await r.json();
-                if (data.status === "sucesso") {
-                    if (data.metricas && data.metricas.membros_discord) {
-                        document.getElementById('stat-membros').innerText = data.metricas.membros_discord;
-                    }
-                    if (data.lore_destaque && data.lore_destaque.length) {
-                        document.getElementById('public-lore-grid').innerHTML = data.lore_destaque.map(l => `
-                            <div class="lore-card">
-                                <span class="lore-meta">${l.categoria} • ${l.id}</span>
-                                <h3>${l.titulo}</h3>
-                                ${l.resumo ? `<div class="lore-quote">"${l.resumo}"</div>` : ''}
-                                <div class="lore-body">${l.conteudo || ''}</div>
-                            </div>
-                        `).join('');
-                    }
+                if (data.status === "sucesso" && data.metricas && data.metricas.membros_discord) {
+                    document.getElementById('stat-membros').innerText = data.metricas.membros_discord;
                 }
             } catch (_) {}
 
@@ -1526,6 +1728,7 @@
             } catch (_) {}
         }
 
+        renderHostTabs();
         carregarMenusManifest();
         carregarPrints();
         carregarDados();
