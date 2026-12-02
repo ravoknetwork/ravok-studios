@@ -682,6 +682,68 @@
             color: #050811;
         }
 
+        .dc-channel-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 7px;
+            background: rgba(88, 101, 242, 0.24);
+            border: 1px solid rgba(114, 137, 218, 0.45);
+            color: #c9d2ff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.84rem;
+            vertical-align: middle;
+            transition: all 0.18s;
+        }
+
+        .dc-channel-pill:hover {
+            background: #5865f2;
+            color: #fff;
+            border-color: #7c89ff;
+        }
+
+        .prints-howto {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 820px) { .prints-howto { grid-template-columns: 1fr; } }
+
+        .howto-step {
+            padding: 15px 18px;
+            border-radius: 14px;
+            background: rgba(10, 16, 33, 0.72);
+            border: 1px solid var(--border-1);
+            backdrop-filter: blur(10px);
+            font-size: 0.82rem;
+            color: var(--text-2);
+            line-height: 1.6;
+        }
+
+        .howto-step strong { color: var(--text-1); }
+
+        .howto-num {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.66rem;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .em-inline {
+            width: 18px;
+            height: 18px;
+            vertical-align: -3px;
+            image-rendering: pixelated;
+            display: inline-block;
+        }
+
         .lb-stage {
             position: relative;
             display: flex;
@@ -890,10 +952,16 @@
         <section class="sec-block" id="prints">
             <div class="sec-head">
                 <div>
-                    <span class="sec-kicker">SINCRONIZADO COM #📷｜𝗠𝗜́𝗗𝗜𝗔 • ATUALIZA TODO DIA</span>
+                    <span class="sec-kicker">GALERIA DA COMUNIDADE • ATUALIZA TODO DIA</span>
                     <h2 class="sec-title">PRINTS DA <span>COMUNIDADE</span></h2>
                 </div>
-                <p class="sec-sub">Poste suas melhores prints no canal <strong>#📷｜𝗺𝗶́𝗱𝗶𝗮</strong> do Discord para aparecer aqui no telão oficial da Rede Ravok!</p>
+                <p class="sec-sub">
+                    Envie suas prints no Discord em
+                    <a class="dc-channel-pill" href="https://discord.com/channels/1575336893535756428/1577070921036861581" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-discord"></i> # 📷｜mídia
+                    </a>
+                    para aparecer no telão oficial!
+                </p>
             </div>
 
             <div class="prints-shell">
@@ -901,20 +969,48 @@
                     <div class="prints-slide active">
                         <div style="text-align:center;padding:30px;color:var(--text-2);z-index:2;">
                             <i class="fa-solid fa-camera-retro" style="font-size:2.6rem;color:var(--gold);margin-bottom:12px;display:block;"></i>
-                            <div class="font-display" style="font-size:1.25rem;color:var(--text-1);margin-bottom:6px;">Carregando prints de #📷｜𝗺𝗶́𝗱𝗶𝗮...</div>
-                            <div style="font-size:0.86rem;">As imagens enviadas pela comunidade nas últimas 24h aparecem aqui automaticamente!</div>
+                            <div class="font-display" style="font-size:1.25rem;color:var(--text-1);margin-bottom:6px;">Carregando prints do Discord...</div>
+                            <div style="font-size:0.86rem;">As imagens aprovadas pela comunidade nas últimas 24h aparecem aqui automaticamente!</div>
                         </div>
                     </div>
                     <button class="prints-arrow prev" onclick="moverSlide(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
                     <button class="prints-arrow next" onclick="moverSlide(1)" aria-label="Próxima"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <div class="prints-bar">
-                    <span class="rvk-badge rvk-badge-cyan" id="prints-mode-badge"><i class="fa-solid fa-globe"></i> Aprovadas com 🌐 / 3+ votos (24h)</span>
+                    <span style="font-size:0.8rem;font-weight:700;color:var(--text-2);" id="prints-mode-badge">
+                        <img class="em-inline" src="/assets/emojis/ravok_site.png" alt="No Site"> Aguardando sincronização...
+                    </span>
                     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
                         <div class="prints-dots" id="prints-dots"></div>
                         <button class="btn-sync-prints" id="btn-sync-prints" onclick="sincronizarPrints()">
                             <i class="fa-solid fa-rotate" id="sync-ico"></i> Sincronizar
                         </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPLICAÇÃO FORA DA MOLDURA, ABAIXO DO SLIDE -->
+            <div class="prints-howto">
+                <div class="howto-step">
+                    <div class="howto-num">01 • POSTE NO DISCORD</div>
+                    <div>
+                        Envie sua print do <strong>Reino Escondido</strong> no canal do Discord
+                        <a class="dc-channel-pill" href="https://discord.com/channels/1575336893535756428/1577070921036861581" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-discord"></i> # 📷｜mídia
+                        </a>.
+                        O bot reage na hora com <img class="em-inline" src="/assets/emojis/ravok_sim.png" alt="Sim"> e <img class="em-inline" src="/assets/emojis/ravok_nao.png" alt="Não">.
+                    </div>
+                </div>
+                <div class="howto-step">
+                    <div class="howto-num">02 • VOTAÇÃO OU STAFF</div>
+                    <div>
+                        Com <strong>3+ votos positivos</strong> (<img class="em-inline" src="/assets/emojis/ravok_sim.png" alt="Sim">) da galera — ou aprovação instantânea da Staff com <img class="em-inline" src="/assets/emojis/ravok_staff_ok.png" alt="Staff"> — a print é aprovada!
+                    </div>
+                </div>
+                <div class="howto-step">
+                    <div class="howto-num">03 • NO TELÃO DO SITE</div>
+                    <div>
+                        O bot marca a print no Discord com <img class="em-inline" src="/assets/emojis/ravok_site.png" alt="No Site"> confirmando que ela subiu pro site! O telão renova automaticamente a cada <strong>24 horas</strong>.
                     </div>
                 </div>
             </div>
@@ -1254,9 +1350,9 @@
                     if (badge) {
                         badge.innerHTML = printsList.length
                             ? (d.modo === '24h'
-                                ? `<i class="fa-solid fa-globe"></i> ${printsList.length} print(s) aprovadas hoje (🌐 / ${d.votos_min || 3}+ votos)`
-                                : `<i class="fa-solid fa-images"></i> ${printsList.length} print(s) aprovadas de #📷｜𝗺𝗶́𝗱𝗶𝗮`)
-                            : `<i class="fa-solid fa-globe"></i> Reaja com positivo (3+ votos) ou 🌐 em #📷｜𝗺𝗶́𝗱𝗶𝗮`;
+                                ? `<img class="em-inline" src="/assets/emojis/ravok_site.png" alt="No Site"> ${printsList.length} print(s) aprovadas hoje no telão`
+                                : `<img class="em-inline" src="/assets/emojis/ravok_site.png" alt="No Site"> ${printsList.length} print(s) aprovadas recentes`)
+                            : `<img class="em-inline" src="/assets/emojis/ravok_site.png" alt="No Site"> Nenhuma print aprovada ainda — veja como enviar abaixo!`;
                     }
                     renderPrints();
                     reiniciarAutoSlide();
