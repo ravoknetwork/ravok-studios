@@ -3,7 +3,7 @@
    Obsidian Dark + Sculpted Gold + Electric Cyan • 100% Minecraft
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Oxanium:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Oxanium:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap');
 
 :root {
     --bg-base: #05070d;
@@ -53,13 +53,28 @@ html {
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-base);
     color: var(--text-1);
     min-height: 100vh;
     overflow-x: hidden;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+}
+
+#ravok-live-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -3;
+    pointer-events: none;
+    display: block;
+}
+
+.font-pixel {
+    font-family: 'Silkscreen', monospace;
+    letter-spacing: 0.04em;
 }
 
 /* Ambient Background Layers */

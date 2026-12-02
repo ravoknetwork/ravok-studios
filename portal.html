@@ -390,8 +390,7 @@
     </style>
 </head>
 <body>
-    <div class="rvk-bg-glow"></div>
-    <div class="rvk-bg-grid"></div>
+    <canvas id="ravok-live-bg"></canvas>
 
     <header class="rvk-header">
         <div class="rvk-nav">
@@ -528,6 +527,7 @@
 
     <div class="rvk-toast" id="rvk-toast"><i class="fa-solid fa-check-circle" style="color:var(--gold);"></i><span id="rvk-toast-msg"></span></div>
 
+    <script src="/assets/ravok-bg.js"></script>
     <script>
         let sugestoesCache = [];
         let filtroAtual = 'todas';
