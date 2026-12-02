@@ -626,6 +626,69 @@
 
         .menu-card:hover .menu-banner img { transform: scale(1.03); }
 
+        .menu-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(5, 8, 16, 0.84);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: all 0.18s;
+        }
+
+        .menu-nav-btn:hover { background: var(--gold); color: #050811; }
+        .menu-nav-btn.prev { left: 9px; }
+        .menu-nav-btn.next { right: 9px; }
+
+        .menu-slide-count {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: rgba(5, 8, 16, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--gold-bright);
+        }
+
+        .btn-sync-prints {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 10px;
+            background: rgba(245, 197, 66, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-sync-prints:hover {
+            background: var(--gold);
+            color: #050811;
+        }
+
+        .lb-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .zoom-hint {
             position: absolute;
             bottom: 10px;
@@ -750,11 +813,6 @@
             </nav>
 
             <div class="rvk-nav-right">
-                <button class="rvk-ip-pill" onclick="copiarIP()" title="Clique para copiar o IP">
-                    <span class="rvk-dot" id="nav-status-dot"></span>
-                    <span id="nav-ip-text">1.21.11+ • REDE RAVOK</span>
-                    <i class="fa-regular fa-copy" style="color:var(--cyan);"></i>
-                </button>
                 <a href="/painel" class="rvk-btn-staff"><i class="fa-solid fa-shield-halved"></i> Staff</a>
             </div>
         </div>
@@ -775,11 +833,6 @@
                     <p class="hero-desc">
                         Um servidor de <strong>Minecraft Survival Custom</strong> feito à mão com <strong>pacote de textura 100% autoral em PT-BR</strong>, menus exclusivos, dungeons com bosses, sistemas próprios em Skript, economia balanceada e eventos ao vivo com a comunidade.
                     </p>
-                    <div class="hero-actions">
-                        <a href="/loja" class="btn-rvk btn-rvk-gold"><i class="fa-solid fa-crown"></i> Loja Oficial</a>
-                        <a href="#menus" class="btn-rvk btn-rvk-glass"><i class="fa-solid fa-palette"></i> Menus & Texturas</a>
-                        <a href="/portal" class="btn-rvk btn-rvk-glass"><i class="fa-solid fa-lightbulb"></i> Portal</a>
-                    </div>
                     <div class="hero-ip-row">
                         <div class="ip-box" onclick="copiarIP()">
                             <div>
@@ -856,8 +909,13 @@
                     <button class="prints-arrow next" onclick="moverSlide(1)" aria-label="Próxima"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <div class="prints-bar">
-                    <span class="rvk-badge rvk-badge-cyan" id="prints-mode-badge"><i class="fa-solid fa-rotate"></i> Prints das últimas 24h</span>
-                    <div class="prints-dots" id="prints-dots"></div>
+                    <span class="rvk-badge rvk-badge-cyan" id="prints-mode-badge"><i class="fa-solid fa-globe"></i> Aprovadas com 🌐 / 3+ votos (24h)</span>
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                        <div class="prints-dots" id="prints-dots"></div>
+                        <button class="btn-sync-prints" id="btn-sync-prints" onclick="sincronizarPrints()">
+                            <i class="fa-solid fa-rotate" id="sync-ico"></i> Sincronizar
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1056,14 +1114,21 @@
         </section>
     </main>
 
-    <!-- LIGHTBOX PREVIEW -->
+    <!-- LIGHTBOX PREVIEW COM SETAS -->
     <div class="lightbox" id="lightbox" onclick="if(event.target===this) fecharZoom()">
         <div class="lightbox-inner">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
                 <h3 class="font-display" id="lb-title" style="color:var(--gold-bright);">Preview</h3>
-                <button onclick="fecharZoom()" style="background:rgba(255,255,255,0.08);border:1px solid var(--border-2);color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="font-mono" id="lb-counter" style="font-size:0.78rem;color:var(--text-2);"></span>
+                    <button onclick="fecharZoom()" style="background:rgba(255,255,255,0.08);border:1px solid var(--border-2);color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
             </div>
-            <img id="lb-img" src="" alt="Preview ampliado">
+            <div class="lb-stage">
+                <button class="prints-arrow prev" id="lb-prev" onclick="moverZoom(-1)" style="display:none;"><i class="fa-solid fa-chevron-left"></i></button>
+                <img id="lb-img" src="" alt="Preview ampliado">
+                <button class="prints-arrow next" id="lb-next" onclick="moverZoom(1)" style="display:none;"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
         </div>
     </div>
 
@@ -1177,142 +1242,188 @@
             }
         }
 
-        async function carregarPrints() {
+        async function carregarPrints(force = false) {
             try {
-                const r = await fetch(`${API_URL}/midia_prints`);
+                const url = force ? `${API_URL}/midia_prints?force=1` : `${API_URL}/midia_prints`;
+                const r = await fetch(url);
                 const d = await r.json();
                 if (d && Array.isArray(d.prints)) {
                     printsList = d.prints;
                     slideIdx = 0;
                     const badge = document.getElementById('prints-mode-badge');
                     if (badge) {
-                        badge.innerHTML = d.modo === '24h'
-                            ? `<i class="fa-solid fa-fire"></i> ${printsList.length} print(s) de hoje (reseta a cada 24h)`
-                            : `<i class="fa-solid fa-images"></i> ${printsList.length} print(s) recentes de #📷｜𝗺𝗶́𝗱𝗶𝗮`;
+                        badge.innerHTML = printsList.length
+                            ? (d.modo === '24h'
+                                ? `<i class="fa-solid fa-globe"></i> ${printsList.length} print(s) aprovadas hoje (🌐 / ${d.votos_min || 3}+ votos)`
+                                : `<i class="fa-solid fa-images"></i> ${printsList.length} print(s) aprovadas de #📷｜𝗺𝗶́𝗱𝗶𝗮`)
+                            : `<i class="fa-solid fa-globe"></i> Reaja com positivo (3+ votos) ou 🌐 em #📷｜𝗺𝗶́𝗱𝗶𝗮`;
                     }
                     renderPrints();
                     reiniciarAutoSlide();
+                    if (force) showToast(printsList.length ? `Sincronizado! ${printsList.length} print(s) carregadas.` : 'Sincronizado! Nenhuma print aprovada com 3+ votos / 🌐 ainda.');
                 }
             } catch (_) {
                 renderPrints();
+                if (force) showToast('Não foi possível sincronizar agora.');
             }
         }
 
-        // ==================== MENUS & PACK ====================
+        async function sincronizarPrints() {
+            const ico = document.getElementById('sync-ico');
+            if (ico) ico.classList.add('fa-spin');
+            await carregarPrints(true);
+            setTimeout(() => { if (ico) ico.classList.remove('fa-spin'); }, 500);
+        }
+
+        // ==================== MENUS & PACK COM SETAS DE GALERIA ====================
         const MENUS_DATA = [
             {
+                id: 'shop',
                 cat: 'economia',
                 tag: 'SHOP CONFIG',
                 accent: '#f5c542',
-                img: '/assets/showcase/b_shop.jpg',
+                imgs: ['/assets/showcase/b_shop.jpg', '/assets/showcase/menu_shop.png'],
                 title: 'Shop Config — Loja Geral',
                 desc: 'Interface pixel-art completa para compra e venda de blocos, minérios, farms, alimentos e redstone com escolha de quantidade personalizada.',
                 cmds: ['/shop', '/sellall', 'ShopGUI / ExcellentShop']
             },
             {
+                id: 'coinshop',
                 cat: 'economia',
                 tag: 'COINSHOP CONFIG',
                 accent: '#fbbf24',
-                img: '/assets/showcase/b_coinshop.jpg',
+                imgs: ['/assets/showcase/b_coinshop.jpg', '/assets/showcase/b_coinshop_2.jpg', '/assets/showcase/b_coinshop_3.jpg'],
                 title: 'CoinShop Config — Loja de Coins',
                 desc: 'Loja premium com 18 ícones pixel-art 16×16 exclusivos: Ranks, Chaves, Pets, Mochilas, Chapéus, Partículas, Skins de Ferramentas e Livros.',
                 cmds: ['/coinshop', '18 Ícones 16×16', 'Moeda Especial']
             },
             {
+                id: 'leilao',
                 cat: 'economia',
                 tag: 'LEILÃO & BAÚ CONFIG',
                 accent: '#00d2ff',
-                img: '/assets/showcase/b_leilao.jpg',
+                imgs: ['/assets/showcase/b_leilao.jpg', '/assets/showcase/menu_leilao.png'],
                 title: 'Leilão & Loja de Baú Config',
                 desc: 'Mercado global entre jogadores (/leilao) e lojas físicas de baú com interface própria na paleta azul-marinho e ouro da Rede Ravok.',
                 cmds: ['/leilao', 'ChestShop', 'Economia Player']
             },
             {
+                id: 'esc',
                 cat: 'interface',
                 tag: 'ESC MENU CONFIG',
                 accent: '#38bdf8',
-                img: '/assets/showcase/b_esc.jpg',
+                imgs: ['/assets/showcase/b_esc.jpg', '/assets/showcase/b_esc_2.jpg'],
                 title: 'Menu ESC & Discord Config',
                 desc: 'Até a tela de pausa do Minecraft foi personalizada! Visual exclusivo RAVOK com botão direto para entrar no Discord oficial.',
                 cmds: ['Tecla ESC', 'Atalho Discord', 'Pack Universal']
             },
             {
+                id: 'itemjoin',
                 cat: 'interface',
                 tag: 'MENU PRINCIPAL',
                 accent: '#a855f7',
-                img: '/assets/showcase/b_itemjoin.jpg',
+                imgs: ['/assets/showcase/b_itemjoin.jpg', '/assets/showcase/menu_itemjoin.png'],
                 title: 'Menu Principal (ItemJoin Config)',
                 desc: 'Item exclusivo na hotbar com ícone da Rede Ravok que abre toda a central de menus, warps, loja, correio e masmorras em 1 clique.',
                 cmds: ['/menu', 'Item na Hotbar', '298 Menus']
             },
             {
+                id: 'correio',
                 cat: 'interface',
                 tag: 'CORREIO CONFIG',
                 accent: '#22c55e',
-                img: '/assets/showcase/b_correio.jpg',
+                imgs: ['/assets/showcase/b_correio.jpg'],
                 title: 'Correio Config — Caixa Postal',
                 desc: 'Receba recompensas de eventos, prêmios de sorteios, entregas da Loja e presentes de amigos direto no seu correio in-game sem perder nada.',
                 cmds: ['/correio', 'ravok_correio.sk', 'Seguro']
             },
             {
+                id: 'masmorra',
                 cat: 'aventura',
                 tag: 'MASMORRA CONFIG',
                 accent: '#f43f5e',
-                img: '/assets/showcase/b_masmorra.jpg',
+                imgs: ['/assets/showcase/b_masmorra.jpg'],
                 title: 'Masmorras Config — Dungeons & Boreal',
                 desc: 'Explore dungeons autorais (incluindo a Masmorra Boreal) com missões internas, bosses, hologramas, combate balanceado e loot lendário.',
                 cmds: ['/masmorra', 'Masmorra Boreal', 'Bosses & Loot']
             },
             {
+                id: 'dragoes',
                 cat: 'aventura',
                 tag: 'DRAGÕES & ITENS',
                 accent: '#f59e0b',
-                img: '/assets/showcase/b_dragoes.jpg',
+                imgs: ['/assets/showcase/b_dragoes.jpg'],
                 title: 'Armaduras, Cajados & Dragões',
                 desc: 'Equipamentos lendários com habilidades ativas, efeitos de plasma e o Livro dos Dragões 100% traduzido para português.',
                 cmds: ['Armaduras Custom', 'Cajados', 'Livro dos Dragões']
             },
             {
+                id: 'passe',
                 cat: 'economia',
                 tag: 'PASSE & BOLSA',
                 accent: '#ec4899',
-                img: '/assets/showcase/b_passe.jpg',
+                imgs: ['/assets/showcase/b_passe.jpg'],
                 title: 'Passe de Temporada, Bolsa & Trocas',
                 desc: 'Complete desafios no Passe da Rede Ravok, guarde recursos extras na Bolsa Ravok e faça trocas 100% seguras com outros jogadores.',
                 cmds: ['/passe', '/bolsa', '/trocar']
             },
             {
+                id: 'warps',
                 cat: 'interface',
                 tag: 'WARPS & TAGS',
                 accent: '#00d2ff',
-                img: '/assets/showcase/b_warps.jpg',
+                imgs: ['/assets/showcase/b_warps.jpg'],
                 title: 'PlayerWarps & Tags Cosméticas',
                 desc: 'Crie warps públicos para sua loja ou cidade (/pw 100% PT-BR) e personalize seu nick no chat e TAB com tags cosméticas exclusivas.',
                 cmds: ['/pw', '/tags', '100% PT-BR']
             }
         ];
 
+        const menuSlideIdx = {};
+
         function renderMenus(filtro = 'todos') {
             const grid = document.getElementById('menus-grid');
             const lista = filtro === 'todos' ? MENUS_DATA : MENUS_DATA.filter(m => m.cat === filtro);
-            grid.innerHTML = lista.map(m => `
-                <article class="menu-card" style="--accent:${m.accent};">
-                    <div class="menu-banner" onclick="abrirZoom('${m.img}', '${m.title}')">
-                        <img src="${m.img}" alt="${m.title}">
-                        <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar</span>
-                    </div>
-                    <div class="menu-body">
-                        <div>
-                            <span class="menu-tag-inline">${m.tag}</span>
-                            <h3>${m.title}</h3>
-                            <p>${m.desc}</p>
+            grid.innerHTML = lista.map(m => {
+                const idx = menuSlideIdx[m.id] || 0;
+                const curImg = m.imgs[idx] || m.imgs[0];
+                const multi = m.imgs.length > 1;
+                return `
+                    <article class="menu-card" style="--accent:${m.accent};">
+                        <div class="menu-banner" onclick="abrirZoomMenu('${m.id}')">
+                            <img id="mimg-${m.id}" src="${curImg}" alt="${m.title}">
+                            ${multi ? `
+                                <button class="menu-nav-btn prev" onclick="event.stopPropagation(); moverMenuSlide('${m.id}', -1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button class="menu-nav-btn next" onclick="event.stopPropagation(); moverMenuSlide('${m.id}', 1)" aria-label="Próxima"><i class="fa-solid fa-chevron-right"></i></button>
+                                <span class="menu-slide-count" id="mcnt-${m.id}">${idx + 1}/${m.imgs.length}</span>
+                            ` : ''}
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar</span>
                         </div>
-                        <div class="menu-cmd-row">
-                            ${m.cmds.map(c => `<span class="cmd-pill">${c}</span>`).join('')}
+                        <div class="menu-body">
+                            <div>
+                                <span class="menu-tag-inline">${m.tag}</span>
+                                <h3>${m.title}</h3>
+                                <p>${m.desc}</p>
+                            </div>
+                            <div class="menu-cmd-row">
+                                ${m.cmds.map(c => `<span class="cmd-pill">${c}</span>`).join('')}
+                            </div>
                         </div>
-                    </div>
-                </article>
-            `).join('');
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function moverMenuSlide(id, delta) {
+            const m = MENUS_DATA.find(x => x.id === id);
+            if (!m || m.imgs.length < 2) return;
+            const cur = menuSlideIdx[id] || 0;
+            const next = (cur + delta + m.imgs.length) % m.imgs.length;
+            menuSlideIdx[id] = next;
+            const imgEl = document.getElementById('mimg-' + id);
+            const cntEl = document.getElementById('mcnt-' + id);
+            if (imgEl) imgEl.src = m.imgs[next];
+            if (cntEl) cntEl.innerText = `${next + 1}/${m.imgs.length}`;
         }
 
         function filtrarMenus(cat, btn) {
@@ -1321,10 +1432,39 @@
             renderMenus(cat);
         }
 
+        let lbImgs = [];
+        let lbIdx = 0;
+
         function abrirZoom(src, title) {
-            document.getElementById('lb-img').src = src;
+            abrirZoomLista([src], 0, title);
+        }
+
+        function abrirZoomMenu(id) {
+            const m = MENUS_DATA.find(x => x.id === id);
+            if (!m) return;
+            abrirZoomLista(m.imgs, menuSlideIdx[id] || 0, m.title);
+        }
+
+        function abrirZoomLista(imgs, idx, title) {
+            lbImgs = imgs;
+            lbIdx = idx;
             document.getElementById('lb-title').innerText = title;
+            atualizarLightbox();
             document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function atualizarLightbox() {
+            document.getElementById('lb-img').src = lbImgs[lbIdx];
+            const multi = lbImgs.length > 1;
+            document.getElementById('lb-prev').style.display = multi ? 'block' : 'none';
+            document.getElementById('lb-next').style.display = multi ? 'block' : 'none';
+            document.getElementById('lb-counter').innerText = multi ? `${lbIdx + 1} / ${lbImgs.length}` : '';
+        }
+
+        function moverZoom(delta) {
+            if (lbImgs.length < 2) return;
+            lbIdx = (lbIdx + delta + lbImgs.length) % lbImgs.length;
+            atualizarLightbox();
         }
 
         function fecharZoom() {
@@ -1372,7 +1512,6 @@
                 if (mc && mc.ip) {
                     serverIP = mc.ip;
                     document.getElementById('hero-ip-val').innerText = mc.ip;
-                    document.getElementById('nav-ip-text').innerText = mc.ip;
                 }
                 if (mc && typeof mc.playersOnline === 'number') {
                     document.getElementById('stat-players').innerText = mc.playersOnline;
