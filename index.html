@@ -1181,7 +1181,7 @@
             </div>
 
             <div class="filter-row">
-                <button class="tab-btn active" onclick="filtrarMenus('todos', this)">Todos (10)</button>
+                <button class="tab-btn active" onclick="filtrarMenus('todos', this)">Todos (11)</button>
                 <button class="tab-btn" onclick="filtrarMenus('economia', this)">💰 Economia & Lojas</button>
                 <button class="tab-btn" onclick="filtrarMenus('aventura', this)">⚔️ Aventura & Dungeons</button>
                 <button class="tab-btn" onclick="filtrarMenus('interface', this)">🎨 Interface & Social</button>
@@ -1371,111 +1371,19 @@
             setTimeout(() => { if (ico) ico.classList.remove('fa-spin'); }, 500);
         }
 
-        // ==================== MENUS & PACK COM SETAS DE GALERIA ====================
-        const MENUS_DATA = [
-            {
-                id: 'shop',
-                cat: 'economia',
-                tag: 'SHOP CONFIG',
-                accent: '#f5c542',
-                imgs: ['/assets/showcase/b_shop.jpg', '/assets/showcase/menu_shop.png'],
-                title: 'Shop Config — Loja Geral',
-                desc: 'Interface pixel-art completa para compra e venda de blocos, minérios, farms, alimentos e redstone com escolha de quantidade personalizada.',
-                cmds: ['/shop', '/sellall', 'ShopGUI / ExcellentShop']
-            },
-            {
-                id: 'coinshop',
-                cat: 'economia',
-                tag: 'COINSHOP CONFIG',
-                accent: '#fbbf24',
-                imgs: ['/assets/showcase/b_coinshop.jpg', '/assets/showcase/b_coinshop_2.jpg', '/assets/showcase/b_coinshop_3.jpg'],
-                title: 'CoinShop Config — Loja de Coins',
-                desc: 'Loja premium com 18 ícones pixel-art 16×16 exclusivos: Ranks, Chaves, Pets, Mochilas, Chapéus, Partículas, Skins de Ferramentas e Livros.',
-                cmds: ['/coinshop', '18 Ícones 16×16', 'Moeda Especial']
-            },
-            {
-                id: 'leilao',
-                cat: 'economia',
-                tag: 'LEILÃO & BAÚ CONFIG',
-                accent: '#00d2ff',
-                imgs: ['/assets/showcase/b_leilao.jpg', '/assets/showcase/menu_leilao.png'],
-                title: 'Leilão & Loja de Baú Config',
-                desc: 'Mercado global entre jogadores (/leilao) e lojas físicas de baú com interface própria na paleta azul-marinho e ouro da Rede Ravok.',
-                cmds: ['/leilao', 'ChestShop', 'Economia Player']
-            },
-            {
-                id: 'esc',
-                cat: 'interface',
-                tag: 'ESC MENU CONFIG',
-                accent: '#38bdf8',
-                imgs: ['/assets/showcase/b_esc.jpg', '/assets/showcase/b_esc_2.jpg'],
-                title: 'Menu ESC & Discord Config',
-                desc: 'Até a tela de pausa do Minecraft foi personalizada! Visual exclusivo RAVOK com botão direto para entrar no Discord oficial.',
-                cmds: ['Tecla ESC', 'Atalho Discord', 'Pack Universal']
-            },
-            {
-                id: 'itemjoin',
-                cat: 'interface',
-                tag: 'MENU PRINCIPAL',
-                accent: '#a855f7',
-                imgs: ['/assets/showcase/b_itemjoin.jpg', '/assets/showcase/menu_itemjoin.png'],
-                title: 'Menu Principal (ItemJoin Config)',
-                desc: 'Item exclusivo na hotbar com ícone da Rede Ravok que abre toda a central de menus, warps, loja, correio e masmorras em 1 clique.',
-                cmds: ['/menu', 'Item na Hotbar', '298 Menus']
-            },
-            {
-                id: 'correio',
-                cat: 'interface',
-                tag: 'CORREIO CONFIG',
-                accent: '#22c55e',
-                imgs: ['/assets/showcase/b_correio.jpg'],
-                title: 'Correio Config — Caixa Postal',
-                desc: 'Receba recompensas de eventos, prêmios de sorteios, entregas da Loja e presentes de amigos direto no seu correio in-game sem perder nada.',
-                cmds: ['/correio', 'ravok_correio.sk', 'Seguro']
-            },
-            {
-                id: 'masmorra',
-                cat: 'aventura',
-                tag: 'MASMORRA CONFIG',
-                accent: '#f43f5e',
-                imgs: ['/assets/showcase/b_masmorra.jpg'],
-                title: 'Masmorras Config — Dungeons & Boreal',
-                desc: 'Explore dungeons autorais (incluindo a Masmorra Boreal) com missões internas, bosses, hologramas, combate balanceado e loot lendário.',
-                cmds: ['/masmorra', 'Masmorra Boreal', 'Bosses & Loot']
-            },
-            {
-                id: 'dragoes',
-                cat: 'aventura',
-                tag: 'DRAGÕES & ITENS',
-                accent: '#f59e0b',
-                imgs: ['/assets/showcase/b_dragoes.jpg'],
-                title: 'Armaduras, Cajados & Dragões',
-                desc: 'Equipamentos lendários com habilidades ativas, efeitos de plasma e o Livro dos Dragões 100% traduzido para português.',
-                cmds: ['Armaduras Custom', 'Cajados', 'Livro dos Dragões']
-            },
-            {
-                id: 'passe',
-                cat: 'economia',
-                tag: 'PASSE & BOLSA',
-                accent: '#ec4899',
-                imgs: ['/assets/showcase/b_passe.jpg'],
-                title: 'Passe de Temporada, Bolsa & Trocas',
-                desc: 'Complete desafios no Passe da Rede Ravok, guarde recursos extras na Bolsa Ravok e faça trocas 100% seguras com outros jogadores.',
-                cmds: ['/passe', '/bolsa', '/trocar']
-            },
-            {
-                id: 'warps',
-                cat: 'interface',
-                tag: 'WARPS & TAGS',
-                accent: '#00d2ff',
-                imgs: ['/assets/showcase/b_warps.jpg'],
-                title: 'PlayerWarps & Tags Cosméticas',
-                desc: 'Crie warps públicos para sua loja ou cidade (/pw 100% PT-BR) e personalize seu nick no chat e TAB com tags cosméticas exclusivas.',
-                cmds: ['/pw', '/tags', '100% PT-BR']
-            }
-        ];
-
+        // ==================== MENUS & PACK COM SETAS DE GALERIA (CARREGADO DO PACOTE REAL) ====================
+        let MENUS_DATA = [];
         const menuSlideIdx = {};
+
+        async function carregarMenusManifest() {
+            try {
+                const r = await fetch('/assets/showcase/menus/manifest.json?v=1');
+                MENUS_DATA = await r.json();
+            } catch (_) {
+                MENUS_DATA = [];
+            }
+            renderMenus('todos');
+        }
 
         function renderMenus(filtro = 'todos') {
             const grid = document.getElementById('menus-grid');
@@ -1618,7 +1526,7 @@
             } catch (_) {}
         }
 
-        renderMenus('todos');
+        carregarMenusManifest();
         carregarPrints();
         carregarDados();
         setInterval(carregarDados, 15000);

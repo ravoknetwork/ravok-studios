@@ -1,0 +1,220 @@
+[
+  {
+    "id": "shop",
+    "cat": "economia",
+    "tag": "SHOP CONFIG",
+    "accent": "#f5c542",
+    "title": "Shop Config — Loja Geral",
+    "desc": "Economia completa do Survival com menus de blocos, farms, decoração, compra por quantidade e venda rápida.",
+    "cmds": [
+      "/shop",
+      "/sellall",
+      "ShopGUI"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/shop_0_cover.jpg",
+      "/assets/showcase/menus/shop_1.jpg",
+      "/assets/showcase/menus/shop_2.jpg",
+      "/assets/showcase/menus/shop_3.jpg",
+      "/assets/showcase/menus/shop_4.jpg"
+    ]
+  },
+  {
+    "id": "coinshop",
+    "cat": "economia",
+    "tag": "COINSHOP CONFIG",
+    "accent": "#fbbf24",
+    "title": "CoinShop Config — Loja de Coins",
+    "desc": "Loja premium de Coins com 18 ícones 16×16 exclusivos: Ranks, Chaves, Pets, Mochilas, Partículas e Skins.",
+    "cmds": [
+      "/coinshop",
+      "18 Ícones 16×16",
+      "Coins"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/coinshop_0_cover.jpg",
+      "/assets/showcase/menus/coinshop_1.jpg",
+      "/assets/showcase/menus/coinshop_2.jpg",
+      "/assets/showcase/menus/coinshop_3.jpg",
+      "/assets/showcase/menus/coinshop_4.jpg"
+    ]
+  },
+  {
+    "id": "leilao",
+    "cat": "economia",
+    "tag": "LEILÃO & BAÚ",
+    "accent": "#00d2ff",
+    "title": "Leilão & Loja de Baú",
+    "desc": "Compre e venda itens com outros jogadores no mercado global (/leilao) ou monte sua própria loja de baú.",
+    "cmds": [
+      "/leilao",
+      "ChestShop",
+      "Economia"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/leilao_0_cover.jpg",
+      "/assets/showcase/menus/leilao_1.jpg",
+      "/assets/showcase/menus/leilao_2.jpg",
+      "/assets/showcase/menus/leilao_3.jpg",
+      "/assets/showcase/menus/leilao_4.jpg"
+    ]
+  },
+  {
+    "id": "correio",
+    "cat": "interface",
+    "tag": "CORREIO CONFIG",
+    "accent": "#22c55e",
+    "title": "Correio Config — Caixa Postal",
+    "desc": "Sistema de correio próprio para receber prêmios de eventos, entregas e presentes sem perder itens.",
+    "cmds": [
+      "/correio",
+      "Caixa Postal",
+      "ravok_correio.sk"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/correio_0_cover.jpg",
+      "/assets/showcase/menus/correio_1.jpg",
+      "/assets/showcase/menus/correio_2.jpg"
+    ]
+  },
+  {
+    "id": "masmorra",
+    "cat": "aventura",
+    "tag": "MASMORRA CONFIG",
+    "accent": "#f43f5e",
+    "title": "Masmorras Config — Dungeons",
+    "desc": "Explore masmorras autorais com bosses, missões internas, encantador próprio e recompensas exclusivas.",
+    "cmds": [
+      "/masmorra",
+      "Masmorra Boreal",
+      "Bosses"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/masmorra_0_cover.jpg",
+      "/assets/showcase/menus/masmorra_1.jpg",
+      "/assets/showcase/menus/masmorra_2.jpg",
+      "/assets/showcase/menus/masmorra_3.jpg",
+      "/assets/showcase/menus/masmorra_4.jpg"
+    ]
+  },
+  {
+    "id": "passe",
+    "cat": "economia",
+    "tag": "PASSE & TROCAS",
+    "accent": "#ec4899",
+    "title": "Passe de Batalha & Trocas",
+    "desc": "Complete desafios semanais e diários no Passe de Temporada e faça trocas 100% seguras entre jogadores.",
+    "cmds": [
+      "/passe",
+      "/trocar",
+      "/bolsa"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/passe_0_cover.jpg",
+      "/assets/showcase/menus/passe_1.jpg",
+      "/assets/showcase/menus/passe_2.jpg",
+      "/assets/showcase/menus/passe_3.jpg",
+      "/assets/showcase/menus/passe_4.jpg"
+    ]
+  },
+  {
+    "id": "skills",
+    "cat": "aventura",
+    "tag": "SKILLS & JOBS",
+    "accent": "#38bdf8",
+    "title": "Skills & Profissões (Jobs)",
+    "desc": "Evolua suas habilidades no AuraSkills, desbloqueie poderes passivos e ganhe dinheiro trabalhando em Jobs.",
+    "cmds": [
+      "/skills",
+      "/jobs",
+      "AuraSkills"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/skills_0_cover.jpg",
+      "/assets/showcase/menus/skills_1.jpg",
+      "/assets/showcase/menus/skills_2.jpg",
+      "/assets/showcase/menus/skills_3.jpg",
+      "/assets/showcase/menus/skills_4.jpg"
+    ]
+  },
+  {
+    "id": "cosmeticos",
+    "cat": "interface",
+    "tag": "COSMÉTICOS & PETS",
+    "accent": "#a855f7",
+    "title": "Cosméticos, Pets & Skins",
+    "desc": "Personalize seu personagem com chapéus, partículas, pets companheiros e skins exclusivas de armas/ferramentas.",
+    "cmds": [
+      "/cosmeticos",
+      "/pets",
+      "/skins"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/cosmeticos_0_cover.jpg",
+      "/assets/showcase/menus/cosmeticos_1.jpg",
+      "/assets/showcase/menus/cosmeticos_2.jpg",
+      "/assets/showcase/menus/cosmeticos_3.jpg",
+      "/assets/showcase/menus/cosmeticos_4.jpg"
+    ]
+  },
+  {
+    "id": "crates",
+    "cat": "economia",
+    "tag": "CAIXAS & KITS",
+    "accent": "#f59e0b",
+    "title": "Caixas (Crates) & Kits",
+    "desc": "Veja todas as recompensas das Caixas Comum, Rara, Épica e Superior e resgate seus kits diários e VIPs.",
+    "cmds": [
+      "/warp caixas",
+      "/kits",
+      "Crates"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/crates_0_cover.jpg",
+      "/assets/showcase/menus/crates_1.jpg",
+      "/assets/showcase/menus/crates_2.jpg",
+      "/assets/showcase/menus/crates_3.jpg",
+      "/assets/showcase/menus/crates_4.jpg"
+    ]
+  },
+  {
+    "id": "warps",
+    "cat": "interface",
+    "tag": "WARPS, RTP & TAGS",
+    "accent": "#00d2ff",
+    "title": "Warps, Teleporte & Tags",
+    "desc": "Viaje rápido pelos mundos com o menu de RTP, crie warps públicos (/pw) e equipe tags exclusivas no chat.",
+    "cmds": [
+      "/warps",
+      "/rtp",
+      "/tags"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/warps_0_cover.jpg",
+      "/assets/showcase/menus/warps_1.jpg",
+      "/assets/showcase/menus/warps_2.jpg",
+      "/assets/showcase/menus/warps_3.jpg",
+      "/assets/showcase/menus/warps_4.jpg"
+    ]
+  },
+  {
+    "id": "esc",
+    "cat": "interface",
+    "tag": "ESC & GUIA",
+    "accent": "#38bdf8",
+    "title": "Menu ESC & Guia do Servidor",
+    "desc": "Interface de pausa personalizada com botão do Discord, guia completo do servidor, configurações e rankings.",
+    "cmds": [
+      "Tecla ESC",
+      "/ajuda",
+      "/configs"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/esc_0_cover.jpg",
+      "/assets/showcase/menus/esc_1.jpg",
+      "/assets/showcase/menus/esc_2.jpg",
+      "/assets/showcase/menus/esc_3.jpg",
+      "/assets/showcase/menus/esc_4.jpg"
+    ]
+  }
+]
