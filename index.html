@@ -1377,7 +1377,7 @@
 
         async function carregarMenusManifest() {
             try {
-                const r = await fetch('/assets/showcase/menus/manifest.json?v=2');
+                const r = await fetch('/assets/showcase/menus/manifest.json?v=3');
                 MENUS_DATA = await r.json();
             } catch (_) {
                 MENUS_DATA = [];
