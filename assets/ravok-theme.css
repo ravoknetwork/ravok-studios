@@ -277,6 +277,43 @@ body {
     background: rgba(245, 197, 66, 0.08);
 }
 
+.rvk-btn-discord {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5865F2, #4752C4);
+    border: 1px solid rgba(148, 163, 255, 0.35);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
+    transition: all 0.2s ease;
+}
+
+.rvk-btn-discord:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 6px 22px rgba(88, 101, 242, 0.5);
+    color: #ffffff;
+}
+
+.btn-rvk-discord {
+    background: linear-gradient(135deg, #5865F2, #4752C4);
+    color: #ffffff;
+    border: 1px solid rgba(148, 163, 255, 0.35);
+    box-shadow: 0 8px 26px rgba(88, 101, 242, 0.38);
+}
+
+.btn-rvk-discord:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 32px rgba(88, 101, 242, 0.52);
+    color: #ffffff;
+}
+
 /* =========================================================
    TACTILE GAMING BUTTONS
    ========================================================= */
