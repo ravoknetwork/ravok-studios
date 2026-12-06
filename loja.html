@@ -907,13 +907,21 @@
             </div>
 
             <div class="staff-tags-grid">
+                <div class="staff-tag-card" style="border-color:rgba(56,217,255,0.42);background:linear-gradient(145deg,rgba(14,25,52,0.92),rgba(10,16,34,0.92));">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_owner.png" alt="Medalha Fundador">
+                        <img class="st-prefix" src="/assets/tags/premium/tag_fundador.gif" alt="Tag Animada FUNDADOR">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Fundador (Animada)</span><span class="staff-tag-tier" style="background:rgba(56,217,255,0.16);color:var(--cyan);border-color:rgba(56,217,255,0.35);">Exclusiva</span></div>
+                    <p class="staff-tag-desc">Tag animada com brilho ciano-ouro exclusiva do fundador da Rede Ravok.</p>
+                </div>
                 <div class="staff-tag-card">
                     <div class="staff-tag-preview">
                         <img class="st-medal" src="/assets/tags/equipe/medal_owner.png" alt="Medalha Dono">
                         <img class="st-prefix" src="/assets/tags/equipe/prefix_owner.png" alt="Tag DONO">
                     </div>
-                    <div class="staff-tag-meta"><span class="staff-tag-role">Dono / Fundador</span><span class="staff-tag-tier">Diretoria</span></div>
-                    <p class="staff-tag-desc">Tag máxima da Rede Ravok reservada ao fundador e idealizador do Reino Escondido.</p>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Dono</span><span class="staff-tag-tier">Diretoria</span></div>
+                    <p class="staff-tag-desc">Prefixo oficial da diretoria e liderança máxima do Reino Escondido.</p>
                 </div>
                 <div class="staff-tag-card">
                     <div class="staff-tag-preview">
@@ -1284,7 +1292,7 @@
             }
             let localProds = [];
             try {
-                const r2 = await fetch('/assets/loja_produtos.json?v=2');
+                const r2 = await fetch('/assets/loja_produtos.json?v=3');
                 localProds = await r2.json();
             } catch (_) {}
 

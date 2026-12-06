@@ -640,8 +640,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: GUERREIRO",
     "description": "Aço forjado dos guerreiros do Reino Escondido com brilho diagonal animado.",
-    "price": 4.9,
-    "oldPrice": 6.9,
+    "price": 14.9,
+    "oldPrice": 19.9,
     "perksList": [
       "Tag animada [GUERREIRO] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -660,8 +660,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: MAGO",
     "description": "Energia arcana ciano cristalina animada no Chat, TAB e Nametag.",
-    "price": 4.9,
-    "oldPrice": 6.9,
+    "price": 14.9,
+    "oldPrice": 19.9,
     "perksList": [
       "Tag animada [MAGO] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -680,8 +680,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: DRAGÃO",
     "description": "Chamas dracônicas com brilho animado — símbolo oficial da Rede Ravok.",
-    "price": 5.9,
-    "oldPrice": 7.9,
+    "price": 19.9,
+    "oldPrice": 24.9,
     "perksList": [
       "Tag animada [DRAGÃO] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -700,8 +700,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: FÊNIX",
     "description": "Fogo solar da fênix renascida com efeito animado em 4 quadros.",
-    "price": 5.9,
-    "oldPrice": 7.9,
+    "price": 19.9,
+    "oldPrice": 24.9,
     "perksList": [
       "Tag animada [FÊNIX] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -720,8 +720,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: SOMBRA",
     "description": "Vulto noturno em violeta sombrio com brilho diagonal animado.",
-    "price": 5.9,
-    "oldPrice": 7.9,
+    "price": 19.9,
+    "oldPrice": 24.9,
     "perksList": [
       "Tag animada [SOMBRA] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -740,8 +740,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: LENDA",
     "description": "Dourado lendário estilo VIP King com brilho metálico animado.",
-    "price": 6.9,
-    "oldPrice": 9.9,
+    "price": 24.9,
+    "oldPrice": 29.9,
     "perksList": [
       "Tag animada [LENDA] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -760,8 +760,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: MÍTICO",
     "description": "Púrpura místico com brilho arcano animado em tempo real.",
-    "price": 6.9,
-    "oldPrice": 9.9,
+    "price": 24.9,
+    "oldPrice": 29.9,
     "perksList": [
       "Tag animada [MÍTICO] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -780,8 +780,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: COROA",
     "description": "Nobreza dourada de Ravok para destacar seu nick no servidor.",
-    "price": 6.9,
-    "oldPrice": 9.9,
+    "price": 24.9,
+    "oldPrice": 29.9,
     "perksList": [
       "Tag animada [COROA] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -800,8 +800,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: CAOS",
     "description": "Carmesim sombrio do caos absoluto com brilho pulsante animado.",
-    "price": 7.9,
-    "oldPrice": 10.9,
+    "price": 29.9,
+    "oldPrice": 39.9,
     "perksList": [
       "Tag animada [CAOS] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -820,8 +820,8 @@
     "isPixelTag": true,
     "name": "TAG PREMIUM: ASTRAL",
     "description": "Brilho cósmico azul-estrela animado no TAB e acima da cabeça.",
-    "price": 7.9,
-    "oldPrice": 10.9,
+    "price": 29.9,
+    "oldPrice": 39.9,
     "perksList": [
       "Tag animada [ASTRAL] com brilho diagonal em 4 frames",
       "Exibida no Chat, TAB e Nametag acima do personagem",
@@ -829,65 +829,5 @@
       "Também disponível in-game na CoinShop por 450 Coins"
     ],
     "command": "lp user {player} permission set ravok.tagcustom.astral true"
-  },
-  {
-    "id": "tag-premium-rei",
-    "cat": "Tags Premium",
-    "badge": "REALEZA",
-    "badgeColor": "gold",
-    "icon": "🏆",
-    "image": "/assets/tags/premium/tag_rei.gif",
-    "isPixelTag": true,
-    "name": "TAG PREMIUM: REI",
-    "description": "Realeza pura em ouro maciço com animação contínua de brilho.",
-    "price": 8.9,
-    "oldPrice": 12.9,
-    "perksList": [
-      "Tag animada [REI] com brilho diagonal em 4 frames",
-      "Exibida no Chat, TAB e Nametag acima do personagem",
-      "Acesso permanente — equipe ou remova quando quiser via /tags",
-      "Também disponível in-game na CoinShop por 500 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.tagcustom.rei true"
-  },
-  {
-    "id": "tag-premium-supremo",
-    "cat": "Tags Premium",
-    "badge": "SUPREMA",
-    "badgeColor": "gold",
-    "icon": "💠",
-    "image": "/assets/tags/premium/tag_supremo.gif",
-    "isPixelTag": true,
-    "name": "TAG PREMIUM: SUPREMO",
-    "description": "Tag suprema em turquesa imperial — destaque máximo no servidor.",
-    "price": 9.9,
-    "oldPrice": 14.9,
-    "perksList": [
-      "Tag animada [SUPREMO] com brilho diagonal em 4 frames",
-      "Exibida no Chat, TAB e Nametag acima do personagem",
-      "Acesso permanente — equipe ou remova quando quiser via /tags",
-      "Também disponível in-game na CoinShop por 600 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.tagcustom.supremo true"
-  },
-  {
-    "id": "tag-premium-fundador",
-    "cat": "Tags Premium",
-    "badge": "EDIÇÃO ESPECIAL",
-    "badgeColor": "gold",
-    "icon": "🌟",
-    "image": "/assets/tags/premium/tag_fundador.gif",
-    "isPixelTag": true,
-    "name": "TAG PREMIUM: FUNDADOR",
-    "description": "Edição exclusiva com brilho ciano-ouro animado em 4 quadros.",
-    "price": 12.9,
-    "oldPrice": 17.9,
-    "perksList": [
-      "Tag animada [FUNDADOR] com brilho diagonal em 4 frames",
-      "Exibida no Chat, TAB e Nametag acima do personagem",
-      "Acesso permanente — equipe ou remova quando quiser via /tags",
-      "Também disponível in-game na CoinShop por 800 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.tagcustom.fundador true"
   }
 ]
