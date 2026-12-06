@@ -268,5 +268,26 @@
       "/assets/showcase/menus/esc_5.jpg",
       "/assets/showcase/menus/esc_6.jpg"
     ]
+  },
+  {
+    "id": "tags_premium",
+    "cat": "tags",
+    "tag": "TAGS PREMIUM & EQUIPE",
+    "accent": "#f5c542",
+    "title": "Tags Premium Animadas & Equipe",
+    "desc": "13 Tags Premium com brilho diagonal animado em 4 frames no Chat, TAB e Nametag + Prefixes e Medalhas oficiais exclusivas da Staff & Criadores.",
+    "cmds": [
+      "/tags",
+      "/lojatags",
+      "13 Animadas + 10 Staff"
+    ],
+    "imgs": [
+      "/assets/showcase/menus/tags_premium_0_cover.jpg",
+      "/assets/showcase/menus/tags_premium_3.jpg",
+      "/assets/showcase/menus/tags_premium_4.jpg",
+      "/assets/showcase/menus/tags_premium_1.jpg",
+      "/assets/showcase/menus/tags_premium_2.jpg",
+      "/assets/showcase/menus/tags_premium_5.jpg"
+    ]
   }
 ]

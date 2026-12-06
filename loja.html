@@ -650,6 +650,164 @@
             padding: 26px;
             box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
         }
+
+        /* PIXEL-ART ANIMATED TAGS IN STORE */
+        .prod-stage img.pixel-tag-img {
+            image-rendering: pixelated;
+            max-width: 82%;
+            max-height: 62px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 22px rgba(245, 197, 66, 0.35));
+        }
+
+        /* STAFF EXCLUSIVE TAGS SECTION */
+        .staff-tags-section {
+            margin-top: 64px;
+            padding: 36px 32px;
+            border-radius: 24px;
+            background: linear-gradient(155deg, rgba(11, 18, 37, 0.92), rgba(7, 11, 23, 0.96));
+            border: 1px solid rgba(56, 217, 255, 0.24);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .staff-tags-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), transparent);
+        }
+
+        .staff-tags-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .staff-tags-head h2 {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800;
+            margin: 8px 0 6px;
+            color: var(--text-1);
+        }
+
+        .staff-tags-head h2 span {
+            background: linear-gradient(135deg, var(--cyan), var(--gold-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .staff-tags-head p {
+            color: var(--text-2);
+            font-size: 0.9rem;
+            max-width: 660px;
+            margin: 0;
+        }
+
+        .staff-lock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(56, 217, 255, 0.1);
+            border: 1px solid rgba(56, 217, 255, 0.35);
+            color: var(--cyan);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .staff-tags-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 14px;
+        }
+
+        .staff-tag-card {
+            background: rgba(13, 21, 41, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .staff-tag-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 217, 255, 0.38);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .staff-tag-preview {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(5, 8, 18, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .staff-tag-preview img.st-medal {
+            height: 26px;
+            width: auto;
+            image-rendering: pixelated;
+        }
+
+        .staff-tag-preview img.st-prefix {
+            height: 28px;
+            max-width: 170px;
+            width: auto;
+            image-rendering: pixelated;
+            object-fit: contain;
+        }
+
+        .staff-tag-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .staff-tag-role {
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: var(--text-1);
+        }
+
+        .staff-tag-tier {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(245, 197, 66, 0.12);
+            color: var(--gold-bright);
+            border: 1px solid rgba(245, 197, 66, 0.25);
+        }
+
+        .staff-tag-desc {
+            font-size: 0.8rem;
+            color: var(--text-2);
+            line-height: 1.45;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
@@ -684,7 +842,7 @@
             <div>
                 <div class="rvk-badge"><i class="fa-solid fa-crown"></i> Entrega Direta via /resgatar</div>
                 <h1>LOJA OFICIAL DA <span>REDE RAVOK</span></h1>
-                <p>Garanta VIPs, Coins, Chaves, Encantamentos raros e Comandos exclusivos. Todos os pedidos são integrados diretamente ao servidor de Minecraft pelo plugin <strong>RavokSite</strong>.</p>
+                <p>Garanta VIPs, <strong>Tags Premium Animadas</strong>, Coins, Chaves, Encantamentos raros e Comandos exclusivos. Todos os pedidos são integrados diretamente ao servidor de Minecraft pelo plugin <strong>RavokSite</strong>.</p>
                 <div class="shop-trust-row">
                     <span class="trust-item"><i class="fa-solid fa-circle-check"></i> Resgate instantâneo no jogo</span>
                     <span class="trust-item"><i class="fa-solid fa-circle-check"></i> Suporte dedicado no Discord</span>
@@ -714,6 +872,7 @@
             <div class="cat-tabs" id="cat-tabs">
                 <button class="cat-btn active" data-cat="Todos" onclick="filtrarCat('Todos', this)">Todos <span class="cat-count" id="cnt-Todos">0</span></button>
                 <button class="cat-btn" data-cat="VIPs" onclick="filtrarCat('VIPs', this)">👑 VIPs <span class="cat-count" id="cnt-VIPs">0</span></button>
+                <button class="cat-btn" data-cat="Tags Premium" onclick="filtrarCat('Tags Premium', this)">🏷️ Tags Premium <span class="cat-count" id="cnt-Tags Premium">0</span></button>
                 <button class="cat-btn" data-cat="Coins" onclick="filtrarCat('Coins', this)">🪙 Coins <span class="cat-count" id="cnt-Coins">0</span></button>
                 <button class="cat-btn" data-cat="Chaves" onclick="filtrarCat('Chaves', this)">🗝️ Chaves <span class="cat-count" id="cnt-Chaves">0</span></button>
                 <button class="cat-btn" data-cat="Encantamentos" onclick="filtrarCat('Encantamentos', this)">✨ Encantamentos <span class="cat-count" id="cnt-Encantamentos">0</span></button>
@@ -735,6 +894,101 @@
 
         <!-- PRODUCTS GRID -->
         <div class="products-grid" id="grid-produtos"></div>
+
+        <!-- TAGS & MEDALHAS EXCLUSIVAS DA EQUIPE -->
+        <section class="staff-tags-section" id="tags-equipe">
+            <div class="staff-tags-head">
+                <div>
+                    <div class="rvk-badge rvk-badge-cyan"><i class="fa-solid fa-shield-halved"></i> Hierarquia & Criadores Oficiais</div>
+                    <h2>TAGS EXCLUSIVAS DA <span>EQUIPE RAVOK</span></h2>
+                    <p>Cada membro da Staff e parceiro oficial da Rede Ravok recebe uma <strong>tag pixel-art exclusiva</strong> e uma <strong>medalha única</strong> no chat, TAB e acima da cabeça. Essas tags não podem ser compradas — são conquistas oficiais da equipe!</p>
+                </div>
+                <span class="staff-lock-pill"><i class="fa-solid fa-lock"></i> Exclusivo Equipe • Não está à venda</span>
+            </div>
+
+            <div class="staff-tags-grid">
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_owner.png" alt="Medalha Dono">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_owner.png" alt="Tag DONO">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Dono / Fundador</span><span class="staff-tag-tier">Diretoria</span></div>
+                    <p class="staff-tag-desc">Tag máxima da Rede Ravok reservada ao fundador e idealizador do Reino Escondido.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_manager.png" alt="Medalha Gerente">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_manager.png" alt="Tag GERENTE">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Gerente</span><span class="staff-tag-tier">Gestão</span></div>
+                    <p class="staff-tag-desc">Coordenação geral da equipe, eventos oficiais, economia e operações da rede.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_admin.png" alt="Medalha Admin">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_admin.png" alt="Tag ADMIN">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Admin+</span><span class="staff-tag-tier">Administração</span></div>
+                    <p class="staff-tag-desc">Administração técnica, infraestrutura, segurança e suporte avançado aos jogadores.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_dev.png" alt="Medalha Dev">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_dev.png" alt="Tag DEV">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Desenvolvedor</span><span class="staff-tag-tier">Engenharia</span></div>
+                    <p class="staff-tag-desc">Criação de plugins autorais, Skripts exclusivos, texturas e integrações da Ravok.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_srmod.png" alt="Medalha SrMod">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_srmod.png" alt="Tag SRMOD">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Sr. Moderador</span><span class="staff-tag-tier">Moderação</span></div>
+                    <p class="staff-tag-desc">Liderança da equipe de moderação, revisão de denúncias e supervisão in-game.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_mod.png" alt="Medalha Mod">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_mod.png" alt="Tag MOD">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Moderador</span><span class="staff-tag-tier">Moderação</span></div>
+                    <p class="staff-tag-desc">Guardião das regras, proteção contra cheats e manutenção de um ambiente justo.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_helper.png" alt="Medalha Ajudante">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_helper.png" alt="Tag AJUDANTE">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Ajudante</span><span class="staff-tag-tier">Suporte</span></div>
+                    <p class="staff-tag-desc">Atendimento direto a dúvidas de iniciantes no chat e tickets da comunidade.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_builder.png" alt="Medalha Builder">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_builder.png" alt="Tag BUILDER">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Construtor</span><span class="staff-tag-tier">Arte & Mapas</span></div>
+                    <p class="staff-tag-desc">Arquitetos oficiais responsáveis pelo spawn, arenas, dungeons e estruturas do Reino.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_streamer.png" alt="Medalha Streamer">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_streamer.png" alt="Tag STREAMER">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">Streamer Oficial</span><span class="staff-tag-tier">Criadores</span></div>
+                    <p class="staff-tag-desc">Criadores de lives oficiais da Rede Ravok na Twitch, Kick e TikTok Live.</p>
+                </div>
+                <div class="staff-tag-card">
+                    <div class="staff-tag-preview">
+                        <img class="st-medal" src="/assets/tags/equipe/medal_youtuber.png" alt="Medalha YouTuber">
+                        <img class="st-prefix" src="/assets/tags/equipe/prefix_youtuber.png" alt="Tag YOUTUBER">
+                    </div>
+                    <div class="staff-tag-meta"><span class="staff-tag-role">YouTuber Oficial</span><span class="staff-tag-tier">Criadores</span></div>
+                    <p class="staff-tag-desc">Parceiros criadores de séries, reviews e conteúdos oficiais do Reino Escondido.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- CART SLIDE-OVER DRAWER -->
@@ -833,7 +1087,7 @@
 
         function atualizarContadores() {
             const validos = PRODUTOS.filter(p => p && p.name);
-            const cats = ['Todos', 'VIPs', 'Coins', 'Chaves', 'Encantamentos', 'Comandos'];
+            const cats = ['Todos', 'VIPs', 'Tags Premium', 'Coins', 'Chaves', 'Encantamentos', 'Comandos'];
             cats.forEach(c => {
                 const el = document.getElementById('cnt-' + c);
                 if (!el) return;
@@ -868,7 +1122,7 @@
                             <div class="prod-stage">
                                 ${disc > 0 ? `<span class="prod-discount">-${disc}%</span>` : ''}
                                 ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
-                                <img src="${imgSrc}" alt="${p.name}" onerror="this.src='/assets/logo.jpg'">
+                                <img src="${imgSrc}" alt="${p.name}" class="${(p.isPixelTag || p.cat === 'Tags Premium') ? 'pixel-tag-img' : ''}" onerror="this.src='/assets/logo.jpg'">
                             </div>
                             <span class="prod-cat-tag">${p.cat || 'Rede Ravok'}</span>
                             <h3 class="prod-title">${p.icon || ''} ${p.name}</h3>
@@ -1028,21 +1282,27 @@
                 document.getElementById('mc-nick-input').value = savedNick;
                 atualizarNick(savedNick);
             }
+            let localProds = [];
+            try {
+                const r2 = await fetch('/assets/loja_produtos.json?v=2');
+                localProds = await r2.json();
+            } catch (_) {}
+
             try {
                 const r = await fetch('/api/products');
                 const d = await r.json();
                 if (d.products && d.products.length) {
-                    PRODUTOS = d.products;
+                    const existingIds = new Set(d.products.map(p => p.id));
+                    const merged = [...d.products, ...localProds.filter(p => !existingIds.has(p.id))];
+                    PRODUTOS = merged;
                     atualizarContadores();
                     return renderProdutos();
                 }
             } catch (_) {}
-            try {
-                const r2 = await fetch('/assets/loja_produtos.json');
-                PRODUTOS = await r2.json();
-                atualizarContadores();
-                renderProdutos();
-            } catch (_) {}
+
+            PRODUTOS = localProds;
+            atualizarContadores();
+            renderProdutos();
         }
 
         carregarCatalogo();
