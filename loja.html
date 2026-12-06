@@ -1292,7 +1292,7 @@
             }
             let localProds = [];
             try {
-                const r2 = await fetch('/assets/loja_produtos.json?v=3');
+                const r2 = await fetch('/assets/loja_produtos.json?v=4');
                 localProds = await r2.json();
             } catch (_) {}
 
@@ -1300,9 +1300,12 @@
                 const r = await fetch('/api/products');
                 const d = await r.json();
                 if (d.products && d.products.length) {
-                    const existingIds = new Set(d.products.map(p => p.id));
-                    const merged = [...d.products, ...localProds.filter(p => !existingIds.has(p.id))];
-                    PRODUTOS = merged;
+                    const legacyVipIds = new Set(['vip-vendaval', 'vip-flamejante', 'vip-carvalho', 'vip-aurora', 'vip-solar']);
+                    const apiClean = d.products.filter(p => !legacyVipIds.has(p.id) && p.cat !== 'VIPs' && p.cat !== 'Tags Premium');
+                    const localVipsAndTags = localProds.filter(p => p.cat === 'VIPs' || p.cat === 'Tags Premium');
+                    const apiIds = new Set(apiClean.map(p => p.id));
+                    const localRest = localProds.filter(p => p.cat !== 'VIPs' && p.cat !== 'Tags Premium' && !apiIds.has(p.id));
+                    PRODUTOS = [...localVipsAndTags, ...apiClean, ...localRest];
                     atualizarContadores();
                     return renderProdutos();
                 }
