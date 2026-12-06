@@ -1343,8 +1343,7 @@
             </div>
 
             <div class="filter-row">
-                <button class="tab-btn active" onclick="filtrarMenus('todos', this)">Todos (13)</button>
-                <button class="tab-btn" onclick="filtrarMenus('economia', this)">💰 Economia & Lojas</button>
+                <button class="tab-btn active" onclick="filtrarMenus('economia', this)">💰 Economia & Lojas</button>
                 <button class="tab-btn" onclick="filtrarMenus('aventura', this)">⚔️ Aventura & Dungeons</button>
                 <button class="tab-btn" onclick="filtrarMenus('interface', this)">🎨 Interface & Social</button>
                 <button class="tab-btn" onclick="filtrarMenus('tags', this)">🏷️ Tags & Medalhas</button>
@@ -1586,10 +1585,10 @@
             } catch (_) {
                 MENUS_DATA = [];
             }
-            renderMenus('todos');
+            renderMenus('economia');
         }
 
-        function renderMenus(filtro = 'todos') {
+        function renderMenus(filtro = 'economia') {
             const grid = document.getElementById('menus-grid');
             const lista = filtro === 'todos' ? MENUS_DATA : MENUS_DATA.filter(m => m.cat === filtro);
             grid.innerHTML = lista.map(m => {

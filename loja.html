@@ -870,8 +870,7 @@
         <!-- STICKY TOOLBAR -->
         <div class="shop-toolbar">
             <div class="cat-tabs" id="cat-tabs">
-                <button class="cat-btn active" data-cat="Todos" onclick="filtrarCat('Todos', this)">Todos <span class="cat-count" id="cnt-Todos">0</span></button>
-                <button class="cat-btn" data-cat="VIPs" onclick="filtrarCat('VIPs', this)">👑 VIPs <span class="cat-count" id="cnt-VIPs">0</span></button>
+                <button class="cat-btn active" data-cat="VIPs" onclick="filtrarCat('VIPs', this)">👑 VIPs <span class="cat-count" id="cnt-VIPs">0</span></button>
                 <button class="cat-btn" data-cat="Tags Premium" onclick="filtrarCat('Tags Premium', this)">🏷️ Tags Premium <span class="cat-count" id="cnt-Tags Premium">0</span></button>
                 <button class="cat-btn" data-cat="Coins" onclick="filtrarCat('Coins', this)">🪙 Coins <span class="cat-count" id="cnt-Coins">0</span></button>
                 <button class="cat-btn" data-cat="Chaves" onclick="filtrarCat('Chaves', this)">🗝️ Chaves <span class="cat-count" id="cnt-Chaves">0</span></button>
@@ -1060,7 +1059,7 @@
     <script>
         let PRODUTOS = [];
         let carrinho = []; // array of { prod, qty }
-        let catAtual = 'Todos';
+        let catAtual = 'VIPs';
 
         function showToast(msg) {
             const t = document.getElementById('rvk-toast');
@@ -1095,11 +1094,11 @@
 
         function atualizarContadores() {
             const validos = PRODUTOS.filter(p => p && p.name);
-            const cats = ['Todos', 'VIPs', 'Tags Premium', 'Coins', 'Chaves', 'Encantamentos', 'Comandos'];
+            const cats = ['VIPs', 'Tags Premium', 'Coins', 'Chaves', 'Encantamentos', 'Comandos'];
             cats.forEach(c => {
                 const el = document.getElementById('cnt-' + c);
                 if (!el) return;
-                el.innerText = c === 'Todos' ? validos.length : validos.filter(p => p.cat === c).length;
+                el.innerText = validos.filter(p => p.cat === c).length;
             });
         }
 
@@ -1107,8 +1106,8 @@
             const grid = document.getElementById('grid-produtos');
             const q = (document.getElementById('shop-search')?.value || '').trim().toLowerCase();
             let lista = PRODUTOS.filter(p => p && p.name);
-            if (catAtual !== 'Todos') lista = lista.filter(p => p.cat === catAtual);
-            if (q) lista = lista.filter(p => (p.name + ' ' + (p.description || '')).toLowerCase().includes(q));
+            if (!q) lista = lista.filter(p => p.cat === catAtual);
+            else lista = lista.filter(p => (p.name + ' ' + (p.description || '') + ' ' + (p.cat || '')).toLowerCase().includes(q));
 
             if (!lista.length) {
                 grid.innerHTML = '<div class="rvk-card" style="grid-column:1/-1;padding:42px;text-align:center;color:var(--text-2);"><i class="fa-solid fa-box-open" style="font-size:2rem;color:var(--gold);margin-bottom:10px;display:block;"></i>Nenhum produto encontrado com esse filtro.</div>';
