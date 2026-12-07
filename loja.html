@@ -840,7 +840,7 @@
         <!-- HERO + NICK -->
         <section class="shop-hero">
             <div>
-                <div class="rvk-badge"><i class="fa-solid fa-crown"></i> Entrega Direta via /resgatar</div>
+                <div class="rvk-badge"><i class="fa-solid fa-envelope-open-text"></i> Entrega Direta no /correio</div>
                 <h1>LOJA OFICIAL DA <span>REDE RAVOK</span></h1>
                 <p>Garanta VIPs, <strong>Tags Premium Animadas</strong>, Coins, Chaves, Encantamentos raros e Comandos exclusivos. Todos os pedidos são integrados diretamente ao servidor de Minecraft pelo plugin <strong>RavokSite</strong>.</p>
                 <div class="shop-trust-row">
@@ -1019,7 +1019,7 @@
                 <span id="cart-total">R$ 0,00</span>
             </div>
             <button class="btn-rvk btn-rvk-gold" style="width:100%;" onclick="finalizarPedido()">
-                <i class="fa-solid fa-check-double"></i> Finalizar Pedido & Resgatar
+                <i class="fa-solid fa-check-double"></i> Finalizar Pedido & Pagar
             </button>
             <p id="cart-feedback" style="font-size:0.78rem; color:var(--cyan); margin-top:10px; text-align:center; line-height:1.45;"></p>
         </div>
@@ -1048,7 +1048,7 @@
             </div>
         </div>
         <div class="rvk-footer-copy">
-            <span>© 2026 RAVOK STUDIOS • Rede Ravok. Entrega integrada ao servidor via <code>/resgatar</code>.</span>
+            <span>© 2026 RAVOK STUDIOS • Rede Ravok. Entrega integrada ao servidor via <code>/correio</code>.</span>
             <span>Não somos afiliados à Mojang AB ou Microsoft.</span>
         </div>
     </footer>
@@ -1078,7 +1078,7 @@
             localStorage.setItem('ravok_mc_nick', n);
             document.getElementById('mc-nick-label').innerText = n || 'Digite seu Nick';
             document.getElementById('mc-status-lbl').innerHTML = n
-                ? '<span style="color:var(--emerald);">● Nick pronto para /resgatar</span>'
+                ? '<span style="color:var(--emerald);">● Nick pronto para receber no /correio</span>'
                 : 'Conta para entrega';
             const src = `https://mc-heads.net/avatar/${encodeURIComponent(n || 'Steve')}/64`;
             document.getElementById('mc-avatar').src = src;
@@ -1247,6 +1247,65 @@
             document.getElementById('cart-drawer').classList.remove('open');
         }
 
+        let ultimoResumoPedido = '';
+
+        function copiarResumoPedido() {
+            if (!ultimoResumoPedido) return;
+            navigator.clipboard?.writeText(ultimoResumoPedido);
+            showToast('Resumo do pedido copiado! Cole no canal #📩｜ajuda do Discord.');
+        }
+
+        function abrirModalPedido(idPed, nick, flatItems, total, offlineFallback = false) {
+            const resumo = `PEDIDO ${idPed} | Nick: ${nick} | Itens: ${flatItems.map(p => p.name).join(', ')} | Total: ${formatBRL(total)}`;
+            ultimoResumoPedido = resumo;
+            navigator.clipboard?.writeText(resumo).catch(() => {});
+
+            document.getElementById('detail-content').innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="width:36px;height:36px;border-radius:10px;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.4);color:#4ade80;display:flex;align-items:center;justify-content:center;font-size:1.1rem;"><i class="fa-solid fa-check"></i></span>
+                        <div>
+                            <div style="font-size:0.72rem;color:var(--cyan);font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">${offlineFallback ? 'Resumo Gerado' : 'Pedido Registrado'}</div>
+                            <h3 class="font-display" style="font-size:1.25rem;color:var(--gold-bright);margin:0;">${idPed}</h3>
+                        </div>
+                    </div>
+                    <button class="drawer-close" onclick="fecharDetalhe()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div style="background:rgba(5,8,18,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;margin-bottom:14px;font-size:0.85rem;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                        <span style="color:var(--text-3);">Nick Minecraft:</span>
+                        <strong style="color:var(--text-1);">${nick}</strong>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                        <span style="color:var(--text-3);">Itens (${flatItems.length}):</span>
+                        <strong style="color:var(--text-1);text-align:right;max-width:65%;">${flatItems.map(p => p.name).join(', ')}</strong>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07);">
+                        <span style="color:var(--text-2);font-weight:700;">Total via PIX:</span>
+                        <strong style="color:var(--gold-bright);font-size:1.05rem;">${formatBRL(total)}</strong>
+                    </div>
+                </div>
+
+                <div style="background:rgba(56,217,255,0.08);border:1px solid rgba(56,217,255,0.25);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:0.82rem;color:var(--text-2);line-height:1.55;">
+                    <strong style="color:var(--cyan);display:block;margin-bottom:4px;"><i class="fa-solid fa-envelope-open-text"></i> Como receber no /correio:</strong>
+                    1. Clique abaixo para entrar no Discord e cole o pedido em <strong>#📩｜𝗮𝗷𝘂𝗱𝗮</strong> para pagar via PIX.<br>
+                    2. Assim que a Staff aprovar, seus itens chegam direto na sua Caixa de Correio.<br>
+                    3. No servidor, digite <strong style="color:var(--gold-bright);">/correio</strong> e clique no pacote para resgatar!
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="btn-rvk btn-rvk-discord" style="width:100%;">
+                        <i class="fa-brands fa-discord"></i> Abrir Discord & Finalizar PIX
+                    </a>
+                    <button class="btn-rvk" style="width:100%;background:rgba(255,255,255,0.06);color:var(--text-1);border:1px solid var(--border-2);" onclick="copiarResumoPedido()">
+                        <i class="fa-regular fa-copy"></i> Copiar Resumo do Pedido
+                    </button>
+                </div>
+            `;
+            document.getElementById('detail-modal').style.display = 'flex';
+        }
+
         async function finalizarPedido() {
             if (!carrinho.length) return showToast('Adicione pelo menos um item ao carrinho!');
             const nick = document.getElementById('mc-nick-input').value.trim();
@@ -1259,6 +1318,7 @@
             fb.innerText = 'Registrando pedido na Rede Ravok...';
             const flatItems = [];
             carrinho.forEach(it => { for (let i = 0; i < it.qty; i++) flatItems.push(it.prod); });
+            const totalCalc = flatItems.reduce((a, p) => a + (Number(p.price) || 0), 0);
 
             try {
                 const r = await fetch('/api/orders/manual', {
@@ -1267,19 +1327,25 @@
                     body: JSON.stringify({ nick, items: flatItems })
                 });
                 const d = await r.json();
-                if (d.status === 'sucesso') {
+                if (d.status === 'sucesso' && d.order) {
                     const idPed = d.order.id;
-                    const resumo = `PEDIDO ${idPed} | Nick: ${nick} | Itens: ${flatItems.map(p => p.name).join(', ')} | Total: ${formatBRL(d.order.total)}`;
-                    navigator.clipboard?.writeText(resumo);
-                    fb.innerText = `✅ Pedido ${idPed} criado e copiado! Envie no canal #📩｜𝗮𝗷𝘂𝗱𝗮 do Discord para aprovação e entrega via /resgatar!`;
                     carrinho = [];
                     document.getElementById('cart-count').innerText = '0';
                     renderDrawer();
+                    fecharCarrinho();
+                    abrirModalPedido(idPed, nick, flatItems, d.order.total, false);
+                    showToast(`Pedido ${idPed} criado e copiado!`);
                 } else {
                     fb.innerText = '⚠️ ' + (d.erro || 'Erro ao registrar pedido');
                 }
             } catch (_) {
-                fb.innerText = '⚠️ Bot offline no momento — abra um ticket no Discord em #📩｜𝗮𝗷𝘂𝗱𝗮!';
+                const localId = 'PED-' + Math.floor(100000 + Math.random() * 900000);
+                carrinho = [];
+                document.getElementById('cart-count').innerText = '0';
+                renderDrawer();
+                fecharCarrinho();
+                abrirModalPedido(localId, nick, flatItems, totalCalc, true);
+                showToast('Resumo do pedido copiado para enviar no Discord!');
             }
         }
 
