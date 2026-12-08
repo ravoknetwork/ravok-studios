@@ -690,7 +690,7 @@
         <div id="aba-criadores" class="secao-aba">
             <div class="grid-2">
                 <div class="card">
-                    <div class="card-title">🎬 Cadastrar / Editar Criador (/live on)</div>
+                    <div class="card-title"><i class="fa-solid fa-video text-cyan"></i> Cadastrar / Editar Criador (/live on)</div>
                     <div class="form-group">
                         <label>Nick no Minecraft (exato)</label>
                         <input type="text" id="criador-nick" class="input-dark" placeholder="Ex: Guiilew">
@@ -721,14 +721,17 @@
                         <label>Mensagem Padrão da Live</label>
                         <input type="text" id="criador-msg" class="input-dark" placeholder="Venha jogar comigo na Rede Ravok!">
                     </div>
-                    <button class="btn-primary" onclick="salvarCriador()" style="width:100%;"><i class="fa-solid fa-floppy-disk"></i> Salvar Criador</button>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn btn-cyan" onclick="salvarCriador()" style="flex:1;"><i class="fa-solid fa-floppy-disk"></i> Salvar Criador</button>
+                        <button class="btn btn-primary" onclick="testarLiveCriador()" style="flex:1;"><i class="fa-solid fa-tower-broadcast"></i> Testar Live no DC</button>
+                    </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">💬 Canais Discord (Lives &amp; Chat Global)</div>
+                    <div class="card-title"><i class="fa-brands fa-discord text-cyan"></i> Canais Discord (Lives &amp; Chat Global)</div>
                     <div class="form-group">
                         <label>ID do Canal de Lives (Discord)</label>
-                        <input type="text" id="cfg-canal-lives" class="input-dark" placeholder="Ex: 1234567890123456789">
+                        <input type="text" id="cfg-canal-lives" class="input-dark" placeholder="Ex: 1577070953987444766">
                     </div>
                     <div class="form-group">
                         <label>Cargo de Menção nas Lives (ID, "everyone", "here" ou vazio)</label>
@@ -736,23 +739,29 @@
                     </div>
                     <div class="form-group">
                         <label>ID do Canal de Chat Global (Discord ↔ Minecraft)</label>
-                        <input type="text" id="cfg-canal-chat" class="input-dark" placeholder="Ex: 1234567890123456789">
+                        <input type="text" id="cfg-canal-chat" class="input-dark" placeholder="Ex: 1579868134284726417">
                     </div>
                     <div class="form-group">
-                        <label>Webhook do Chat Global (Opcional — mostra rosto da skin!)</label>
+                        <label>Webhook do Chat Global (mostra rosto da skin do jogador!)</label>
                         <input type="text" id="cfg-webhook-chat" class="input-dark" placeholder="https://discord.com/api/webhooks/...">
                     </div>
                     <div class="form-group">
                         <label>Cooldown do /live on (minutos)</label>
                         <input type="number" id="cfg-cooldown-live" class="input-dark" value="30" min="1">
                     </div>
-                    <button class="btn-primary" onclick="salvarConfigCriadores()" style="width:100%;"><i class="fa-solid fa-check"></i> Salvar Configurações Discord</button>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn btn-cyan" onclick="salvarConfigCriadores()" style="flex:1;"><i class="fa-solid fa-check"></i> Salvar Configurações</button>
+                        <button class="btn btn-success" onclick="testarChatGlobal()" style="flex:1;"><i class="fa-solid fa-paper-plane"></i> Testar Chat Global</button>
+                    </div>
                 </div>
             </div>
 
             <div class="card" style="margin-top:20px;">
-                <div class="card-title">🌟 Criadores Cadastrados</div>
-                <div id="lista-criadores" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px;"></div>
+                <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span><i class="fa-solid fa-star text-cyan"></i> Criadores Cadastrados</span>
+                    <button class="btn btn-primary btn-sm" onclick="carregarCriadores()"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+                </div>
+                <div id="lista-criadores" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:14px;"></div>
             </div>
         </div>
 
@@ -1532,7 +1541,8 @@
 
         async function carregarCriadores() {
             try {
-                const res = await fetch('/api/criadores', { headers: authHeaders() });
+                const res = await fetch(`${API_URL}/criadores`, { headers: getAuthHeaders() });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 const cfg = data.config || {};
                 document.getElementById('cfg-canal-lives').value = cfg.canal_lives_id || '';
@@ -1544,23 +1554,27 @@
                 const lista = document.getElementById('lista-criadores');
                 const criadores = Object.values(data.criadores || {});
                 if (!criadores.length) {
-                    lista.innerHTML = '<div style="color:var(--text-muted);">Nenhum criador cadastrado ainda.</div>';
+                    lista.innerHTML = '<div style="color:var(--text-muted); padding:10px;">Nenhum criador cadastrado ainda.</div>';
                     return;
                 }
                 lista.innerHTML = criadores.map(c => `
-                    <div style="background:rgba(15,23,42,0.75); border:1px solid rgba(0,210,255,0.2); border-radius:10px; padding:12px;">
-                        ${c.banner ? `<img src="${c.banner}" style="width:100%; height:95px; object-fit:cover; border-radius:6px; margin-bottom:8px;">` : ''}
-                        <div style="font-weight:700; color:#fff; font-size:1rem;">${c.canal || c.nick} <span style="font-size:0.75rem; color:var(--accent-cyan);">(${c.plataforma})</span></div>
-                        <div style="font-size:0.82rem; color:var(--text-muted); margin:4px 0;">Minecraft: <b style="color:#fff;">${c.nick}</b></div>
-                        <div style="font-size:0.8rem; word-break:break-all; margin-bottom:8px;"><a href="${c.link}" target="_blank" style="color:var(--accent-cyan);">${c.link}</a></div>
-                        <div style="display:flex; gap:8px;">
-                            <button class="btn-primary" style="flex:1; padding:6px;" onclick='editarCriador(${JSON.stringify(c)})'>Editar</button>
-                            <button class="btn-primary" style="flex:1; padding:6px; background:var(--danger);" onclick="removerCriador('${c.nick}')">Remover</button>
+                    <div class="dev-card" style="flex-direction:column; align-items:stretch; gap:8px;">
+                        ${c.banner ? `<img src="${c.banner}" style="width:100%; height:105px; object-fit:cover; border-radius:8px; border:1px solid rgba(0,210,255,0.2);">` : ''}
+                        <div class="dev-meta">
+                            <span class="tag tag-cyan">${(c.plataforma || 'twitch').toUpperCase()}</span>
+                            <span class="tag">⛏️ ${c.nick}</span>
+                        </div>
+                        <h4 style="margin:0;">${c.canal || c.nick}</h4>
+                        <p style="margin:0; font-size:0.82rem; word-break:break-all;"><a href="${c.link}" target="_blank" style="color:var(--accent-cyan);">${c.link}</a></p>
+                        <div style="display:flex; gap:8px; margin-top:4px;">
+                            <button class="btn btn-success btn-sm" style="flex:1;" onclick="testarLiveCriador('${c.nick}')"><i class="fa-solid fa-tower-broadcast"></i> Testar</button>
+                            <button class="btn btn-primary btn-sm" style="flex:1;" onclick='editarCriador(${JSON.stringify(c)})'><i class="fa-solid fa-pen"></i> Editar</button>
+                            <button class="btn btn-danger btn-sm" onclick="removerCriador('${c.nick}')"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 `).join('');
             } catch (e) {
-                mostrarToast('Erro ao carregar criadores', true);
+                showToast('Erro ao carregar criadores (verifique se o Bot está online)', 'error');
             }
         }
 
@@ -1572,6 +1586,7 @@
             document.getElementById('criador-banner').value = c.banner || '';
             document.getElementById('criador-msg').value = c.mensagem || '';
             atualizarPreviewBanner();
+            showToast('Criador carregado no formulário!');
         }
 
         async function salvarCriador() {
@@ -1583,24 +1598,26 @@
                 banner: document.getElementById('criador-banner').value.trim(),
                 mensagem: document.getElementById('criador-msg').value.trim()
             };
-            if (!payload.nick || !payload.link) { mostrarToast('Preencha o Nick e o Link!', true); return; }
-            const res = await fetch('/api/criadores', {
-                method: 'POST',
-                headers: { ...authHeaders(), 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (res.ok) { mostrarToast('Criador salvo com sucesso!'); carregarCriadores(); }
-            else { mostrarToast('Erro ao salvar criador', true); }
+            if (!payload.nick || !payload.link) { showToast('Preencha o Nick e o Link!', 'error'); return; }
+            try {
+                const res = await fetch(`${API_URL}/criadores`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) { showToast('Criador salvo com sucesso!'); carregarCriadores(); }
+                else { showToast('Erro ao salvar criador', 'error'); }
+            } catch (e) { showToast('Falha de conexão com a API do Bot', 'error'); }
         }
 
         async function removerCriador(nick) {
             if (!confirm('Remover o criador ' + nick + '?')) return;
-            await fetch('/api/criadores', {
+            await fetch(`${API_URL}/criadores`, {
                 method: 'DELETE',
-                headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+                headers: getAuthHeaders(),
                 body: JSON.stringify({ nick })
             });
-            mostrarToast('Criador removido!');
+            showToast('Criador removido!');
             carregarCriadores();
         }
 
@@ -1612,13 +1629,44 @@
                 webhook_chat_global: document.getElementById('cfg-webhook-chat').value.trim(),
                 cooldown_minutos: parseInt(document.getElementById('cfg-cooldown-live').value || '30')
             };
-            const res = await fetch('/api/criadores/config', {
-                method: 'POST',
-                headers: { ...authHeaders(), 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (res.ok) mostrarToast('Configurações de Lives e Chat Global salvas!');
-            else mostrarToast('Erro ao salvar configurações', true);
+            try {
+                const res = await fetch(`${API_URL}/criadores/config`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) showToast('Configurações de Lives e Chat Global salvas!');
+                else showToast('Erro ao salvar configurações', 'error');
+            } catch (e) { showToast('Falha de conexão com a API do Bot', 'error'); }
+        }
+
+        async function testarLiveCriador(nickParam) {
+            const nick = nickParam || document.getElementById('criador-nick').value.trim();
+            if (!nick) { showToast('Informe ou selecione um criador primeiro!', 'error'); return; }
+            try {
+                const res = await fetch(`${API_URL}/live/anunciar`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ nick, titulo: '🔴 [TESTE] Anúncio de Live pelo Painel Web!' })
+                });
+                if (res.ok) showToast('Teste de Live enviado no canal 🔴・lives do Discord!');
+                else {
+                    const err = await res.json().catch(() => ({}));
+                    showToast(err.erro || 'Salve o criador antes de testar!', 'error');
+                }
+            } catch (e) { showToast('Erro ao enviar teste de live', 'error'); }
+        }
+
+        async function testarChatGlobal() {
+            try {
+                const res = await fetch(`${API_URL}/chat/jogo-para-dc`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ nick: 'Guiilew', servidor: 'Reino', mensagem: '✅ Teste do Chat Global enviado pelo Painel Web!' })
+                });
+                if (res.ok) showToast('Mensagem de teste enviada em 💬・chat-global!');
+                else showToast('Erro ao testar Chat Global', 'error');
+            } catch (e) { showToast('Falha de conexão com a API do Bot', 'error'); }
         }
 
         function abrirAba(idAba, el) {
