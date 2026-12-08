@@ -692,7 +692,7 @@
                 <div class="card">
                     <div class="card-title"><i class="fa-solid fa-video text-cyan"></i> Cadastrar / Editar Criador (/live on)</div>
                     <div class="form-group">
-                        <label>Nick no Minecraft (exato)</label>
+                        <label>Nick no Minecraft (libera automaticamente o comando <b>/live on</b>!)</label>
                         <input type="text" id="criador-nick" class="input-dark" placeholder="Ex: Guiilew">
                     </div>
                     <div class="form-group">
@@ -713,8 +713,20 @@
                         <input type="text" id="criador-link" class="input-dark" placeholder="https://twitch.tv/seu_canal">
                     </div>
                     <div class="form-group">
-                        <label>URL do Banner (Imagem pro Embed do Discord)</label>
-                        <input type="text" id="criador-banner" class="input-dark" placeholder="https://.../banner.png" oninput="atualizarPreviewBanner()">
+                        <label>Escolher Banner da Galeria (ou deixe padrão)</label>
+                        <div style="display:flex; gap:8px;">
+                            <select id="criador-banner-galeria" class="input-dark" style="flex:1;" onchange="selecionarBannerGaleria()">
+                                <option value="">🖼️ Banner Padrão de Live (live_banner_padrao.png)</option>
+                            </select>
+                            <label class="btn btn-primary btn-sm" style="cursor:pointer; display:flex; align-items:center; gap:6px; margin:0; white-space:nowrap;">
+                                <i class="fa-solid fa-upload"></i> Subir Banner
+                                <input type="file" id="criador-banner-upload" accept="image/*" style="display:none;" onchange="uploadBannerCriador()">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>URL do Banner (preenchido automaticamente pela Galeria ou cole um link)</label>
+                        <input type="text" id="criador-banner" class="input-dark" placeholder="Deixe vazio para usar o banner padrão" oninput="atualizarPreviewBanner()">
                         <img id="criador-banner-preview" style="display:none; width:100%; max-height:140px; object-fit:cover; border-radius:8px; margin-top:8px; border:1px solid rgba(0,210,255,0.25);">
                     </div>
                     <div class="form-group">
@@ -1531,15 +1543,61 @@
         function atualizarPreviewBanner() {
             const url = document.getElementById('criador-banner').value.trim();
             const img = document.getElementById('criador-banner-preview');
-            if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+            if (url && (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('/uploads/'))) {
                 img.src = url;
                 img.style.display = 'block';
             } else {
-                img.style.display = 'none';
+                img.src = '/uploads/live_banner_padrao.png';
+                img.style.display = 'block';
             }
         }
 
+        function selecionarBannerGaleria() {
+            const sel = document.getElementById('criador-banner-galeria').value;
+            document.getElementById('criador-banner').value = sel;
+            atualizarPreviewBanner();
+        }
+
+        async function carregarGaleriaBannersCriador() {
+            try {
+                const r = await fetch(`${API_URL}/galeria`, { headers: getAuthHeaders() });
+                if (!r.ok) return;
+                const d = await r.json();
+                const sel = document.getElementById('criador-banner-galeria');
+                if (!sel) return;
+                const imgs = d.imagens || [];
+                sel.innerHTML = '<option value="">🖼️ Banner Padrão de Live (live_banner_padrao.png)</option>' +
+                    imgs.map(i => `<option value="${i.url}">🖼️ ${i.nome}</option>`).join('');
+            } catch (e) {}
+        }
+
+        async function uploadBannerCriador() {
+            const input = document.getElementById('criador-banner-upload');
+            if (!input.files || !input.files[0]) return;
+            const fd = new FormData();
+            fd.append('imagem', input.files[0]);
+            try {
+                const res = await fetch(`${API_URL}/upload`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(true),
+                    body: fd
+                });
+                const d = await res.json();
+                if (res.ok && d.url) {
+                    document.getElementById('criador-banner').value = d.url;
+                    atualizarPreviewBanner();
+                    await carregarGaleriaBannersCriador();
+                    showToast('Banner enviado para a Galeria e selecionado!');
+                } else {
+                    showToast(d.erro || 'Erro ao enviar banner', 'error');
+                }
+            } catch (e) { showToast('Falha no upload do banner', 'error'); }
+            input.value = '';
+        }
+
         async function carregarCriadores() {
+            carregarGaleriaBannersCriador();
+            atualizarPreviewBanner();
             try {
                 const res = await fetch(`${API_URL}/criadores`, { headers: getAuthHeaders() });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
