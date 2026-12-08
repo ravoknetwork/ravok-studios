@@ -370,6 +370,80 @@
             color: var(--gold-bright);
             border: 1px solid rgba(245, 197, 66, 0.32);
         }
+
+        /* VISUAL CLAIM TUTORIAL */
+        .claim-demo-box {
+            background: linear-gradient(155deg, rgba(13, 21, 41, 0.92), rgba(7, 11, 23, 0.96));
+            border: 1px solid rgba(245, 197, 66, 0.28);
+            border-radius: 22px;
+            padding: 26px;
+            margin-bottom: 56px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 26px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .claim-demo-box { grid-template-columns: 1fr; }
+        }
+
+        .claim-gif-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 217, 255, 0.28);
+            background: #080d1c;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+        }
+
+        .claim-gif-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .claim-steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .claim-step-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(5, 9, 20, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .claim-step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #060913;
+            font-weight: 900;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .claim-step-row strong {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--text-1);
+            margin-bottom: 2px;
+        }
+
+        .claim-step-row span {
+            font-size: 0.8rem;
+            color: var(--text-2);
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
@@ -503,6 +577,54 @@
                         <span class="tut-pill" onclick="copiarCmd('/correio')">/correio</span>
                         <span class="tut-pill" onclick="copiarCmd('/tags')">/tags</span>
                         <span class="tut-pill" onclick="copiarCmd('/cosmeticos')">/cosmeticos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GUIA VISUAL ANIMADO: COMO CRIAR TERRENO -->
+        <section id="tutorial-terreno">
+            <div class="wiki-sec-head">
+                <div>
+                    <span class="wiki-kicker">DÚVIDA MAIS COMUM • PROTEÇÃO ANTI-GRIEF</span>
+                    <h2 class="wiki-title">COMO CRIAR <span>SEU TERRENO</span></h2>
+                </div>
+                <p class="wiki-sub">Veja na animação abaixo exatamente como demarcar sua base com a Pá de Ouro e gerenciar tudo no <code>/terrenos</code>.</p>
+            </div>
+
+            <div class="claim-demo-box">
+                <div class="claim-gif-frame">
+                    <img src="/assets/showcase/tutorial_terreno.gif" alt="Tutorial animado de como criar e proteger um terreno na Rede Ravok">
+                </div>
+
+                <div class="claim-steps-list">
+                    <div class="claim-step-row">
+                        <div class="claim-step-num">1</div>
+                        <div>
+                            <strong>Segure uma Pá de Ouro</strong>
+                            <span>Ao segurar a Pá de Ouro na mão, o servidor mostra no chat quantos blocos de proteção você tem disponíveis.</span>
+                        </div>
+                    </div>
+                    <div class="claim-step-row">
+                        <div class="claim-step-num">2</div>
+                        <div>
+                            <strong>Botão Direito no 1º Canto</strong>
+                            <span>Vá até um canto ao redor da sua casa ou baú e clique com o <strong>botão direito</strong> no chão para marcar o primeiro ponto.</span>
+                        </div>
+                    </div>
+                    <div class="claim-step-row">
+                        <div class="claim-step-num">3</div>
+                        <div>
+                            <strong>Botão Direito no Canto Oposto (Diagonal)</strong>
+                            <span>Ande até o canto oposto (mínimo 10×10 blocos) e clique com o <strong>botão direito</strong> novamente — as bordas douradas aparecem confirmando a proteção!</span>
+                        </div>
+                    </div>
+                    <div class="claim-step-row">
+                        <div class="claim-step-num">4</div>
+                        <div>
+                            <strong>Gerencie no Painel /terrenos</strong>
+                            <span>Use <code style="cursor:pointer;color:var(--cyan);" onclick="copiarCmd('/terrenos')">/terrenos</code> ou <code style="cursor:pointer;color:var(--cyan);" onclick="copiarCmd('/trust Nick')">/trust &lt;nick&gt;</code> para adicionar amigos e configurar permissões.</span>
+                        </div>
                     </div>
                 </div>
             </div>
