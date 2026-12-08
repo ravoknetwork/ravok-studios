@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki & Comandos — RAVOK STUDIOS • Reino Escondido</title>
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/assets/ravok-theme.css">
+    <style>
+        .wiki-wrap {
+            padding: 36px 0 70px;
+        }
+
+        .wiki-hero {
+            background: linear-gradient(155deg, rgba(13, 21, 41, 0.92), rgba(7, 11, 23, 0.96));
+            border: 1px solid rgba(56, 217, 255, 0.24);
+            border-radius: 24px;
+            padding: 38px 34px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 42px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wiki-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
+        }
+
+        .wiki-hero h1 {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+            font-weight: 800;
+            margin: 10px 0 10px;
+            line-height: 1.15;
+        }
+
+        .wiki-hero h1 span {
+            background: linear-gradient(135deg, var(--gold-bright), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .wiki-hero p {
+            color: var(--text-2);
+            max-width: 640px;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .wiki-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* TUTORIAL STEPS GRID */
+        .wiki-sec-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .wiki-kicker {
+            display: inline-block;
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            margin-bottom: 6px;
+        }
+
+        .wiki-title {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .wiki-title span {
+            color: var(--gold-bright);
+        }
+
+        .wiki-sub {
+            color: var(--text-2);
+            font-size: 0.88rem;
+            margin: 0;
+            max-width: 520px;
+        }
+
+        .tut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-bottom: 58px;
+        }
+
+        .tut-card {
+            background: rgba(11, 18, 37, 0.86);
+            border: 1px solid var(--border-1);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tut-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(245, 197, 66, 0.35);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+        }
+
+        .tut-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .tut-num {
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.72rem;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: rgba(245, 197, 66, 0.13);
+            color: var(--gold-bright);
+            border: 1px solid rgba(245, 197, 66, 0.3);
+        }
+
+        .tut-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(56, 217, 255, 0.1);
+            border: 1px solid rgba(56, 217, 255, 0.28);
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .tut-card h3 {
+            font-size: 1.04rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-1);
+        }
+
+        .tut-card p {
+            font-size: 0.86rem;
+            color: var(--text-2);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .tut-cmds {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 4px;
+        }
+
+        .tut-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 4px 9px;
+            border-radius: 7px;
+            background: rgba(5, 9, 20, 0.9);
+            border: 1px solid rgba(56, 217, 255, 0.28);
+            color: var(--cyan);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .tut-pill:hover {
+            background: rgba(56, 217, 255, 0.16);
+            color: #fff;
+        }
+
+        /* COMMANDS DIRECTORY */
+        .cmd-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: rgba(11, 18, 37, 0.88);
+            border: 1px solid var(--border-1);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .cmd-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cmd-tab {
+            border: 1px solid var(--border-1);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-2);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cmd-tab:hover {
+            color: var(--text-1);
+            border-color: var(--border-2);
+        }
+
+        .cmd-tab.active {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #060913;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(245, 197, 66, 0.28);
+        }
+
+        .cmd-search-wrap {
+            position: relative;
+            min-width: 240px;
+            flex: 1;
+            max-width: 320px;
+        }
+
+        .cmd-search-wrap i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-3);
+            font-size: 0.85rem;
+        }
+
+        .cmd-search {
+            width: 100%;
+            padding: 9px 12px 9px 36px;
+            border-radius: 10px;
+            background: rgba(5, 9, 20, 0.9);
+            border: 1px solid var(--border-2);
+            color: var(--text-1);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .cmd-search:focus {
+            border-color: var(--cyan);
+        }
+
+        .cmd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 14px;
+        }
+
+        .cmd-card {
+            background: rgba(11, 18, 37, 0.86);
+            border: 1px solid var(--border-1);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .cmd-card:hover {
+            border-color: rgba(56, 217, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .cmd-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .cmd-syntax {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            background: rgba(245, 197, 66, 0.1);
+            border: 1px solid rgba(245, 197, 66, 0.26);
+            padding: 5px 10px;
+            border-radius: 8px;
+            word-break: break-word;
+        }
+
+        .cmd-copy-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-2);
+            color: var(--text-2);
+            border-radius: 8px;
+            padding: 6px 9px;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .cmd-copy-btn:hover {
+            color: var(--cyan);
+            border-color: var(--cyan);
+            background: rgba(56, 217, 255, 0.12);
+        }
+
+        .cmd-desc {
+            font-size: 0.84rem;
+            color: var(--text-2);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .cmd-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.74rem;
+            color: var(--text-3);
+        }
+
+        .cmd-badge {
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .badge-free {
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-vip {
+            background: rgba(245, 197, 66, 0.14);
+            color: var(--gold-bright);
+            border: 1px solid rgba(245, 197, 66, 0.32);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="ravok-live-bg"></canvas>
+
+    <header class="rvk-header">
+        <div class="rvk-nav">
+            <a href="/" class="rvk-brand">
+                <img src="/assets/logo.jpg" alt="Ravok Studios" class="rvk-brand-logo">
+                <div class="rvk-brand-text">
+                    <span class="rvk-brand-name">RAVOK <span>WIKI</span></span>
+                    <span class="rvk-brand-sub">Tutorial & Comandos • Reino Escondido</span>
+                </div>
+            </a>
+
+            <nav class="rvk-nav-center">
+                <a href="/" class="rvk-nav-link"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="/wiki" class="rvk-nav-link active"><i class="fa-solid fa-book-open"></i> Wiki</a>
+                <a href="/loja" class="rvk-nav-link"><i class="fa-solid fa-bag-shopping"></i> Loja</a>
+                <a href="/portal" class="rvk-nav-link"><i class="fa-solid fa-lightbulb"></i> Portal</a>
+            </nav>
+
+            <div class="rvk-nav-right">
+                <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="rvk-btn-discord"><i class="fa-brands fa-discord"></i> Discord</a>
+                <a href="/painel" class="rvk-btn-staff"><i class="fa-solid fa-shield-halved"></i> Staff</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="rvk-container wiki-wrap">
+        <!-- HERO -->
+        <section class="wiki-hero">
+            <div>
+                <div class="rvk-badge rvk-badge-cyan"><i class="fa-solid fa-book-open"></i> Central Oficial do Jogador • 1.21.11+</div>
+                <h1>WIKI DO <span>REINO ESCONDIDO</span></h1>
+                <p>Novo na <strong>Rede Ravok</strong>? Siga o tutorial rápido abaixo para começar com o pé direito e consulte todos os comandos do servidor, plugins próprios, economia, terrenos, correio e benefícios VIP.</p>
+            </div>
+            <div class="wiki-hero-actions">
+                <a href="#tutorial" class="btn-rvk btn-rvk-gold"><i class="fa-solid fa-compass"></i> Primeiros Passos</a>
+                <a href="#comandos" class="btn-rvk" style="background:rgba(56,217,255,0.12);color:var(--cyan);border:1px solid rgba(56,217,255,0.35);"><i class="fa-solid fa-terminal"></i> Lista de Comandos</a>
+            </div>
+        </section>
+
+        <!-- PARTE 1: TUTORIAL PARA INICIANTES -->
+        <section id="tutorial">
+            <div class="wiki-sec-head">
+                <div>
+                    <span class="wiki-kicker">PASSO A PASSO • GUIA INICIAL</span>
+                    <h2 class="wiki-title">TUTORIAL: <span>COMO COMEÇAR</span></h2>
+                </div>
+                <p class="wiki-sub">Em 6 passos simples você já domina os sistemas exclusivos da Rede Ravok. Clique em qualquer comando para copiar!</p>
+            </div>
+
+            <div class="tut-grid">
+                <div class="tut-card">
+                    <div class="tut-top">
+                        <span class="tut-num">PASSO 01</span>
+                        <div class="tut-ico"><i class="fa-solid fa-cubes"></i></div>
+                    </div>
+                    <h3>Entre na 1.21.11+ e Aceite a Textura</h3>
+                    <p>Conecte usando <strong>Minecraft Java 1.21.11+</strong> e aceite o download automático do <strong>Pacote de Textura PT-BR</strong>. Ele carrega todos os menus exclusivos, tags animadas, medalhas e modelos 3D do servidor.</p>
+                    <div class="tut-cmds">
+                        <span class="tut-pill" onclick="copiarCmd('/regras')">/regras</span>
+                        <span class="tut-pill" onclick="copiarCmd('/discord')">/discord</span>
+                    </div>
+                </div>
+
+                <div class="tut-card">
+                    <div class="tut-top">
+                        <span class="tut-num">PASSO 02</span>
+                        <div class="tut-ico"><i class="fa-solid fa-compass"></i></div>
+                    </div>
+                    <h3>Use o Guia na Hotbar & Explore</h3>
+                    <p>Você nasce com o <strong>Guia do Servidor</strong> na hotbar — clique direito para abrir a central de menus, warps e dicas. Quando estiver pronto para construir sua base, use <code>/rtp</code> para ir para um local aleatório no mapa.</p>
+                    <div class="tut-cmds">
+                        <span class="tut-pill" onclick="copiarCmd('/rtp')">/rtp</span>
+                        <span class="tut-pill" onclick="copiarCmd('/warps')">/warps</span>
+                        <span class="tut-pill" onclick="copiarCmd('/sethome base')">/sethome base</span>
+                    </div>
+                </div>
+
+                <div class="tut-card">
+                    <div class="tut-top">
+                        <span class="tut-num">PASSO 03</span>
+                        <div class="tut-ico"><i class="fa-solid fa-shield-halved"></i></div>
+                    </div>
+                    <h3>Proteja sua Base com Terrenos</h3>
+                    <p>Marque os cantos da sua base com a <strong>Pá de Ouro</strong> para proteger seus baús e construções contra grief. Depois abra o painel próprio <code>/terrenos</code> para dar permissão a amigos e configurar flags.</p>
+                    <div class="tut-cmds">
+                        <span class="tut-pill" onclick="copiarCmd('/terrenos')">/terrenos</span>
+                        <span class="tut-pill" onclick="copiarCmd('/trust Nick')">/trust Nick</span>
+                    </div>
+                </div>
+
+                <div class="tut-card">
+                    <div class="tut-top">
+                        <span class="tut-num">PASSO 04</span>
+                        <div class="tut-ico"><i class="fa-solid fa-coins"></i></div>
+                    </div>
+                    <h3>Ganhe Dinheiro, Trabalhos & Passe</h3>
+                    <p>Escolha uma profissão em <code>/trabalhos</code> para ganhar dinheiro jogando, faça tarefas em <code>/missoes</code>, evolua o <code>/passe</code> de temporada e venda seus recursos rapidinho no <code>/shop</code> ou <code>/sellall</code>.</p>
+                    <div class="tut-cmds">
+                        <span class="tut-pill" onclick="copiarCmd('/trabalhos')">/trabalhos</span>
+                        <span class="tut-pill" onclick="copiarCmd('/shop')">/shop</span>
+                        <span class="tut-pill" onclick="copiarCmd('/passe')">/passe</span>
+                    </div>
+                </div>
+
+                <div class="tut-card">
+                    <div class="tut-top">
+                        <span class="tut-num">PASSO 05</span>
+                        <div class="tut-ico"><i class="fa-solid fa-dragon"></i></div>
+                    </div>
+                    <h3>Pets 3D, Masmorras & Eventos</h3>
+                    <p>Adote companheiros 3D na Fazenda de Adoção com <code>/pets</code> (incluindo o Banguela com <code>/plasma</code>), encare bosses nas <code>/masmorras</code> e participe dos eventos diários automáticos em <code>/evento</code>.</p>
+                    <div class="tut-cmds">
+                        <span class="tut-pill" onclick="copiarCmd('/pets')">/pets</span>
+                        <span class="tut-pill" onclick="copiarCmd('/evento')">/evento</span>
+                        <span class="tut-pill" onclick="copiarCmd('/masmorras')">/masmorras</span>
+                    </div>
+                </div>
+
+                <div class="tut-card">
+                    <div class="tut-top">
+                        <span class="tut-num">PASSO 06</span>
+                        <div class="tut-ico"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    </div>
+                    <h3>Correio, Tags & Compras da Loja</h3>
+                    <p>Comprou na Loja Oficial, ganhou evento ou recebeu presente de um amigo? Tudo chega na sua Caixa de Correio em <code>/correio</code>! Personalize também suas tags animadas e cosméticos em <code>/tags</code> e <code>/cosmeticos</code>.</p>
+                    <div class="tut-cmds">
+                        <span class="tut-pill" onclick="copiarCmd('/correio')">/correio</span>
+                        <span class="tut-pill" onclick="copiarCmd('/tags')">/tags</span>
+                        <span class="tut-pill" onclick="copiarCmd('/cosmeticos')">/cosmeticos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTE 2: GUIA DE COMANDOS -->
+        <section id="comandos">
+            <div class="wiki-sec-head">
+                <div>
+                    <span class="wiki-kicker">REFERÊNCIA COMPLETA • REDE RAVOK</span>
+                    <h2 class="wiki-title">COMANDOS <span>DO SERVIDOR</span></h2>
+                </div>
+                <p class="wiki-sub">Escolha uma categoria ou digite na busca para encontrar qualquer comando na hora.</p>
+            </div>
+
+            <div class="cmd-toolbar">
+                <div class="cmd-tabs" id="cmd-tabs">
+                    <button class="cmd-tab active" onclick="filtrarCmds('essenciais', this)">🧭 Essenciais</button>
+                    <button class="cmd-tab" onclick="filtrarCmds('economia', this)">💰 Economia & Lojas</button>
+                    <button class="cmd-tab" onclick="filtrarCmds('terrenos', this)">🛡️ Terrenos</button>
+                    <button class="cmd-tab" onclick="filtrarCmds('ravok', this)">🐉 Sistemas Ravok</button>
+                    <button class="cmd-tab" onclick="filtrarCmds('social', this)">✉️ Correio & Cosméticos</button>
+                    <button class="cmd-tab" onclick="filtrarCmds('vip', this)">👑 Comandos VIP</button>
+                </div>
+
+                <div class="cmd-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="cmd-search" class="cmd-search" placeholder="Buscar comando (ex: /correio, home, loja)..." oninput="renderCmds()">
+                </div>
+            </div>
+
+            <div class="cmd-grid" id="cmd-grid"></div>
+        </section>
+    </main>
+
+    <footer class="rvk-footer">
+        <div class="rvk-footer-inner">
+            <a href="/" class="rvk-brand">
+                <img src="/assets/logo.jpg" alt="Ravok" class="rvk-brand-logo" style="width:34px;height:34px;">
+                <div class="rvk-brand-text">
+                    <span class="rvk-brand-name" style="font-size:1rem;">RAVOK <span>WIKI</span></span>
+                    <span class="rvk-brand-sub">Survival Custom • Reino Escondido</span>
+                </div>
+            </a>
+            <div class="rvk-footer-links">
+                <a href="/">Início</a>
+                <a href="/wiki">Wiki & Comandos</a>
+                <a href="/loja">Loja Oficial</a>
+                <a href="/portal">Ravok Portal</a>
+                <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener">Discord Oficial</a>
+                <a href="/painel">Painel Staff</a>
+            </div>
+        </div>
+        <div class="rvk-footer-copy">
+            <span>© 2026 RAVOK STUDIOS • Rede Ravok. Todos os direitos reservados.</span>
+            <span>Não somos afiliados à Mojang AB ou Microsoft.</span>
+        </div>
+    </footer>
+
+    <div class="rvk-toast" id="rvk-toast"><i class="fa-solid fa-check-circle" style="color:var(--gold);"></i><span id="rvk-toast-msg"></span></div>
+
+    <script src="/assets/ravok-bg.js"></script>
+    <script>
+        const COMMANDS_DB = [
+            // ESSENCIAIS
+            { cat: 'essenciais', cmd: '/spawn', copy: '/spawn', desc: 'Teletransporta você imediatamente de volta para o Spawn principal do Reino Escondido.', perm: 'Todos', ex: '/spawn' },
+            { cat: 'essenciais', cmd: '/rtp', copy: '/rtp', desc: 'Teletransporta para um local aleatório e seguro no mundo Survival para iniciar sua base.', perm: 'Todos', ex: '/rtp' },
+            { cat: 'essenciais', cmd: '/sethome <nome>', copy: '/sethome casa', desc: 'Marca sua posição atual como uma casa salva para voltar depois quando quiser.', perm: 'Todos', ex: '/sethome casa' },
+            { cat: 'essenciais', cmd: '/home <nome>', copy: '/home casa', desc: 'Teletransporta diretamente para uma das suas casas salvas.', perm: 'Todos', ex: '/home casa' },
+            { cat: 'essenciais', cmd: '/delhome <nome>', copy: '/delhome casa', desc: 'Remove uma casa salva para liberar espaço para marcar outra.', perm: 'Todos', ex: '/delhome casa' },
+            { cat: 'essenciais', cmd: '/tpa <jogador>', copy: '/tpa ', desc: 'Envia um pedido de teleporte até outro jogador (ele precisa aceitar com /tpaccept).', perm: 'Todos', ex: '/tpa GuiiLew' },
+            { cat: 'essenciais', cmd: '/tpaccept', copy: '/tpaccept', desc: 'Aceita um pedido de teleporte enviado por outro jogador.', perm: 'Todos', ex: '/tpaccept' },
+            { cat: 'essenciais', cmd: '/warps', copy: '/warps', desc: 'Abre o menu visual com todos os pontos oficiais do servidor (Caixas, Arenas, Lojas).', perm: 'Todos', ex: '/warps' },
+            { cat: 'essenciais', cmd: '/pw', copy: '/pw', desc: 'Abre os PlayerWarps — lojas, farms e construções públicas criadas pelos jogadores.', perm: 'Todos', ex: '/pw' },
+            { cat: 'essenciais', cmd: '/afk', copy: '/afk', desc: 'Ativa o modo ausente (AFK) avisando os jogadores no chat e TAB.', perm: 'Todos', ex: '/afk' },
+            { cat: 'essenciais', cmd: '/votarchuva', copy: '/votarchuva', desc: 'Abre uma votação rápida no chat para limpar a chuva ou tempestade do mundo.', perm: 'Todos', ex: '/votarchuva' },
+            { cat: 'essenciais', cmd: '/regras', copy: '/regras', desc: 'Exibe o resumo das regras oficiais da Rede Ravok dentro do jogo.', perm: 'Todos', ex: '/regras' },
+
+            // ECONOMIA & LOJAS
+            { cat: 'economia', cmd: '/shop', copy: '/shop', desc: 'Abre a Loja Geral do Survival com 13 categorias de blocos, minérios, farms, alimentos e redstone.', perm: 'Todos', ex: '/shop' },
+            { cat: 'economia', cmd: '/sellall', copy: '/sellall', desc: 'Vende todos os itens vendáveis do seu inventário de uma só vez em 1 clique.', perm: 'Todos', ex: '/sellall' },
+            { cat: 'economia', cmd: '/coinshop', copy: '/coinshop', desc: 'Abre a Loja de Coins onde você troca Moedas por VIPs, Chaves, Tags Premium, Pets e mais.', perm: 'Todos', ex: '/coinshop' },
+            { cat: 'economia', cmd: '/leilao', copy: '/leilao', desc: 'Abre o Mercado Global de Leilões para comprar e vender itens raros entre jogadores.', perm: 'Todos', ex: '/leilao' },
+            { cat: 'economia', cmd: '/trabalhos', copy: '/trabalhos', desc: 'Escolha profissões (Minerador, Caçador, Fazendeiro, etc.) e ganhe dinheiro enquanto joga.', perm: 'Todos', ex: '/trabalhos' },
+            { cat: 'economia', cmd: '/trocar <jogador>', copy: '/trocar ', desc: 'Inicia uma troca 100% segura em menu próprio com outro jogador.', perm: 'Todos', ex: '/trocar Fransuya' },
+            { cat: 'economia', cmd: '/bolsa', copy: '/bolsa', desc: 'Abre a Bolsa Ravok para guardar recursos extras com praticidade.', perm: 'Todos', ex: '/bolsa' },
+            { cat: 'economia', cmd: '/money', copy: '/money', desc: 'Mostra seu saldo atual de dinheiro no servidor.', perm: 'Todos', ex: '/money' },
+            { cat: 'economia', cmd: '/pay <jogador> <valor>', copy: '/pay ', desc: 'Transfere dinheiro da sua conta para outro jogador.', perm: 'Todos', ex: '/pay GuiiLew 500' },
+
+            // TERRENOS
+            { cat: 'terrenos', cmd: '/terrenos', copy: '/terrenos', desc: 'Abre o painel visual do plugin próprio RavokTerrenos para gerenciar seus claims, flags e amigos.', perm: 'Todos', ex: '/terrenos' },
+            { cat: 'terrenos', cmd: '/trust <jogador>', copy: '/trust ', desc: 'Dá permissão para um amigo construir e abrir baús dentro do terreno onde você está.', perm: 'Todos', ex: '/trust Kimi' },
+            { cat: 'terrenos', cmd: '/untrust <jogador>', copy: '/untrust ', desc: 'Remove a permissão de um jogador no seu terreno atual.', perm: 'Todos', ex: '/untrust Nick' },
+            { cat: 'terrenos', cmd: '/abandonclaim', copy: '/abandonclaim', desc: 'Abandona o terreno onde você está pisando e devolve os blocos de proteção para sua conta.', perm: 'Todos', ex: '/abandonclaim' },
+            { cat: 'terrenos', cmd: '/claimlist', copy: '/claimlist', desc: 'Lista todos os seus terrenos protegidos com as coordenadas exatas.', perm: 'Todos', ex: '/claimlist' },
+
+            // SISTEMAS PRÓPRIOS RAVOK
+            { cat: 'ravok', cmd: '/pets', copy: '/pets', desc: 'Abre o menu do plugin RavokPets para chamar, trocar ou gerenciar seus Pets 3D e Fazenda de Adoção.', perm: 'Todos', ex: '/pets' },
+            { cat: 'ravok', cmd: '/plasma', copy: '/plasma', desc: 'Dispara o tiro de plasma azul exclusivo enquanto estiver montado no Banguela Supremo Alfa.', perm: 'Todos', ex: '/plasma' },
+            { cat: 'ravok', cmd: '/desmontar', copy: '/desmontar', desc: 'Desmonta do seu Pet 3D montável imediatamente.', perm: 'Todos', ex: '/desmontar' },
+            { cat: 'ravok', cmd: '/evento', copy: '/evento', desc: 'Entra no evento diário ativo do plugin RavokEventos ou abre o menu de eventos.', perm: 'Todos', ex: '/evento' },
+            { cat: 'ravok', cmd: '/evento top', copy: '/evento top', desc: 'Mostra o ranking oficial dos maiores campeões de eventos do Reino Escondido.', perm: 'Todos', ex: '/evento top' },
+            { cat: 'ravok', cmd: '/masmorras', copy: '/masmorras', desc: 'Abre o portal de Masmorras para enfrentar bosses épicos e conquistar loots raros.', perm: 'Todos', ex: '/masmorras' },
+            { cat: 'ravok', cmd: '/passe', copy: '/passe', desc: 'Abre o Passe de Batalha da Temporada com recompensas gratuitas e premium.', perm: 'Todos', ex: '/passe' },
+            { cat: 'ravok', cmd: '/missoes', copy: '/missoes', desc: 'Abre as missões diárias e progressivas que rendem dinheiro, XP e prêmios.', perm: 'Todos', ex: '/missoes' },
+            { cat: 'ravok', cmd: '/vincular', copy: '/vincular', desc: 'Vincula sua conta do Minecraft ao Site Oficial da Rede Ravok (RavokSite).', perm: 'Todos', ex: '/vincular' },
+
+            // CORREIO, SOCIAL & COSMÉTICOS
+            { cat: 'social', cmd: '/correio', copy: '/correio', desc: 'Abre sua Caixa de Correio para resgatar compras da Loja Oficial, prêmios de eventos e presentes.', perm: 'Todos', ex: '/correio' },
+            { cat: 'social', cmd: '/correio enviar <nick>', copy: '/correio enviar ', desc: 'Abre a interface de envio para mandar itens pelo correio para outro jogador (mesmo offline).', perm: 'Todos', ex: '/correio enviar Fransuya' },
+            { cat: 'social', cmd: '/tags', copy: '/tags', desc: 'Abre a aba de Tags Premium Animadas e Tags de Nação para equipar no Chat, TAB e Nametag.', perm: 'Todos', ex: '/tags' },
+            { cat: 'social', cmd: '/lojatags', copy: '/lojatags', desc: 'Abre direto a loja de Tags Premium Animadas com Coins dentro do jogo.', perm: 'Todos', ex: '/lojatags' },
+            { cat: 'social', cmd: '/cosmeticos', copy: '/cosmeticos', desc: 'Abre a central de cosméticos: chapéus, partículas, brilhos, medalhas, cores de nick/chat e efeitos.', perm: 'Todos', ex: '/cosmeticos' },
+            { cat: 'social', cmd: '/altura', copy: '/altura', desc: 'Altera o tamanho visual do seu personagem dentro do servidor.', perm: 'Todos', ex: '/altura' },
+            { cat: 'social', cmd: '/discord', copy: '/discord', desc: 'Exibe o link clicável oficial do Discord da Rede Ravok no chat.', perm: 'Todos', ex: '/discord' },
+            { cat: 'social', cmd: '/loja', copy: '/loja', desc: 'Exibe o link clicável da Loja Oficial da Rede Ravok no chat.', perm: 'Todos', ex: '/loja' },
+
+            // COMANDOS VIP
+            { cat: 'vip', cmd: '/fly', copy: '/fly', desc: 'Ativa ou desativa o voo no Survival com proteção anti-queda automática.', perm: 'VIP', ex: '/fly' },
+            { cat: 'vip', cmd: '/craft', copy: '/craft', desc: 'Abre uma bancada de trabalho portátil em qualquer lugar do mapa.', perm: 'VIP', ex: '/craft' },
+            { cat: 'vip', cmd: '/ec', copy: '/ec', desc: 'Abre seu Baú do Fim (Ender Chest) portátil a qualquer momento.', perm: 'VIP', ex: '/ec' },
+            { cat: 'vip', cmd: '/feed', copy: '/feed', desc: 'Enche instantaneamente sua barra de fome.', perm: 'VIP', ex: '/feed' },
+            { cat: 'vip', cmd: '/heal', copy: '/heal', desc: 'Restaura toda a sua vida e fome instantaneamente.', perm: 'VIP', ex: '/heal' },
+            { cat: 'vip', cmd: '/repair', copy: '/repair', desc: 'Repara a durabilidade do item que está na sua mão.', perm: 'VIP', ex: '/repair' },
+            { cat: 'vip', cmd: '/back', copy: '/back', desc: 'Volta para o local anterior antes do último teleporte ou morte.', perm: 'VIP', ex: '/back' },
+            { cat: 'vip', cmd: '/compactar', copy: '/compactar', desc: 'Transforma automaticamente minérios do inventário em blocos compactados.', perm: 'VIP', ex: '/compactar' },
+            { cat: 'vip', cmd: '/near', copy: '/near', desc: 'Mostra jogadores próximos à sua localização atual.', perm: 'VIP', ex: '/near' },
+            { cat: 'vip', cmd: '/hat', copy: '/hat', desc: 'Coloca o item da sua mão na cabeça como chapéu personalizado.', perm: 'VIP', ex: '/hat' },
+            { cat: 'vip', cmd: '/disposal', copy: '/disposal', desc: 'Abre uma lixeira portátil para descartar itens indesejados.', perm: 'VIP', ex: '/disposal' },
+            { cat: 'vip', cmd: '/ptime', copy: '/ptime', desc: 'Ajusta a hora do dia individualmente só na sua tela.', perm: 'VIP', ex: '/ptime day' }
+        ];
+
+        let catCmdAtual = 'essenciais';
+
+        function showToast(msg) {
+            const t = document.getElementById('rvk-toast');
+            document.getElementById('rvk-toast-msg').innerText = msg;
+            t.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+        }
+
+        function copiarCmd(txt) {
+            navigator.clipboard?.writeText(txt);
+            showToast(`Comando "${txt}" copiado!`);
+        }
+
+        function filtrarCmds(cat, btn) {
+            catCmdAtual = cat;
+            document.querySelectorAll('.cmd-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCmds();
+        }
+
+        function renderCmds() {
+            const grid = document.getElementById('cmd-grid');
+            const q = (document.getElementById('cmd-search')?.value || '').trim().toLowerCase();
+            let lista = COMMANDS_DB;
+            if (q) {
+                lista = lista.filter(c => (c.cmd + ' ' + c.desc + ' ' + c.ex).toLowerCase().includes(q));
+            } else {
+                lista = lista.filter(c => c.cat === catCmdAtual);
+            }
+
+            if (!lista.length) {
+                grid.innerHTML = '<div class="rvk-card" style="grid-column:1/-1;padding:36px;text-align:center;color:var(--text-2);"><i class="fa-solid fa-terminal" style="font-size:1.8rem;color:var(--gold);margin-bottom:8px;display:block;"></i>Nenhum comando encontrado para essa busca.</div>';
+                return;
+            }
+
+            grid.innerHTML = lista.map(c => `
+                <div class="cmd-card">
+                    <div class="cmd-card-head">
+                        <span class="cmd-syntax">${c.cmd}</span>
+                        <button class="cmd-copy-btn" onclick="copiarCmd('${c.copy.replace(/'/g, "\\'")}')" title="Copiar comando"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <p class="cmd-desc">${c.desc}</p>
+                    <div class="cmd-foot">
+                        <span>Ex: <code>${c.ex}</code></span>
+                        <span class="cmd-badge ${c.perm === 'VIP' ? 'badge-vip' : 'badge-free'}">${c.perm}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderCmds();
+    </script>
+</body>
+</html>

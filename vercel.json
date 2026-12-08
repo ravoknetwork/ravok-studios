@@ -11,6 +11,10 @@
       "destination": "http://bots-01.magnohost.com.br:25746/uploads/:path*"
     },
     {
+      "source": "/wiki",
+      "destination": "/wiki.html"
+    },
+    {
       "source": "/loja",
       "destination": "/loja.html"
     },
