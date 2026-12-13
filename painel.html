@@ -205,30 +205,33 @@
             <p>Rede Ravok • 100% Minecraft</p>
         </div>
         <nav>
-            <div class="nav-section-label">🎮 Servidor Minecraft (Jogo)</div>
-            <a onclick="abrirAba('aba-mc-status', this); carregarStatusMinecraft();" class="nav-item"><i class="fa-solid fa-server"></i> Status & IP Minecraft</a>
-            <a onclick="abrirAba('aba-jogo-bridge', this); carregarEntregasJogo();" class="nav-item"><i class="fa-solid fa-plug"></i> Ponte RavokSite.jar</a>
-            <a onclick="abrirAba('aba-criadores', this); carregarCriadores();" class="nav-item"><i class="fa-solid fa-video"></i> Criadores &amp; Chat DC</a>
+            <div class="nav-section-label">🛒 Gestão da Loja</div>
+            <a onclick="abrirAba('aba-pedidos', this); carregarPedidosLoja();" class="nav-item active"><i class="fa-solid fa-chart-line"></i> Vendas, PDV &amp; Histórico</a>
+            <a onclick="abrirAba('aba-jogo-bridge', this); carregarEntregasJogo();" class="nav-item"><i class="fa-solid fa-envelope-open-text"></i> Entregas (/correio) &amp; Ponte</a>
 
-            <div class="nav-section-label">🛒 Site & Loja Oficial</div>
-            <a onclick="abrirAba('aba-pedidos', this); carregarPedidosLoja();" class="nav-item"><i class="fa-solid fa-receipt"></i> Pedidos & Aprovações</a>
-            <a href="/" target="_blank" class="nav-item" style="color: var(--accent-cyan);"><i class="fa-solid fa-globe"></i> Site Principal</a>
-            <a href="/loja" target="_blank" class="nav-item" style="color: var(--accent-cyan);"><i class="fa-solid fa-cart-shopping"></i> Loja Oficial</a>
-            <a href="/portal" target="_blank" class="nav-item" style="color: var(--accent-cyan);"><i class="fa-solid fa-lightbulb"></i> Portal</a>
+            <div class="nav-section-label">🤖 Bot &amp; Servidor</div>
+            <a onclick="abrirAba('aba-mc-status', this); carregarStatusMinecraft();" class="nav-item"><i class="fa-solid fa-server"></i> Status &amp; IP Minecraft</a>
+            <a onclick="abrirAba('aba-config', this)" class="nav-item"><i class="fa-solid fa-robot"></i> Bot, IA @RAVOK &amp; Configs</a>
+            <a onclick="abrirAba('aba-staff', this); carregarUsuarios();" class="nav-item"><i class="fa-solid fa-users-gear"></i> Acessos do Painel</a>
 
-            <div class="nav-section-label">💬 Discord (Bot & Canais)</div>
-            <a onclick="abrirAba('aba-visao', this)" class="nav-item active"><i class="fa-solid fa-bolt"></i> Home & Construtor Discord</a>
-            <a onclick="abrirAba('aba-paineis', this)" class="nav-item"><i class="fa-solid fa-cubes"></i> Sistemas & Modais Discord</a>
-            <a onclick="abrirAba('aba-acoes', this)" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Eventos, Limpeza & Staff-Log</a>
-            <a onclick="abrirAba('aba-uploads', this); carregarGaleria();" class="nav-item"><i class="fa-solid fa-images"></i> Galeria & Banners</a>
+            <div class="nav-section-label">💬 Discord</div>
+            <a onclick="abrirAba('aba-visao', this)" class="nav-item"><i class="fa-solid fa-bolt"></i> Estrutura &amp; Console DC</a>
+            <a onclick="abrirAba('aba-paineis', this)" class="nav-item"><i class="fa-solid fa-cubes"></i> Sistemas &amp; Modais DC</a>
+            <a onclick="abrirAba('aba-acoes', this)" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Eventos, Limpeza &amp; Staff-Log</a>
+            <a onclick="abrirAba('aba-criadores', this); carregarCriadores();" class="nav-item"><i class="fa-solid fa-video"></i> Criadores &amp; Chat Global</a>
+            <a onclick="abrirAba('aba-uploads', this); carregarGaleria();" class="nav-item"><i class="fa-solid fa-images"></i> Galeria &amp; Banners</a>
+            <a onclick="abrirAba('aba-cargos', this); carregarDadosDiscord();" class="nav-item"><i class="fa-solid fa-user-shield"></i> Cargos &amp; Equipe DC</a>
 
-            <div class="nav-section-label">⚔️ Equipe Staff & Dev</div>
+            <div class="nav-section-label">⚔️ Estúdio &amp; Projetos</div>
             <a onclick="abrirAba('aba-afazeres', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-list-check"></i> Afazeres (Kanban)</a>
             <a onclick="abrirAba('aba-ideias', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-lightbulb"></i> Painel de Ideias</a>
-            <a onclick="abrirAba('aba-lore', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-book-journal-whills"></i> Lore & História</a>
-            <a onclick="abrirAba('aba-cargos', this); carregarDadosDiscord();" class="nav-item"><i class="fa-solid fa-user-shield"></i> Cargos & Equipe</a>
-            <a onclick="abrirAba('aba-config', this)" class="nav-item"><i class="fa-solid fa-gear"></i> Configurações</a>
-            <a onclick="abrirAba('aba-staff', this); carregarUsuarios();" class="nav-item"><i class="fa-solid fa-users-gear"></i> Acessos Painel</a>
+            <a onclick="abrirAba('aba-lore', this); carregarDevData();" class="nav-item"><i class="fa-solid fa-book-journal-whills"></i> Lore &amp; História</a>
+
+            <div class="nav-section-label">🌐 Atalhos do Site</div>
+            <a href="/" target="_blank" class="nav-item" style="color: var(--accent-cyan);"><i class="fa-solid fa-globe"></i> Site Principal</a>
+            <a href="/wiki" target="_blank" class="nav-item" style="color: var(--accent-cyan);"><i class="fa-solid fa-book-open"></i> Wiki &amp; Comandos</a>
+            <a href="/loja" target="_blank" class="nav-item" style="color: var(--accent-cyan);"><i class="fa-solid fa-cart-shopping"></i> Loja Oficial</a>
+            <a href="/portal" target="_blank" class="nav-item" style="color: var(--accent-cyan);"><i class="fa-solid fa-lightbulb"></i> Portal</a>
             <a onclick="localStorage.removeItem('ravok_user'); localStorage.removeItem('ravok_pass'); location.reload();" class="nav-item" style="color:var(--danger)"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
         </nav>
     </aside>
@@ -247,7 +250,7 @@
         </div>
 
         <!-- ==================== ABA 1: HOME & CONSTRUTOR DO SERVIDOR ==================== -->
-        <div id="aba-visao" class="secao-aba active">
+        <div id="aba-visao" class="secao-aba">
             <div class="grid-cards">
                 <div class="card">
                     <div class="card-title"><i class="fa-solid fa-robot text-cyan"></i> Latência do Bot</div>
@@ -880,14 +883,108 @@
             </div>
         </div>
 
-        <!-- ==================== ABA: PEDIDOS DA LOJA & APROVAÇÕES ==================== -->
-        <div id="aba-pedidos" class="secao-aba">
-            <div class="card card-glow">
-                <div class="card-title" style="justify-content:space-between;">
-                    <span><i class="fa-solid fa-receipt text-cyan"></i> Pedidos da Loja Oficial</span>
-                    <button onclick="carregarPedidosLoja()" class="btn btn-primary btn-sm"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+        <!-- ==================== ABA: GESTÃO COMPLETA DA LOJA (VENDAS, PDV & HISTÓRICO) ==================== -->
+        <div id="aba-pedidos" class="secao-aba active">
+            <!-- KPIs FINANCEIROS -->
+            <div class="grid-cards" style="margin-bottom:20px;">
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-sack-dollar text-cyan"></i> Faturamento Aprovado</div>
+                    <div class="stat-value" id="loja-kpi-faturamento" style="color:#4ade80;">R$ 0,00</div>
+                    <div class="stat-sub">Total confirmado na Rede Ravok</div>
                 </div>
-                <div class="card-desc">Quando um jogador fecha o carrinho em <strong>/loja</strong>, o pedido aparece aqui. Clique em <strong>Aprovar & Entregar</strong> para enviar automaticamente os comandos para o <code>/resgatar</code> no Minecraft!</div>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-circle-check text-cyan"></i> Vendas Aprovadas</div>
+                    <div class="stat-value" id="loja-kpi-aprovadas">0</div>
+                    <div class="stat-sub" id="loja-kpi-itens-vendidos">0 itens vendidos</div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-hourglass-half text-cyan"></i> Pedidos Pendentes</div>
+                    <div class="stat-value" id="loja-kpi-pendentes" style="color:#fbbf24;">0</div>
+                    <div class="stat-sub">Aguardando aprovação/PIX</div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-chart-simple text-cyan"></i> Ticket Médio</div>
+                    <div class="stat-value" id="loja-kpi-ticket">R$ 0,00</div>
+                    <div class="stat-sub">Média por venda aprovada</div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:20px;">
+                <!-- VENDA MANUAL (PDV STAFF) -->
+                <div class="card card-glow" style="margin-bottom:0;">
+                    <div class="card-title"><i class="fa-solid fa-cash-register text-cyan"></i> Registrar Venda Manual (PDV)</div>
+                    <div class="card-desc">Registre uma venda feita no PIX/Discord manualmente e já envie o pacote direto pro <code>/correio</code> do jogador em 1 clique!</div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label>Nick do Jogador (Minecraft)</label>
+                            <input type="text" id="pdv-nick" class="input-dark" placeholder="Ex: GuiiLew">
+                        </div>
+                        <div class="form-group">
+                            <label>Forma de Pagamento</label>
+                            <select id="pdv-pag" class="select-dark">
+                                <option value="PIX">PIX</option>
+                                <option value="Discord / Manual">Discord / Manual</option>
+                                <option value="Cortesia / Evento">Cortesia / Evento</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Produto do Catálogo</label>
+                        <select id="pdv-prod" class="select-dark" onchange="selecionarProdutoPdv()">
+                            <option value="">Carregando catálogo...</option>
+                        </select>
+                    </div>
+                    <div style="display:grid; grid-template-columns:2fr 1fr; gap:12px;">
+                        <div class="form-group">
+                            <label>Nome do Item (editável)</label>
+                            <input type="text" id="pdv-nome" class="input-dark" placeholder="Ex: VIP CAVALEIRO">
+                        </div>
+                        <div class="form-group">
+                            <label>Valor (R$)</label>
+                            <input type="number" step="0.01" id="pdv-preco" class="input-dark" placeholder="14.90">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Comando de Entrega no Servidor (opcional para itens avulsos)</label>
+                        <input type="text" id="pdv-cmd" class="input-dark" style="font-family:Consolas,monospace;font-size:0.8rem;" placeholder="Ex: lp user {player} parent settrack rank knight">
+                    </div>
+                    <div class="form-group">
+                        <label>Observação (opcional)</label>
+                        <input type="text" id="pdv-obs" class="input-dark" placeholder="Ex: Comprovante PIX enviado no #ajuda">
+                    </div>
+                    <label style="display:flex;align-items:center;gap:10px;font-size:0.84rem;color:#4ade80;margin-bottom:14px;cursor:pointer;">
+                        <input type="checkbox" id="pdv-entregar" checked style="width:17px;height:17px;">
+                        Já aprovar e enviar direto para o <strong>/correio</strong> do jogador agora
+                    </label>
+                    <button onclick="registrarVendaManual()" class="btn btn-success"><i class="fa-solid fa-check-double"></i> Registrar Venda Manual</button>
+                </div>
+
+                <!-- TOP ITENS MAIS VENDIDOS -->
+                <div class="card" style="margin-bottom:0;">
+                    <div class="card-title"><i class="fa-solid fa-trophy text-cyan"></i> O Que Mais Vendeu</div>
+                    <div class="card-desc">Resumo automático dos produtos mais vendidos (vendas aprovadas do site + PDV manual).</div>
+                    <div id="loja-top-itens" style="display:flex;flex-direction:column;gap:10px;max-height:390px;overflow-y:auto;">
+                        <p style="color:var(--text-muted);font-size:0.86rem;">Carregando estatísticas...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTÓRICO COMPLETO DE VENDAS & PEDIDOS -->
+            <div class="card card-glow">
+                <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                    <span><i class="fa-solid fa-clock-rotate-left text-cyan"></i> Histórico de Vendas &amp; Pedidos</span>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <input type="text" id="loja-busca-hist" class="input-dark" style="width:210px;padding:7px 11px;font-size:0.82rem;" placeholder="Buscar nick, pedido ou item..." oninput="renderPedidosLoja()">
+                        <select id="loja-filtro-status" class="select-dark" style="width:155px;padding:7px 11px;font-size:0.82rem;" onchange="renderPedidosLoja()">
+                            <option value="todos">Todos os Status</option>
+                            <option value="pendente">⏳ Pendentes</option>
+                            <option value="aprovado">✅ Aprovados</option>
+                            <option value="entregue">📦 Entregues</option>
+                        </select>
+                        <button onclick="carregarPedidosLoja()" class="btn btn-primary btn-sm"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+                    </div>
+                </div>
+                <div class="card-desc">Aprove pedidos pendentes para enviar direto pro <code>/correio</code> no servidor, acompanhe o histórico completo de tudo que foi vendido e confira o status da entrega.</div>
                 <div id="lista-pedidos-loja" style="display:flex; flex-direction:column; gap:12px;"></div>
             </div>
         </div>
@@ -914,6 +1011,8 @@
                 carregarDadosDiscord();
                 carregarConfigsIniciais();
                 carregarDevData();
+                carregarCatalogoPdv();
+                carregarPedidosLoja();
                 puxarStatusDashboard();
                 setInterval(puxarStatusDashboard, 4000);
             }
@@ -1762,7 +1861,7 @@
                         <div class="dev-meta">
                             <span class="tag tag-cyan">#${i.id}</span>
                             <span class="tag">${i.nick}</span>
-                            <span class="tag ${i.status === 'delivered' ? 'tag-green' : 'tag-yellow'}">${i.status === 'delivered' ? '✅ Entregue' : '⏳ Aguardando /resgatar'}</span>
+                            <span class="tag ${i.status === 'delivered' ? 'tag-green' : 'tag-yellow'}">${i.status === 'delivered' ? '✅ Entregue no /correio' : '⏳ Na fila do /correio'}</span>
                         </div>
                         <h4>${i.product_name}</h4>
                         <p style="font-family:Consolas,monospace; font-size:0.78rem;">${i.command}</p>
@@ -1784,32 +1883,193 @@
             carregarEntregasJogo();
         }
 
+        let cachePedidosLoja = [];
+        let cacheCatalogoPdv = [];
+
+        function fmtBRL(v) {
+            return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`;
+        }
+
+        async function carregarCatalogoPdv() {
+            try {
+                const r = await fetch('/assets/loja_produtos.json?v=5');
+                cacheCatalogoPdv = await r.json();
+                const sel = document.getElementById('pdv-prod');
+                if (!sel) return;
+                sel.innerHTML = '<option value="">— Selecione um produto da loja (ou preencha avulso) —</option>' +
+                    cacheCatalogoPdv.map(p => `<option value="${p.id}">[${p.cat}] ${p.name} — ${fmtBRL(p.price)}</option>`).join('');
+            } catch (e) {}
+        }
+
+        function selecionarProdutoPdv() {
+            const id = document.getElementById('pdv-prod')?.value;
+            const p = cacheCatalogoPdv.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('pdv-nome').value = p.name || '';
+            document.getElementById('pdv-preco').value = Number(p.price || 0).toFixed(2);
+            document.getElementById('pdv-cmd').value = p.command || '';
+        }
+
+        async function registrarVendaManual() {
+            const nick = document.getElementById('pdv-nick').value.trim();
+            const nome = document.getElementById('pdv-nome').value.trim();
+            const preco = Number(document.getElementById('pdv-preco').value || 0);
+            const cmd = document.getElementById('pdv-cmd').value.trim();
+            const pag = document.getElementById('pdv-pag').value;
+            const obs = document.getElementById('pdv-obs').value.trim();
+            const entregarAgora = document.getElementById('pdv-entregar').checked;
+            const prodSel = cacheCatalogoPdv.find(x => x.id === document.getElementById('pdv-prod').value);
+
+            if (!nick || !nome) return showToast('Informe o nick do jogador e o nome do item!', 'error');
+
+            try {
+                const r = await fetch(`${API_URL}/admin/orders/create`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({
+                        nick,
+                        pagamento: pag,
+                        obs,
+                        entregarAgora,
+                        items: [{
+                            id: prodSel?.id || 'manual',
+                            name: nome,
+                            cat: prodSel?.cat || 'Loja',
+                            price: preco,
+                            command: cmd
+                        }]
+                    })
+                });
+                const d = await r.json();
+                if (d.status === 'sucesso') {
+                    showToast(entregarAgora ? `Venda ${d.order.id} registrada e enviada para o /correio de ${nick}!` : `Pedido manual ${d.order.id} registrado!`);
+                    document.getElementById('pdv-nick').value = '';
+                    document.getElementById('pdv-obs').value = '';
+                    carregarPedidosLoja();
+                } else {
+                    showToast(d.erro || 'Erro ao registrar venda', 'error');
+                }
+            } catch (e) {
+                showToast('Falha de conexão com a API do Bot!', 'error');
+            }
+        }
+
         async function carregarPedidosLoja() {
+            if (!cacheCatalogoPdv.length) carregarCatalogoPdv();
             try {
                 const r = await fetch(`${API_URL}/admin/orders`, { headers: getAuthHeaders() });
                 const d = await r.json();
-                const box = document.getElementById('lista-pedidos-loja');
-                const list = d.orders || [];
-                if (!list.length) { box.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum pedido registrado ainda.</p>'; return; }
-                box.innerHTML = list.map(o => `
-                    <div class="dev-item-card" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                cachePedidosLoja = d.orders || [];
+                atualizarResumoVendas();
+                renderPedidosLoja();
+            } catch (e) {}
+        }
+
+        function atualizarResumoVendas() {
+            const aprovados = cachePedidosLoja.filter(o => o.status === 'aprovado');
+            const pendentes = cachePedidosLoja.filter(o => o.status !== 'aprovado');
+            const faturamento = aprovados.reduce((acc, o) => acc + (Number(o.total) || 0), 0);
+            const totalItens = aprovados.reduce((acc, o) => acc + (o.items ? o.items.length : 0), 0);
+            const ticket = aprovados.length ? faturamento / aprovados.length : 0;
+
+            const elFat = document.getElementById('loja-kpi-faturamento');
+            const elApr = document.getElementById('loja-kpi-aprovadas');
+            const elIt = document.getElementById('loja-kpi-itens-vendidos');
+            const elPen = document.getElementById('loja-kpi-pendentes');
+            const elTik = document.getElementById('loja-kpi-ticket');
+            if (elFat) elFat.innerText = fmtBRL(faturamento);
+            if (elApr) elApr.innerText = String(aprovados.length);
+            if (elIt) elIt.innerText = `${totalItens} item(ns) vendido(s)`;
+            if (elPen) elPen.innerText = String(pendentes.length);
+            if (elTik) elTik.innerText = fmtBRL(ticket);
+
+            // Top itens mais vendidos
+            const contagem = {};
+            aprovados.forEach(o => {
+                (o.items || []).forEach(it => {
+                    const k = it.name || 'Item Ravok';
+                    if (!contagem[k]) contagem[k] = { name: k, cat: it.cat || 'Loja', qty: 0, total: 0 };
+                    contagem[k].qty += 1;
+                    contagem[k].total += Number(it.price) || 0;
+                });
+            });
+            const ranking = Object.values(contagem).sort((a, b) => b.qty - a.qty || b.total - a.total).slice(0, 8);
+            const topBox = document.getElementById('loja-top-itens');
+            if (topBox) {
+                if (!ranking.length) {
+                    topBox.innerHTML = '<p style="color:var(--text-muted);font-size:0.86rem;">Nenhuma venda aprovada ainda. Assim que aprovar pedidos ou registrar vendas manuais, o ranking aparece aqui!</p>';
+                } else {
+                    topBox.innerHTML = ranking.map((it, idx) => `
+                        <div class="dev-item-card" style="margin-bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;">
+                            <div>
+                                <div style="font-size:0.74rem;color:var(--accent-cyan);font-weight:700;">#${idx + 1} • ${it.cat}</div>
+                                <div style="font-weight:700;font-size:0.9rem;">${it.name}</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-weight:800;color:#4ade80;font-size:0.9rem;">${fmtBRL(it.total)}</div>
+                                <div style="font-size:0.75rem;color:var(--text-muted);">${it.qty}x vendido(s)</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function renderPedidosLoja() {
+            const box = document.getElementById('lista-pedidos-loja');
+            if (!box) return;
+            const q = (document.getElementById('loja-busca-hist')?.value || '').trim().toLowerCase();
+            const fStatus = document.getElementById('loja-filtro-status')?.value || 'todos';
+
+            let list = [...cachePedidosLoja];
+            if (fStatus === 'pendente') list = list.filter(o => o.status !== 'aprovado');
+            else if (fStatus === 'aprovado') list = list.filter(o => o.status === 'aprovado' && o.delivery_status !== 'entregue');
+            else if (fStatus === 'entregue') list = list.filter(o => o.delivery_status === 'entregue');
+
+            if (q) {
+                list = list.filter(o => {
+                    const hay = `${o.id} ${o.nick} ${(o.items || []).map(i => i.name).join(' ')} ${o.obs || ''}`.toLowerCase();
+                    return hay.includes(q);
+                });
+            }
+
+            if (!list.length) {
+                box.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum pedido/venda encontrado com esse filtro.</p>';
+                return;
+            }
+
+            box.innerHTML = list.map(o => {
+                const isApr = o.status === 'aprovado';
+                const isEnt = o.delivery_status === 'entregue';
+                const origemBadge = o.origem === 'manual_staff'
+                    ? '<span class="tag tag-purple">🧾 PDV Manual</span>'
+                    : '<span class="tag">🛒 Site</span>';
+                const delivBadge = isEnt
+                    ? '<span class="tag tag-green">📦 Entregue no /correio</span>'
+                    : isApr
+                        ? '<span class="tag tag-cyan">✉️ Enviado pro /correio</span>'
+                        : '<span class="tag tag-yellow">⏳ Aguardando PIX</span>';
+
+                return `
+                    <div class="dev-item-card" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-left-color:${isEnt ? '#22c55e' : isApr ? '#00d2ff' : '#f59e0b'};">
                         <div>
                             <div class="dev-meta">
                                 <span class="tag tag-cyan">${o.id}</span>
+                                ${origemBadge}
                                 <span class="tag">⛏️ ${o.nick}</span>
-                                <span class="tag ${o.status === 'aprovado' ? 'tag-green' : 'tag-yellow'}">${o.status.toUpperCase()}</span>
-                                <span class="tag">${o.delivery_status || ''}</span>
+                                ${o.pagamento ? `<span class="tag">💳 ${o.pagamento}</span>` : ''}
+                                ${delivBadge}
                             </div>
-                            <h4>${(o.items || []).map(i => i.name).join(' + ')} — R$ ${Number(o.total || 0).toFixed(2).replace('.', ',')}</h4>
-                            <p style="margin-bottom:0;">Criado em: ${o.criado_em || ''}</p>
+                            <h4>${(o.items || []).map(i => i.name).join(' + ')} — <span style="color:#4ade80;">${fmtBRL(o.total)}</span></h4>
+                            <p style="margin-bottom:0;">Criado em: ${o.criado_em || ''}${o.aprovado_em ? ` • Aprovado em: ${o.aprovado_em}` : ''}${o.obs ? ` • Obs: ${o.obs}` : ''}</p>
                         </div>
                         <div style="display:flex; gap:8px;">
-                            ${o.status !== 'aprovado' ? `<button onclick="postJson('/admin/orders/${o.id}/approve', {}).then(carregarPedidosLoja)" class="btn btn-success btn-sm"><i class="fa-solid fa-check"></i> Aprovar & Entregar no Jogo</button>` : ''}
-                            <button onclick="fetch('${API_URL}/admin/orders/${o.id}', {method:'DELETE', headers:getAuthHeaders()}).then(carregarPedidosLoja)" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                            ${!isApr ? `<button onclick="postJson('/admin/orders/${o.id}/approve', {}).then(carregarPedidosLoja)" class="btn btn-success btn-sm"><i class="fa-solid fa-check"></i> Aprovar &amp; Enviar pro /correio</button>` : ''}
+                            <button onclick="if(confirm('Excluir registro ${o.id}?')) fetch('${API_URL}/admin/orders/${o.id}', {method:'DELETE', headers:getAuthHeaders()}).then(carregarPedidosLoja)" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
-                `).join('');
-            } catch (e) {}
+                `;
+            }).join('');
         }
 
         function showToast(msg, tipo = 'success') {

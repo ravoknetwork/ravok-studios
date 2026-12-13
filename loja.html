@@ -873,6 +873,7 @@
             <div class="cat-tabs" id="cat-tabs">
                 <button class="cat-btn active" data-cat="VIPs" onclick="filtrarCat('VIPs', this)">👑 VIPs <span class="cat-count" id="cnt-VIPs">0</span></button>
                 <button class="cat-btn" data-cat="Tags Premium" onclick="filtrarCat('Tags Premium', this)">🏷️ Tags Premium <span class="cat-count" id="cnt-Tags Premium">0</span></button>
+                <button class="cat-btn" data-cat="Pets" onclick="filtrarCat('Pets', this)">🐾 Pets <span class="cat-count" id="cnt-Pets">0</span></button>
                 <button class="cat-btn" data-cat="Coins" onclick="filtrarCat('Coins', this)">🪙 Coins <span class="cat-count" id="cnt-Coins">0</span></button>
                 <button class="cat-btn" data-cat="Chaves" onclick="filtrarCat('Chaves', this)">🗝️ Chaves <span class="cat-count" id="cnt-Chaves">0</span></button>
                 <button class="cat-btn" data-cat="Encantamentos" onclick="filtrarCat('Encantamentos', this)">✨ Encantamentos <span class="cat-count" id="cnt-Encantamentos">0</span></button>
@@ -1085,6 +1086,7 @@
             const src = `https://mc-heads.net/avatar/${encodeURIComponent(n || 'Steve')}/64`;
             document.getElementById('mc-avatar').src = src;
             document.getElementById('drawer-avatar').src = src;
+            if (catAtual === 'Pets') renderProdutos();
         }
 
         function filtrarCat(cat, btn) {
@@ -1096,7 +1098,7 @@
 
         function atualizarContadores() {
             const validos = PRODUTOS.filter(p => p && p.name);
-            const cats = ['VIPs', 'Tags Premium', 'Coins', 'Chaves', 'Encantamentos', 'Comandos'];
+            const cats = ['VIPs', 'Tags Premium', 'Pets', 'Coins', 'Chaves', 'Encantamentos', 'Comandos'];
             cats.forEach(c => {
                 const el = document.getElementById('cnt-' + c);
                 if (!el) return;
@@ -1116,8 +1118,12 @@
                 return;
             }
 
+            const currentNick = (document.getElementById('mc-nick-input')?.value || '').trim();
             grid.innerHTML = lista.map(p => {
-                const imgSrc = p.image ? (p.image.startsWith('/') || p.image.startsWith('http') ? p.image : '/' + p.image) : '/assets/logo.jpg';
+                let imgSrc = p.image ? (p.image.startsWith('/') || p.image.startsWith('http') ? p.image : '/' + p.image) : '/assets/logo.jpg';
+                if (p.isMiniPlayer && currentNick) {
+                    imgSrc = `https://mc-heads.net/body/${encodeURIComponent(currentNick)}/120`;
+                }
                 const isInest = p.inestimavel || Number(p.price) === 0;
                 const perks = (p.perksList || []).slice(0, 4);
                 const hasMore = (p.perksList || []).length > 4;
@@ -1131,7 +1137,7 @@
                             <div class="prod-stage">
                                 ${disc > 0 ? `<span class="prod-discount">-${disc}%</span>` : ''}
                                 ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
-                                <img src="${imgSrc}" alt="${p.name}" class="${(p.isPixelTag || p.cat === 'Tags Premium') ? 'pixel-tag-img' : ''}" onerror="this.src='/assets/logo.jpg'">
+                                <img src="${imgSrc}" alt="${p.name}" class="${(p.isPixelTag || p.cat === 'Tags Premium') ? 'pixel-tag-img' : ''}" style="${(p.isPixelPet || p.isMiniPlayer) ? 'image-rendering:pixelated;' : ''}" onerror="this.src='/assets/showcase/founder_guiilew.png'">
                             </div>
                             <span class="prod-cat-tag">${p.cat || 'Rede Ravok'}</span>
                             <h3 class="prod-title">${p.icon || ''} ${p.name}</h3>
@@ -1359,7 +1365,7 @@
             }
             let localProds = [];
             try {
-                const r2 = await fetch('/assets/loja_produtos.json?v=4');
+                const r2 = await fetch('/assets/loja_produtos.json?v=5');
                 localProds = await r2.json();
             } catch (_) {}
 
@@ -1368,11 +1374,12 @@
                 const d = await r.json();
                 if (d.products && d.products.length) {
                     const legacyVipIds = new Set(['vip-vendaval', 'vip-flamejante', 'vip-carvalho', 'vip-aurora', 'vip-solar']);
-                    const apiClean = d.products.filter(p => !legacyVipIds.has(p.id) && p.cat !== 'VIPs' && p.cat !== 'Tags Premium');
-                    const localVipsAndTags = localProds.filter(p => p.cat === 'VIPs' || p.cat === 'Tags Premium');
+                    const managedCats = new Set(['VIPs', 'Tags Premium', 'Pets']);
+                    const apiClean = d.products.filter(p => !legacyVipIds.has(p.id) && !managedCats.has(p.cat));
+                    const localManaged = localProds.filter(p => managedCats.has(p.cat));
                     const apiIds = new Set(apiClean.map(p => p.id));
-                    const localRest = localProds.filter(p => p.cat !== 'VIPs' && p.cat !== 'Tags Premium' && !apiIds.has(p.id));
-                    PRODUTOS = [...localVipsAndTags, ...apiClean, ...localRest];
+                    const localRest = localProds.filter(p => !managedCats.has(p.cat) && !apiIds.has(p.id));
+                    PRODUTOS = [...localManaged, ...apiClean, ...localRest];
                     atualizarContadores();
                     return renderProdutos();
                 }
