@@ -317,9 +317,9 @@
                     </div>
                     <div class="tree-cat" style="border-color: var(--accent-cyan);">
                         <strong>═══════════ 𝗦𝘁𝗮𝗳𝗳 ═══════════</strong>
-                        <div>🎛️｜𝗽𝗮𝗶𝗻𝗲𝗹-𝗱𝗲𝘃 • 💡｜𝗶𝗱𝗲𝗶𝗮𝘀-𝗱𝗲𝘃 • 📖｜𝗹𝗼𝗿𝗲-𝗱𝗼-𝗷𝗼𝗴𝗼</div>
-                        <div>✅｜𝗮𝗳𝗮𝘇𝗲𝗿𝗲𝘀 • 💬｜𝗰𝗵𝗮𝘁-𝗲𝗾𝘂𝗶𝗽𝗲 • 📦｜𝗮𝘀𝘀𝗲𝘁𝘀-𝘀𝘁𝘂𝗱𝗶𝗼</div>
-                        <div>💻｜𝗘𝘀𝘁𝘂́𝗱𝗶𝗼 𝗠𝗶𝗻𝗲𝗰𝗿𝗮𝗳𝘁 #𝟭 • 🏗️｜𝗖𝗼𝗻𝘀𝘁𝗿𝘂𝗰̧𝗮̃𝗼 • 🧊｜𝗠𝗼𝗱𝗲𝗹𝗮𝗴𝗲𝗺 • 🎙️｜𝗥𝗲𝘂𝗻𝗶𝗮̃𝗼 𝗗𝗲𝘃</div>
+                        <div>💬｜𝗰𝗵𝗮𝘁-𝘀𝘁𝗮𝗳𝗳 • ✅｜𝗮𝗳𝗮𝘇𝗲𝗿𝗲𝘀</div>
+                        <div>💡｜𝗶𝗱𝗲𝗶𝗮𝘀-𝘀𝘁𝗮𝗳𝗳</div>
+                        <div>🎙️｜𝗥𝗲𝘂𝗻𝗶𝗮̃𝗼 𝗦𝘁𝗮𝗳𝗳 • 🎮｜𝗦𝗮𝗹𝗮 𝗦𝘁𝗮𝗳𝗳</div>
                     </div>
                 </div>
 
@@ -346,17 +346,19 @@
                 <div class="card-title"><i class="fa-solid fa-plus-circle text-cyan"></i> Criar Nova Tarefa / Afazer para a Equipe</div>
                 <div class="card-desc">A tarefa criada aqui é enviada imediatamente com botões interativos (Assumir, Em Produção, QA, Concluir) para o canal <strong>#✅・afazeres</strong> no Discord!</div>
                 <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 14px;">
-                    <div class="form-group"><label>Título da Tarefa</label><input type="text" id="task-titulo" class="input-dark" placeholder="Ex: Programar Sistema de Combate Espadas Luau"></div>
-                    <div class="form-group"><label>Departamento / Cargo</label>
+                    <div class="form-group"><label>Título da Tarefa</label><input type="text" id="task-titulo" class="input-dark" placeholder="Ex: Configurar novo Evento Diário no Reino Escondido"></div>
+                    <div class="form-group"><label>Cargo Responsável</label>
                         <select id="task-area" class="select-dark">
-                            <option value="📜 Scripter (Luau)">📜 Scripter (Luau)</option>
-                            <option value="🏗️ Builder">🏗️ Builder</option>
-                            <option value="🧊 Modelador 3D">🧊 Modelador 3D</option>
-                            <option value="🎨 UI / UX Designer">🎨 UI / UX Designer</option>
-                            <option value="✨ VFX & SFX">✨ VFX & SFX</option>
-                            <option value="🎬 Animador">🎬 Animador</option>
-                            <option value="📖 Lore & Game Design">📖 Lore & Game Design</option>
-                            <option value="🧪 QA Tester">🧪 QA Tester</option>
+                            <option value="👑 Dono">👑 Dono</option>
+                            <option value="🔑 Gerente">🔑 Gerente</option>
+                            <option value="⚡ Admin+">⚡ Admin+</option>
+                            <option value="💻 Dev">💻 Dev</option>
+                            <option value="🛡️ Sr. Moderador">🛡️ Sr. Moderador</option>
+                            <option value="⚔️ Moderador">⚔️ Moderador</option>
+                            <option value="💚 Ajudante">💚 Ajudante</option>
+                            <option value="⛏️ Builder">⛏️ Builder</option>
+                            <option value="🎥 Streamer">🎥 Streamer</option>
+                            <option value="🎬 YouTuber">🎬 YouTuber</option>
                         </select>
                     </div>
                     <div class="form-group"><label>Prioridade</label>
@@ -369,7 +371,7 @@
                     </div>
                     <div class="form-group"><label>Responsável</label><input type="text" id="task-resp" class="input-dark" placeholder="Em Aberto"></div>
                 </div>
-                <div class="form-group"><label>Especificações / Checklist da Tarefa</label><textarea id="task-desc" class="textarea-dark" placeholder="Descreva os detalhes técnicos para a equipe executar no Roblox Studio..."></textarea></div>
+                <div class="form-group"><label>Especificações / Checklist da Tarefa</label><textarea id="task-desc" class="textarea-dark" placeholder="Descreva os detalhes da tarefa para a equipe da Rede Ravok..."></textarea></div>
                 <button onclick="criarAfazerWeb()" class="btn btn-success"><i class="fa-solid fa-paper-plane"></i> Publicar Tarefa no Quadro & Discord</button>
             </div>
 
@@ -503,7 +505,7 @@
             </div>
 
             <div class="card">
-                <div class="card-title"><i class="fa-solid fa-users text-cyan"></i> Membros & Especialidades Atuais</div>
+                <div class="card-title"><i class="fa-solid fa-users text-cyan"></i> Membros &amp; Cargos Atuais no Discord</div>
                 <div id="lista-membros-equipe" class="grid-cards"></div>
             </div>
         </div>
@@ -533,7 +535,7 @@
                         <div class="form-group" style="flex: 2;"><label>Título do Embed</label><input type="text" id="sys-titulo" class="input-dark" value="🎛️ CENTRAL DE COMANDO — EQUIPE DE DESENVOLVIMENTO"></div>
                         <div class="form-group" style="flex: 1;"><label>Cor (Hex)</label><input type="color" id="sys-cor" value="#00d2ff" style="width: 100%; height: 42px; border:none; cursor:pointer; border-radius: 8px;"></div>
                     </div>
-                    <div class="form-group"><label>Descrição do Painel</label><textarea id="sys-desc" class="textarea-dark">Use os botões abaixo para abrir os Modais de Ideias, Lore, Afazeres, Progresso e Devlogs do nosso jogo no Roblox!</textarea></div>
+                    <div class="form-group"><label>Descrição do Painel</label><textarea id="sys-desc" class="textarea-dark">Use os botões abaixo para interagir com os sistemas oficiais da Rede Ravok (Minecraft 1.21.11+)!</textarea></div>
                     <div class="form-group"><label>Imagem / Banner (Opcional)</label>
                         <div style="display: flex; gap: 10px;">
                             <input type="text" id="sys-img" class="input-dark" style="flex: 2;" placeholder="https://...">
@@ -564,8 +566,8 @@
                         </div>
                     </div>
                     <div style="display: flex; gap: 15px; border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-top: 15px;">
-                        <div class="form-group" style="flex: 1;"><label>Texto do Botão Link (Opcional)</label><input type="text" id="cust-btn-nome" class="input-dark" placeholder="Ex: Jogar no Roblox"></div>
-                        <div class="form-group" style="flex: 1;"><label>URL do Botão</label><input type="text" id="cust-btn-url" class="input-dark" placeholder="https://www.roblox.com/..."></div>
+                        <div class="form-group" style="flex: 1;"><label>Texto do Botão Link (Opcional)</label><input type="text" id="cust-btn-nome" class="input-dark" placeholder="Ex: Acessar Loja Oficial"></div>
+                        <div class="form-group" style="flex: 1;"><label>URL do Botão</label><input type="text" id="cust-btn-url" class="input-dark" placeholder="https://ravok-studios.vercel.app/loja"></div>
                     </div>
                 </div>
                 <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -579,7 +581,7 @@
         <!-- ==================== ABA 8: EVENTOS, LIMPEZA & BÊNÇÃO ==================== -->
         <div id="aba-acoes" class="secao-aba">
             <div class="card" style="border-color: var(--warning);">
-                <div class="card-title"><i class="fa-solid fa-calendar-check" style="color: var(--warning);"></i> Agendador de Playtests & Eventos no Roblox</div>
+                <div class="card-title"><i class="fa-solid fa-calendar-check" style="color: var(--warning);"></i> Agendador de Eventos no Servidor Minecraft</div>
                 <div style="display: flex; gap: 15px;">
                     <div class="form-group" style="flex: 1;"><label>Canal do Evento</label><select id="ev-canal" class="select-dark channel-select"></select></div>
                     <div class="form-group" style="flex: 1;"><label>Data e Hora do Lançamento</label><input type="datetime-local" id="ev-data" class="input-dark"></div>
@@ -587,16 +589,16 @@
                 <div style="display: flex; gap: 15px;">
                     <div style="flex: 1; background: rgba(0,0,0,0.25); padding: 15px; border-radius: 10px;">
                         <h4 style="margin-bottom: 10px; color: var(--warning);">1. Anúncio com Contagem Regressiva</h4>
-                        <div class="form-group"><label>Título</label><input type="text" id="ev-tit-an" class="input-dark" value="🏹 Playtest Oficial Agendado!"></div>
-                        <div class="form-group"><label>Descrição</label><textarea id="ev-desc-an" class="textarea-dark">Preparem-se para testar a nova build do jogo no Roblox!</textarea></div>
+                        <div class="form-group"><label>Título</label><input type="text" id="ev-tit-an" class="input-dark" value="🏹 Evento Oficial Agendado!"></div>
+                        <div class="form-group"><label>Descrição</label><textarea id="ev-desc-an" class="textarea-dark">Preparem-se para o próximo evento oficial no Reino Escondido!</textarea></div>
                     </div>
                     <div style="flex: 1; background: rgba(0,0,0,0.25); padding: 15px; border-radius: 10px;">
                         <h4 style="margin-bottom: 10px; color: var(--danger);">2. Mensagem Automática na Hora Zero</h4>
-                        <div class="form-group"><label>Título</label><input type="text" id="ev-tit-lan" class="input-dark" value="🚀 PLAYTEST ABERTO AGORA!"></div>
-                        <div class="form-group"><label>Descrição</label><textarea id="ev-desc-lan" class="textarea-dark">O servidor de testes no Roblox está aberto para todos!</textarea></div>
+                        <div class="form-group"><label>Título</label><input type="text" id="ev-tit-lan" class="input-dark" value="🚀 EVENTO ABERTO AGORA! (/evento)"></div>
+                        <div class="form-group"><label>Descrição</label><textarea id="ev-desc-lan" class="textarea-dark">O evento no servidor Minecraft está aberto agora — entre com /evento!</textarea></div>
                     </div>
                 </div>
-                <button onclick="agendarEvento()" class="btn btn-warning"><i class="fa-solid fa-clock"></i> Agendar Playtest / Evento</button>
+                <button onclick="agendarEvento()" class="btn btn-warning"><i class="fa-solid fa-clock"></i> Agendar Evento</button>
             </div>
 
             <div class="grid-cards">
@@ -1416,12 +1418,12 @@
             const tit = document.getElementById('sys-titulo'), desc = document.getElementById('sys-desc'), cor = document.getElementById('sys-cor');
             if (val === 'central_dev') { tit.value = "🎛️ CENTRAL DE COMANDO — EQUIPE DE DESENVOLVIMENTO"; desc.value = "Clique nos botões abaixo para abrir os Modais de Ideias, Lore, Afazeres, Progresso e Devlogs!"; cor.value = "#00d2ff"; }
             if (val === 'progresso_dev') { tit.value = "📊 PAINEL DE PROGRESSO — RAVOK STUDIOS"; desc.value = "Acompanhe o progresso de cada departamento em tempo real."; cor.value = "#00d2ff"; }
-            if (val === 'cargos_dev') { tit.value = "🎭 CARGOS & DEPARTAMENTOS — RAVOK STUDIOS"; desc.value = "Selecione abaixo suas especialidades no Roblox Studio!"; cor.value = "#00d2ff"; }
-            if (val === 'ticket') { tit.value = "📩 CENTRAL DE AJUDA & SUPORTE"; desc.value = "Precisa de suporte ou quer falar com a equipe? Clique abaixo para abrir um Ticket!"; cor.value = "#00d2ff"; }
-            if (val === 'recrutamento') { tit.value = "📋 RECRUTAMENTO — EQUIPE DEV & STAFF"; desc.value = "Quer fazer parte do RAVOK STUDIOS (Scripter, Builder, 3D, UI, Staff)? Envie seu formulário!"; cor.value = "#22c55e"; }
-            if (val === 'bugs') { tit.value = "🐛 PORTAL DE BUGS & QA"; desc.value = "Encontrou algum bug durante os playtests? Reporte pelo botão abaixo!"; cor.value = "#ef4444"; }
-            if (val === 'sugestoes') { tit.value = "💡 PORTAL DE SUGESTÕES"; desc.value = "Envie uma sugestão para o nosso jogo no Roblox!"; cor.value = "#f59e0b"; }
-            if (val === 'vincular') { tit.value = "🔗 VINCULAR CONTA ROBLOX"; desc.value = "Vincule seu @ do Roblox com o Discord e receba seu cargo de Membro!"; cor.value = "#14b8a6"; }
+            if (val === 'cargos_dev') { tit.value = "🎭 CARGOS & EQUIPE — REDE RAVOK"; desc.value = "Cargos oficiais sincronizados com o servidor Minecraft!"; cor.value = "#00d2ff"; }
+            if (val === 'ticket') { tit.value = "📩 CENTRAL DE AJUDA & SUPORTE"; desc.value = "Precisa de suporte ou quer finalizar uma compra da loja? Clique abaixo para abrir um Ticket!"; cor.value = "#00d2ff"; }
+            if (val === 'recrutamento') { tit.value = "📋 RECRUTAMENTO — EQUIPE REDE RAVOK"; desc.value = "Quer fazer parte da equipe (Ajudante, Moderador, Builder, Dev, Streamer)? Envie seu formulário!"; cor.value = "#22c55e"; }
+            if (val === 'bugs') { tit.value = "🐛 PORTAL DE BUGS"; desc.value = "Encontrou algum bug no Reino Escondido? Reporte pelo botão abaixo!"; cor.value = "#ef4444"; }
+            if (val === 'sugestoes') { tit.value = "💡 PORTAL DE SUGESTÕES"; desc.value = "Envie uma sugestão para o servidor Minecraft da Rede Ravok!"; cor.value = "#f59e0b"; }
+            if (val === 'vincular') { tit.value = "⛏️ VINCULAR CONTA MINECRAFT"; desc.value = "Vincule seu nick do Minecraft com o Discord para sincronizar seus cargos VIP e da Equipe!"; cor.value = "#14b8a6"; }
             if (val === 'video') { tit.value = "🎬 DIVULGAR VÍDEO DA COMUNIDADE"; desc.value = "Compartilhe seus vídeos sobre o jogo!"; cor.value = "#ef4444"; }
         }
 
