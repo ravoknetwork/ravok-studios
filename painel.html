@@ -489,9 +489,17 @@
                         <input type="text" id="cargo-membro-id-manual" class="input-dark" placeholder="Ex: 123456789012345678">
                     </div>
                     <div class="form-group">
+                        <label>Nick Minecraft (opcional — para a skin no banner do #staff-log)</label>
+                        <input type="text" id="cargo-mc-nick" class="input-dark" placeholder="Deixe vazio para usar o nick vinculado automaticamente">
+                    </div>
+                    <div class="form-group">
                         <label>Selecionar Cargo</label>
                         <select id="cargo-role-sel" class="select-dark role-select"></select>
                     </div>
+                    <label style="display:flex;align-items:center;gap:9px;font-size:0.82rem;color:#4ade80;margin-bottom:14px;cursor:pointer;">
+                        <input type="checkbox" id="cargo-postar-log" checked style="width:16px;height:16px;">
+                        Postar banner automático em <strong>#🔄｜staff-log</strong>
+                    </label>
                     <div style="display: flex; gap: 12px;">
                         <button onclick="alterarCargoMembro('add')" class="btn btn-success"><i class="fa-solid fa-plus"></i> Dar Cargo</button>
                         <button onclick="alterarCargoMembro('remove')" class="btn btn-danger"><i class="fa-solid fa-minus"></i> Remover Cargo</button>
@@ -499,13 +507,17 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title"><i class="fa-solid fa-layer-group text-cyan"></i> Hierarquia de Cargos no Servidor</div>
-                    <div id="lista-cargos-servidor" style="display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto;"></div>
+                    <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                        <span><i class="fa-solid fa-layer-group text-cyan"></i> Hierarquia de Cargos no Servidor</span>
+                        <button onclick="sincronizarCargosDiscord()" class="btn btn-cyan btn-sm"><i class="fa-solid fa-rotate"></i> Sincronizar &amp; Limpar Antigos</button>
+                    </div>
+                    <div id="lista-cargos-servidor" style="display: flex; flex-direction: column; gap: 8px; max-height: 390px; overflow-y: auto;"></div>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-title"><i class="fa-solid fa-users text-cyan"></i> Membros &amp; Cargos Atuais no Discord</div>
+                <div class="card-title"><i class="fa-solid fa-shield-halved text-cyan"></i> Equipe &amp; Staff Atual no Discord</div>
+                <div class="card-desc">Exibindo apenas membros que possuem cargo oficial de Equipe/Staff ou Criadores.</div>
                 <div id="lista-membros-equipe" class="grid-cards"></div>
             </div>
         </div>
@@ -1318,10 +1330,20 @@
             const selId = document.getElementById('cargo-membro-sel')?.value || '';
             const mId = manualId || selId;
             const rId = document.getElementById('cargo-role-sel').value;
+            const mcNick = (document.getElementById('cargo-mc-nick')?.value || '').trim();
+            const postarLog = document.getElementById('cargo-postar-log')?.checked !== false;
             if (!mId || !rId) return showToast("Selecione um membro (ou cole o ID) e escolha o cargo!", "error");
-            await postJson('/atribuir_cargo', {membro_id: mId, cargo_id: rId, acao: acao});
+            await postJson('/atribuir_cargo', {membro_id: mId, cargo_id: rId, acao: acao, mc_nick: mcNick, postar_log: postarLog});
             if (manualId) document.getElementById('cargo-membro-id-manual').value = '';
+            if (mcNick) document.getElementById('cargo-mc-nick').value = '';
             setTimeout(carregarDadosDiscord, 600);
+        }
+
+        async function sincronizarCargosDiscord() {
+            if (!confirm('Isso vai apagar os cargos/canais técnicos antigos de estúdio e criar os cargos oficiais do Minecraft + Bênção do Dragão no Discord. Continuar?')) return;
+            showToast('Sincronizando cargos no Discord...');
+            await postJson('/sync_cargos_dc', {});
+            setTimeout(carregarDadosDiscord, 1200);
         }
 
         async function carregarDadosDiscord() {
@@ -1366,15 +1388,22 @@
                 const boxMembros = document.getElementById('lista-membros-equipe');
                 if (boxMembros) {
                     boxMembros.innerHTML = '';
-                    data.membros.forEach(m => {
-                        const tagsCargos = (m.cargos || []).map(c => `<span class="tag tag-cyan">${c.nome}</span>`).join(' ');
-                        boxMembros.innerHTML += `
-                            <div class="dev-item-card">
-                                <h4>👤 ${m.nome}</h4>
-                                <div class="dev-meta" style="margin-top:8px;">${tagsCargos || '<span class="tag">Sem cargos extras</span>'}</div>
-                            </div>
-                        `;
-                    });
+                    const regexStaff = /(dono|fundador|gerente|admin|dev|moderador|sr\.?\s*mod|mod|ajudante|helper|builder|streamer|youtuber|staff)/i;
+                    const somenteStaff = (data.membros || []).filter(m => (m.cargos || []).some(c => regexStaff.test(c.nome)));
+                    if (!somenteStaff.length) {
+                        boxMembros.innerHTML = '<p style="color:var(--text-muted);font-size:0.86rem;">Nenhum membro com cargo de Equipe/Staff encontrado ainda.</p>';
+                    } else {
+                        somenteStaff.forEach(m => {
+                            const tagsCargos = (m.cargos || []).map(c => `<span class="tag tag-cyan">${c.nome}</span>`).join(' ');
+                            boxMembros.innerHTML += `
+                                <div class="dev-item-card">
+                                    <h4>🛡️ ${m.nome}</h4>
+                                    <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;font-family:Consolas,monospace;">ID: ${m.id}</div>
+                                    <div class="dev-meta" style="margin-top:6px;">${tagsCargos}</div>
+                                </div>
+                            `;
+                        });
+                    }
                 }
             } catch (e) {}
         }
