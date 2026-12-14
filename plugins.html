@@ -352,6 +352,223 @@
             border-style: solid;
             transform: translateY(-1px);
         }
+
+        /* TEXTURAS & MENUS SECTION */
+        .tex-section {
+            margin-top: 68px;
+            padding-top: 42px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .tex-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .tex-kicker {
+            display: inline-block;
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            margin-bottom: 6px;
+        }
+
+        .tex-title {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .tex-title span {
+            color: var(--gold-bright);
+        }
+
+        .tex-sub {
+            color: var(--text-2);
+            font-size: 0.88rem;
+            margin: 0;
+            max-width: 520px;
+        }
+
+        .menus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            --accent: #f5c542;
+            background: rgba(10, 16, 33, 0.86);
+            border: 1px solid var(--border-1);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(12px);
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 22px 45px -20px rgba(245, 197, 66, 0.24);
+        }
+
+        .menu-banner {
+            position: relative;
+            aspect-ratio: 800 / 420;
+            width: 100%;
+            background: #060911;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .menu-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.32s ease;
+        }
+
+        .menu-card:hover .menu-banner img { transform: scale(1.03); }
+
+        .menu-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(5, 8, 16, 0.84);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: all 0.18s;
+        }
+
+        .menu-nav-btn:hover { background: var(--gold); color: #050811; }
+        .menu-nav-btn.prev { left: 9px; }
+        .menu-nav-btn.next { right: 9px; }
+
+        .menu-slide-count {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: rgba(5, 8, 16, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--gold-bright);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(5, 8, 16, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-1);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .menu-body {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .menu-tag-inline {
+            display: inline-block;
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.66rem;
+            padding: 4px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 10px;
+        }
+
+        .menu-body h3 {
+            font-size: 1.06rem;
+            font-weight: 800;
+            margin: 0 0 8px;
+            color: var(--text-1);
+        }
+
+        .menu-body p {
+            font-size: 0.84rem;
+            color: var(--text-2);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .menu-cmd-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .cmd-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 4px 9px;
+            border-radius: 7px;
+            background: rgba(5, 9, 20, 0.88);
+            border: 1px solid rgba(56, 217, 255, 0.25);
+            color: var(--cyan);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1500;
+            background: rgba(3, 5, 11, 0.88);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox-inner {
+            max-width: 960px;
+            width: 100%;
+            background: #091022;
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .lightbox-inner img {
+            max-width: 100%;
+            max-height: 74vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
     </style>
 </head>
 <body>
@@ -416,7 +633,47 @@
 
         <!-- CATALOG GRID -->
         <div class="plugins-catalog" id="plugins-grid"></div>
+
+        <!-- SEÇÃO DE TEXTURAS & MENUS AUTORAIS -->
+        <section class="tex-section" id="texturas">
+            <div class="tex-head">
+                <div>
+                    <span class="tex-kicker">PACOTE DE TEXTURA AUTORAL • PT-BR</span>
+                    <h2 class="tex-title">TEXTURAS &amp; <span>MENUS PERSONALIZADOS</span></h2>
+                </div>
+                <p class="tex-sub">Confira todos os menus, interfaces pixel-art, tags animadas e medalhas criadas pela equipe Ravok Studios. Clique em qualquer banner para ampliar!</p>
+            </div>
+
+            <div class="plug-toolbar">
+                <div class="plug-tabs">
+                    <button class="plug-tab tex-tab active" onclick="filtrarMenus('economia', this)">💰 Economia &amp; Lojas</button>
+                    <button class="plug-tab tex-tab" onclick="filtrarMenus('aventura', this)">⚔️ Aventura &amp; Dungeons</button>
+                    <button class="plug-tab tex-tab" onclick="filtrarMenus('interface', this)">🎨 Interface &amp; Social</button>
+                    <button class="plug-tab tex-tab" onclick="filtrarMenus('tags', this)">🏷️ Tags &amp; Medalhas</button>
+                </div>
+            </div>
+
+            <div class="menus-grid" id="menus-grid"></div>
+        </section>
     </main>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="if(event.target===this) fecharZoom()">
+        <div class="lightbox-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <span id="lb-title" class="font-display" style="font-size:1.1rem;color:var(--gold-bright);"></span>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span id="lb-counter" class="font-mono" style="font-size:0.8rem;color:var(--cyan);"></span>
+                    <button onclick="fecharZoom()" style="background:rgba(255,255,255,0.08);border:1px solid var(--border-2);color:#fff;width:32px;height:32px;border-radius:8px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+                <button id="lb-prev" class="menu-nav-btn prev" onclick="moverZoom(-1)" style="width:38px;height:38px;"><i class="fa-solid fa-chevron-left"></i></button>
+                <img id="lb-img" src="" alt="Preview">
+                <button id="lb-next" class="menu-nav-btn next" onclick="moverZoom(1)" style="width:38px;height:38px;"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
 
     <footer class="rvk-footer">
         <div class="rvk-footer-inner">
@@ -455,17 +712,17 @@
                 ver: 'v1.2.0',
                 plat: 'Paper 1.21+ • BetterModel',
                 badge: 'DESTAQUE',
-                icon: 'fa-dragon',
+                icon: 'fa-paw',
                 price: 59.90,
                 oldPrice: 79.90,
-                desc: 'Sistema completo de Pets 3D animados com Fazenda de Adoção interativa no Spawn, montaria do Banguela Supremo Alfa com tiro de plasma azul e NPC 3D Wumpus do Discord.',
+                desc: 'Sistema completo e leve de Pets 3D animados compatível com BetterModel — suporte a coleção de mascotes por permissão, pets montáveis com habilidades configuráveis e gerenciamento visual via menu.',
                 features: [
-                    'Coleção de Pets 3D via BetterModel com menu /pets',
-                    'Montaria do Banguela com disparo de plasma azul (/plasma)',
-                    'Fazenda de Adoção interativa configurável no Spawn',
-                    'NPC 3D Wumpus com olhar dinâmico para jogadores próximos'
+                    'Coleção completa de Pets 3D customizados via BetterModel',
+                    'Suporte a pets montáveis, habilidades ativas e animações fluidas',
+                    'Desbloqueio individual por permissão (compatível com LuckPerms e lojas)',
+                    'Otimizado para Paper 1.21+ com baixo impacto no TPS'
                 ],
-                cmds: ['/pets', '/plasma', '/desmontar', '/wumpus']
+                cmds: ['/pets', '/pet', '/desmontar']
             },
             {
                 id: 'ravok-eventos',
@@ -641,7 +898,7 @@
 
         function filtrarPlugins(cat, btn) {
             catPlugAtual = cat;
-            document.querySelectorAll('.plug-tab').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.plug-tab:not(.tex-tab)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderPlugins();
         }
@@ -692,6 +949,104 @@
         }
 
         renderPlugins();
+
+        // ==================== TEXTURAS & MENUS (MOVIDO DO INÍCIO) ====================
+        let MENUS_DATA = [];
+        const menuSlideIdx = {};
+        let lbImgs = [];
+        let lbIdx = 0;
+
+        async function carregarMenusManifest() {
+            try {
+                const r = await fetch('/assets/showcase/menus/manifest.json?v=4');
+                MENUS_DATA = await r.json();
+            } catch (_) {
+                MENUS_DATA = [];
+            }
+            renderMenus('economia');
+        }
+
+        function renderMenus(filtro = 'economia') {
+            const grid = document.getElementById('menus-grid');
+            if (!grid) return;
+            const lista = MENUS_DATA.filter(m => m.cat === filtro);
+            grid.innerHTML = lista.map(m => {
+                const idx = menuSlideIdx[m.id] || 0;
+                const curImg = m.imgs[idx] || m.imgs[0];
+                const multi = m.imgs.length > 1;
+                return `
+                    <article class="menu-card" style="--accent:${m.accent};">
+                        <div class="menu-banner" onclick="abrirZoomMenu('${m.id}')">
+                            <img id="mimg-${m.id}" src="${curImg}" alt="${m.title}">
+                            ${multi ? `
+                                <button class="menu-nav-btn prev" onclick="event.stopPropagation(); moverMenuSlide('${m.id}', -1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button class="menu-nav-btn next" onclick="event.stopPropagation(); moverMenuSlide('${m.id}', 1)" aria-label="Próxima"><i class="fa-solid fa-chevron-right"></i></button>
+                                <span class="menu-slide-count" id="mcnt-${m.id}">${idx + 1}/${m.imgs.length}</span>
+                            ` : ''}
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar</span>
+                        </div>
+                        <div class="menu-body">
+                            <div>
+                                <span class="menu-tag-inline">${m.tag}</span>
+                                <h3>${m.title}</h3>
+                                <p>${m.desc}</p>
+                            </div>
+                            <div class="menu-cmd-row">
+                                ${m.cmds.map(c => `<span class="cmd-pill">${c}</span>`).join('')}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function moverMenuSlide(id, delta) {
+            const m = MENUS_DATA.find(x => x.id === id);
+            if (!m || m.imgs.length < 2) return;
+            const cur = menuSlideIdx[id] || 0;
+            const next = (cur + delta + m.imgs.length) % m.imgs.length;
+            menuSlideIdx[id] = next;
+            const imgEl = document.getElementById('mimg-' + id);
+            const cntEl = document.getElementById('mcnt-' + id);
+            if (imgEl) imgEl.src = m.imgs[next];
+            if (cntEl) cntEl.innerText = `${next + 1}/${m.imgs.length}`;
+        }
+
+        function filtrarMenus(cat, btn) {
+            document.querySelectorAll('.tex-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenus(cat);
+        }
+
+        function abrirZoomMenu(id) {
+            const m = MENUS_DATA.find(x => x.id === id);
+            if (!m) return;
+            lbImgs = m.imgs;
+            lbIdx = menuSlideIdx[id] || 0;
+            document.getElementById('lb-title').innerText = m.title;
+            atualizarLightbox();
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function atualizarLightbox() {
+            document.getElementById('lb-img').src = lbImgs[lbIdx];
+            const multi = lbImgs.length > 1;
+            document.getElementById('lb-prev').style.display = multi ? 'grid' : 'none';
+            document.getElementById('lb-next').style.display = multi ? 'grid' : 'none';
+            document.getElementById('lb-counter').innerText = multi ? `${lbIdx + 1} / ${lbImgs.length}` : '';
+        }
+
+        function moverZoom(delta) {
+            if (lbImgs.length < 2) return;
+            lbIdx = (lbIdx + delta + lbImgs.length) % lbImgs.length;
+            atualizarLightbox();
+        }
+
+        function fecharZoom() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        carregarMenusManifest();
     </script>
 </body>
 </html>
