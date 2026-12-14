@@ -476,11 +476,15 @@
         <div id="aba-cargos" class="secao-aba">
             <div class="grid-2">
                 <div class="card card-glow">
-                    <div class="card-title"><i class="fa-solid fa-user-plus text-cyan"></i> Gerenciar Cargos da Equipe</div>
-                    <div class="card-desc">Adicione ou remova cargos de desenvolvedor (Scripter, Builder, Modelador 3D, UI/UX, VFX, Animador, Lore, QA, Staff) de qualquer membro do servidor diretamente por aqui!</div>
+                    <div class="card-title"><i class="fa-solid fa-user-plus text-cyan"></i> Gerenciar Cargos do Discord</div>
+                    <div class="card-desc">Adicione ou remova cargos da Equipe, VIPs ou Especiais (como <strong>🐉｜Bênção do Dragão</strong>) escolhendo um membro da lista ou colando o ID dele!</div>
                     <div class="form-group">
                         <label>Selecionar Membro do Discord</label>
                         <select id="cargo-membro-sel" class="select-dark"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ou cole o ID do Usuário do Discord (opcional — tem prioridade)</label>
+                        <input type="text" id="cargo-membro-id-manual" class="input-dark" placeholder="Ex: 123456789012345678">
                     </div>
                     <div class="form-group">
                         <label>Selecionar Cargo</label>
@@ -519,7 +523,7 @@
                             <option value="recrutamento">📋 Formulário de Recrutamento (Dev & Staff)</option>
                             <option value="bugs">🐛 Portal de Reportar Bugs (Modal QA)</option>
                             <option value="sugestoes">💡 Portal de Sugestões da Comunidade</option>
-                            <option value="vincular">🔗 Vincular Conta Roblox</option>
+                            <option value="vincular">⛏️ Vincular Conta Minecraft</option>
                             <option value="video">🎬 Divulgar Vídeo da Comunidade</option>
                         </select>
                     </div>
@@ -1308,10 +1312,13 @@
         }
 
         async function alterarCargoMembro(acao) {
-            const mId = document.getElementById('cargo-membro-sel').value;
+            const manualId = (document.getElementById('cargo-membro-id-manual')?.value || '').trim().replace(/\D/g, '');
+            const selId = document.getElementById('cargo-membro-sel')?.value || '';
+            const mId = manualId || selId;
             const rId = document.getElementById('cargo-role-sel').value;
-            if (!mId || !rId) return showToast("Selecione o membro e o cargo!", "error");
+            if (!mId || !rId) return showToast("Selecione um membro (ou cole o ID) e escolha o cargo!", "error");
             await postJson('/atribuir_cargo', {membro_id: mId, cargo_id: rId, acao: acao});
+            if (manualId) document.getElementById('cargo-membro-id-manual').value = '';
             setTimeout(carregarDadosDiscord, 600);
         }
 
@@ -1335,10 +1342,10 @@
                 const dlist = document.getElementById('lista-membros');
                 const selMembro = document.getElementById('cargo-membro-sel');
                 if (dlist) dlist.innerHTML = '';
-                if (selMembro) selMembro.innerHTML = '';
-                data.membros.forEach(m => {
+                if (selMembro) selMembro.innerHTML = '<option value="">— Selecione um membro —</option>';
+                (data.membros || []).forEach(m => {
                     if (dlist) dlist.innerHTML += `<option value="${m.nome} [${m.id}]">`;
-                    if (selMembro) selMembro.innerHTML += `<option value="${m.id}">${m.nome}</option>`;
+                    if (selMembro) selMembro.innerHTML += `<option value="${m.id}">${m.nome} (${m.id})</option>`;
                 });
 
                 const boxCargos = document.getElementById('lista-cargos-servidor');
