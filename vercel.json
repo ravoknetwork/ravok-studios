@@ -15,6 +15,10 @@
       "destination": "/wiki.html"
     },
     {
+      "source": "/plugins",
+      "destination": "/plugins.html"
+    },
+    {
       "source": "/loja",
       "destination": "/loja.html"
     },

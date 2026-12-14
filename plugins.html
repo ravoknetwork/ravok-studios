@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plugins Próprios — RAVOK STUDIOS • Desenvolvimento Minecraft</title>
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/assets/ravok-theme.css">
+    <style>
+        .plug-wrap {
+            padding: 36px 0 76px;
+        }
+
+        .plug-hero {
+            background: linear-gradient(155deg, rgba(13, 21, 41, 0.92), rgba(7, 11, 23, 0.96));
+            border: 1px solid rgba(245, 197, 66, 0.28);
+            border-radius: 24px;
+            padding: 40px 34px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 36px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plug-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
+        }
+
+        .plug-hero h1 {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+            font-weight: 800;
+            margin: 10px 0 10px;
+            line-height: 1.15;
+        }
+
+        .plug-hero h1 span {
+            background: linear-gradient(135deg, var(--gold-bright), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .plug-hero p {
+            color: var(--text-2);
+            max-width: 650px;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            margin: 0 0 16px;
+        }
+
+        .plug-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.8rem;
+            color: var(--text-2);
+            font-weight: 600;
+        }
+
+        .plug-trust span i {
+            color: var(--cyan);
+            margin-right: 5px;
+        }
+
+        .plug-hero-cta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        @media (max-width: 820px) {
+            .plug-hero-cta { align-items: flex-start; }
+        }
+
+        .soon-banner-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(245, 197, 66, 0.12);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            color: var(--gold-bright);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* FILTER BAR */
+        .plug-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: rgba(11, 18, 37, 0.88);
+            border: 1px solid var(--border-1);
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+        }
+
+        .plug-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .plug-tab {
+            border: 1px solid var(--border-1);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-2);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .plug-tab:hover {
+            color: var(--text-1);
+            border-color: var(--border-2);
+        }
+
+        .plug-tab.active {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #060913;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(245, 197, 66, 0.28);
+        }
+
+        /* PLUGINS GRID */
+        .plugins-catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 20px;
+        }
+
+        .plug-card {
+            background: linear-gradient(160deg, rgba(13, 21, 41, 0.92), rgba(8, 13, 28, 0.96));
+            border: 1px solid var(--border-1);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .plug-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 197, 66, 0.42);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+        }
+
+        .plug-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .plug-id-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .plug-ico {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(245, 197, 66, 0.16), rgba(56, 217, 255, 0.12));
+            border: 1px solid rgba(245, 197, 66, 0.34);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .plug-name {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: 1.22rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-1);
+        }
+
+        .plug-meta-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 3px;
+            flex-wrap: wrap;
+        }
+
+        .plug-ver {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(56, 217, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 217, 255, 0.28);
+        }
+
+        .plug-plat {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-2);
+        }
+
+        .plug-tag-badge {
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 8px;
+            background: rgba(245, 197, 66, 0.14);
+            color: var(--gold-bright);
+            border: 1px solid rgba(245, 197, 66, 0.3);
+            flex-shrink: 0;
+        }
+
+        .plug-desc {
+            font-size: 0.87rem;
+            color: var(--text-2);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .plug-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .plug-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.81rem;
+            color: var(--text-2);
+            line-height: 1.45;
+        }
+
+        .plug-features li i {
+            color: #4ade80;
+            margin-top: 3px;
+            font-size: 0.74rem;
+            flex-shrink: 0;
+        }
+
+        .plug-cmds {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .plug-cmd {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(5, 9, 20, 0.85);
+            border: 1px solid rgba(56, 217, 255, 0.22);
+            color: var(--cyan);
+        }
+
+        .plug-foot {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .plug-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .plug-price {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .plug-old-price {
+            font-size: 0.82rem;
+            color: var(--text-3);
+            text-decoration: line-through;
+            margin-left: 7px;
+        }
+
+        .plug-license {
+            font-size: 0.72rem;
+            color: var(--text-3);
+            font-weight: 600;
+        }
+
+        .btn-download-soon {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(245, 197, 66, 0.45);
+            color: var(--gold-bright);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-download-soon:hover {
+            background: rgba(245, 197, 66, 0.12);
+            border-style: solid;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="ravok-live-bg"></canvas>
+
+    <header class="rvk-header">
+        <div class="rvk-nav">
+            <a href="/" class="rvk-brand">
+                <img src="/assets/logo.jpg" alt="Ravok Studios" class="rvk-brand-logo">
+                <div class="rvk-brand-text">
+                    <span class="rvk-brand-name">RAVOK <span>PLUGINS</span></span>
+                    <span class="rvk-brand-sub">Desenvolvimento Autoral • Java 1.21+</span>
+                </div>
+            </a>
+
+            <nav class="rvk-nav-center">
+                <a href="/" class="rvk-nav-link"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="/wiki" class="rvk-nav-link"><i class="fa-solid fa-book-open"></i> Wiki</a>
+                <a href="/plugins" class="rvk-nav-link active"><i class="fa-solid fa-puzzle-piece"></i> Plugins</a>
+                <a href="/loja" class="rvk-nav-link"><i class="fa-solid fa-bag-shopping"></i> Loja</a>
+                <a href="/portal" class="rvk-nav-link"><i class="fa-solid fa-lightbulb"></i> Portal</a>
+            </nav>
+
+            <div class="rvk-nav-right">
+                <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="rvk-btn-discord"><i class="fa-brands fa-discord"></i> Discord</a>
+                <a href="/painel" class="rvk-btn-staff"><i class="fa-solid fa-shield-halved"></i> Staff</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="rvk-container plug-wrap">
+        <!-- HERO -->
+        <section class="plug-hero">
+            <div>
+                <div class="rvk-badge"><i class="fa-solid fa-code"></i> Engenharia Própria • Ravok Studios</div>
+                <h1>PLUGINS AUTORAIS <span>RAVOK STUDIOS</span></h1>
+                <p>Todos os sistemas exclusivos que movem a <strong>Rede Ravok</strong> foram programados do zero em Java para <strong>Paper 1.21+</strong> e <strong>Velocity</strong> — focados em desempenho extremo, menus bonitos em PT-BR e zero lag. Em breve disponíveis para outros servidores!</p>
+                <div class="plug-trust">
+                    <span><i class="fa-solid fa-bolt"></i> Otimizado Paper 1.21+ &amp; Velocity</span>
+                    <span><i class="fa-solid fa-language"></i> 100% em Português (PT-BR)</span>
+                    <span><i class="fa-solid fa-headset"></i> Suporte Oficial no Discord</span>
+                </div>
+            </div>
+            <div class="plug-hero-cta">
+                <span class="soon-banner-pill"><i class="fa-solid fa-clock"></i> Vendas &amp; Downloads em Breve</span>
+                <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="btn-rvk btn-rvk-discord">
+                    <i class="fa-brands fa-discord"></i> Entrar na Lista de Espera
+                </a>
+            </div>
+        </section>
+
+        <!-- FILTRO POR CATEGORIA -->
+        <div class="plug-toolbar">
+            <div class="plug-tabs">
+                <button class="plug-tab active" onclick="filtrarPlugins('gameplay', this)">🐉 Gameplay &amp; Sistemas (5)</button>
+                <button class="plug-tab" onclick="filtrarPlugins('rede', this)">🌐 Rede, Proxy &amp; Integração (4)</button>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-3);font-weight:600;">
+                <i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:5px;"></i>9 plugins exclusivos em desenvolvimento contínuo
+            </div>
+        </div>
+
+        <!-- CATALOG GRID -->
+        <div class="plugins-catalog" id="plugins-grid"></div>
+    </main>
+
+    <footer class="rvk-footer">
+        <div class="rvk-footer-inner">
+            <a href="/" class="rvk-brand">
+                <img src="/assets/logo.jpg" alt="Ravok" class="rvk-brand-logo" style="width:34px;height:34px;">
+                <div class="rvk-brand-text">
+                    <span class="rvk-brand-name" style="font-size:1rem;">RAVOK <span>STUDIOS</span></span>
+                    <span class="rvk-brand-sub">Plugins Próprios • Java 1.21+</span>
+                </div>
+            </a>
+            <div class="rvk-footer-links">
+                <a href="/">Início</a>
+                <a href="/wiki">Wiki &amp; Comandos</a>
+                <a href="/plugins">Plugins Próprios</a>
+                <a href="/loja">Loja Oficial</a>
+                <a href="/portal">Ravok Portal</a>
+                <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener">Discord Oficial</a>
+                <a href="/painel">Painel Staff</a>
+            </div>
+        </div>
+        <div class="rvk-footer-copy">
+            <span>© 2026 RAVOK STUDIOS • Todos os direitos reservados.</span>
+            <span>Não somos afiliados à Mojang AB ou Microsoft.</span>
+        </div>
+    </footer>
+
+    <div class="rvk-toast" id="rvk-toast"><i class="fa-solid fa-lock" style="color:var(--gold);"></i><span id="rvk-toast-msg"></span></div>
+
+    <script src="/assets/ravok-bg.js"></script>
+    <script>
+        const PLUGINS_LIST = [
+            {
+                id: 'ravok-pets',
+                cat: 'gameplay',
+                name: 'RavokPets',
+                ver: 'v1.2.0',
+                plat: 'Paper 1.21+ • BetterModel',
+                badge: 'DESTAQUE',
+                icon: 'fa-dragon',
+                price: 59.90,
+                oldPrice: 79.90,
+                desc: 'Sistema completo de Pets 3D animados com Fazenda de Adoção interativa no Spawn, montaria do Banguela Supremo Alfa com tiro de plasma azul e NPC 3D Wumpus do Discord.',
+                features: [
+                    'Coleção de Pets 3D via BetterModel com menu /pets',
+                    'Montaria do Banguela com disparo de plasma azul (/plasma)',
+                    'Fazenda de Adoção interativa configurável no Spawn',
+                    'NPC 3D Wumpus com olhar dinâmico para jogadores próximos'
+                ],
+                cmds: ['/pets', '/plasma', '/desmontar', '/wumpus']
+            },
+            {
+                id: 'ravok-eventos',
+                cat: 'gameplay',
+                name: 'RavokEventos',
+                ver: 'v1.2.0',
+                plat: 'Paper 1.21+ • PlaceholderAPI',
+                badge: 'POPULAR',
+                icon: 'fa-trophy',
+                price: 49.90,
+                oldPrice: 69.90,
+                desc: 'Motor nativo de eventos diários para servidores Survival com construção automática de arenas, cutscenes cinematográficas, placar ao vivo, ranking e webhooks automáticos pro Discord.',
+                features: [
+                    'Eventos diários automatizados com arena e controle de entrada',
+                    'Cutscenes cinematográficas e placares/hologramas ao vivo',
+                    'Ranking de campeões integrado (/evento top)',
+                    'Anúncios automáticos com embeds via Webhook do Discord'
+                ],
+                cmds: ['/evento', '/evento menu', '/evento top']
+            },
+            {
+                id: 'ravok-cidades',
+                cat: 'gameplay',
+                name: 'RavokCidades',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • Vault + GP',
+                badge: 'NOVO',
+                icon: 'fa-city',
+                price: 44.90,
+                oldPrice: 59.90,
+                desc: 'Sistema leve e moderno de Cidades totalmente integrado ao GriefPrevention, Vault e hologramas nativos — perfeito para comunidades Survival e Towny sem pesar o TPS.',
+                features: [
+                    'Criação de cidades, convites, expulsão e spawn próprio',
+                    'Chat privado exclusivo dos moradores (/cc <mensagem>)',
+                    'Integração nativa com terrenos GriefPrevention e economia Vault',
+                    'Hologramas de centro da cidade e placeholders prontos'
+                ],
+                cmds: ['/cidade', '/cidade criar', '/cc']
+            },
+            {
+                id: 'ravok-terrenos',
+                cat: 'gameplay',
+                name: 'RavokTerrenos',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • GriefPrevention',
+                badge: 'ESSENCIAL',
+                icon: 'fa-shield-halved',
+                price: 29.90,
+                oldPrice: 39.90,
+                desc: 'Painel gráfico intuitivo em PT-BR para administração de terrenos do GriefPrevention. Seus jogadores gerenciam claims, amigos e flags em cliques, sem precisar decorar comandos.',
+                features: [
+                    'Menu visual completo em PT-BR abrindo com /terrenos',
+                    'Gerenciamento rápido de permissões de amigos e visitantes',
+                    'Controle de flags de proteção por terreno (PvP, mobs, etc.)',
+                    'Permissão administrativa de bypass para a Staff'
+                ],
+                cmds: ['/terrenos', '/terreno', '/claims']
+            },
+            {
+                id: 'ravok-spawners',
+                cat: 'gameplay',
+                name: 'RavokSpawners',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • SmartSpawner',
+                badge: 'PERFORMANCE',
+                icon: 'fa-fire-flame-curved',
+                price: 29.90,
+                oldPrice: 39.90,
+                desc: 'Extensão de alta performance para SmartSpawner com painel de controle dedicado, spawn físico otimizado de mobs empilhados e configuração própria de drops sem derrubar o TPS.',
+                features: [
+                    'Painel de controle integrado para spawners da rede',
+                    'Spawn físico de mobs empilhados com baixo uso de CPU',
+                    'Tabela de drops totalmente configurável por tipo de mob',
+                    'Ideal para economias de farm Survival em larga escala'
+                ],
+                cmds: ['Painel SmartSpawner', 'Mobs Empilhados', 'Zero Lag']
+            },
+            {
+                id: 'ravok-hub',
+                cat: 'rede',
+                name: 'RavokHub',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • LuckPerms',
+                badge: 'REDE',
+                icon: 'fa-compass',
+                price: 34.90,
+                oldPrice: 49.90,
+                desc: 'Plugin oficial de Lobby para redes Minecraft com Seletor de Servidores customizável, Pulo Duplo, proteção total de mundo, parkour integrado e sincronização automática de cargos.',
+                features: [
+                    'Seletor de Servidores visual (/servidores, /modos, /jogar)',
+                    'Pulo Duplo configurável com permissão própria',
+                    'Proteção completa do Lobby contra dano, fome e quebra',
+                    'RankSync integrado com LuckPerms, PlaceholderAPI e ajParkour'
+                ],
+                cmds: ['/servidores', '/lobby', '/setlobby', '/ravokhub']
+            },
+            {
+                id: 'ravok-social',
+                cat: 'rede',
+                name: 'RavokSocial',
+                ver: 'v1.0.0',
+                plat: 'Velocity + Paper 1.21+',
+                badge: 'DESTAQUE',
+                icon: 'fa-tower-broadcast',
+                price: 39.90,
+                oldPrice: 54.90,
+                desc: 'Pacote duplo (Velocity + Paper) com sistema oficial de divulgação de Lives (/live on) no Lobby e Principal + ponte de Chat Global em tempo real entre Minecraft e Discord.',
+                features: [
+                    'Comando /live on para streamers com destaque no Lobby e Principal',
+                    'Chat Global sincronizado em tempo real Minecraft ↔ Discord',
+                    'Arquitetura híbrida Velocity + Paper de baixíssima latência',
+                    'Personalização completa de formatos, cores e canais'
+                ],
+                cmds: ['/live on', 'Chat Global MC ↔ DC']
+            },
+            {
+                id: 'ravok-site',
+                cat: 'rede',
+                name: 'RavokSite',
+                ver: 'v1.1.0',
+                plat: 'Paper 1.21+ • API REST',
+                badge: 'E-COMMERCE',
+                icon: 'fa-globe',
+                price: 39.90,
+                oldPrice: 54.90,
+                desc: 'Ponte oficial entre o servidor Minecraft e a sua Loja Web/Bot Discord — entrega compras automaticamente no jogo (ou no /correio), vincula contas e sincroniza estatísticas dos jogadores.',
+                features: [
+                    'Entrega automática de compras da loja via API REST segura',
+                    'Compatível com entrega direta ou via Caixa de Correio (/correio)',
+                    'Vinculação de conta Minecraft ↔ Site/Discord (/vincular)',
+                    'Ferramentas de debug e recarga ao vivo (/ravokdebug, /ravokreload)'
+                ],
+                cmds: ['/vincular', '/resgatar', '/ravokdebug', '/ravokreload']
+            },
+            {
+                id: 'ravok-network-bridge',
+                cat: 'rede',
+                name: 'RavokNetworkBridge',
+                ver: 'v1.0.0',
+                plat: 'Velocity Proxy',
+                badge: 'PROXY',
+                icon: 'fa-network-wired',
+                price: 19.90,
+                oldPrice: 29.90,
+                desc: 'Plugin ultraleve para Velocity Proxy que adiciona comandos diretos de navegação entre todos os servidores da sua rede sem depender de plugins pesados.',
+                features: [
+                    'Comandos rápidos /lobby, /hub, /principal, /reino, /towny e /eventos',
+                    'Zero dependências externas e consumo mínimo de RAM',
+                    'Proteção contra reconexão duplicada no mesmo servidor',
+                    'Mensagens padronizadas em PT-BR no visual da sua rede'
+                ],
+                cmds: ['/lobby', '/hub', '/reino', '/towny', '/eventos']
+            }
+        ];
+
+        let catPlugAtual = 'gameplay';
+
+        function fmtBRL(v) {
+            return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('rvk-toast');
+            document.getElementById('rvk-toast-msg').innerText = msg;
+            t.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function avisarEmBreve(nome) {
+            showToast(`Em breve! O download oficial do ${nome} será liberado em breve no nosso Discord.`);
+        }
+
+        function filtrarPlugins(cat, btn) {
+            catPlugAtual = cat;
+            document.querySelectorAll('.plug-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderPlugins();
+        }
+
+        function renderPlugins() {
+            const grid = document.getElementById('plugins-grid');
+            const lista = PLUGINS_LIST.filter(p => p.cat === catPlugAtual);
+            grid.innerHTML = lista.map(p => `
+                <article class="plug-card">
+                    <div class="plug-card-top">
+                        <div class="plug-id-wrap">
+                            <div class="plug-ico"><i class="fa-solid ${p.icon}"></i></div>
+                            <div>
+                                <h3 class="plug-name">${p.name}</h3>
+                                <div class="plug-meta-line">
+                                    <span class="plug-ver">${p.ver}</span>
+                                    <span class="plug-plat">${p.plat}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="plug-tag-badge">${p.badge}</span>
+                    </div>
+
+                    <p class="plug-desc">${p.desc}</p>
+
+                    <ul class="plug-features">
+                        ${p.features.map(f => `<li><i class="fa-solid fa-check"></i><span>${f}</span></li>`).join('')}
+                    </ul>
+
+                    <div class="plug-cmds">
+                        ${p.cmds.map(c => `<span class="plug-cmd">${c}</span>`).join('')}
+                    </div>
+
+                    <div class="plug-foot">
+                        <div class="plug-price-row">
+                            <div>
+                                <span class="plug-price">${fmtBRL(p.price)}</span>
+                                ${p.oldPrice ? `<span class="plug-old-price">${fmtBRL(p.oldPrice)}</span>` : ''}
+                            </div>
+                            <span class="plug-license">Licença Vitalícia</span>
+                        </div>
+                        <button class="btn-download-soon" onclick="avisarEmBreve('${p.name}')">
+                            <i class="fa-solid fa-download"></i> Download — Em Breve
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        renderPlugins();
+    </script>
+</body>
+</html>
