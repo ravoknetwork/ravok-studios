@@ -1034,16 +1034,23 @@
                         Um servidor de <strong>Minecraft Survival Custom</strong> feito à mão com <strong>pacote de textura 100% autoral em PT-BR</strong>, menus exclusivos, dungeons com bosses, sistemas próprios em Skript, economia balanceada e eventos ao vivo com a comunidade.
                     </p>
                     <div class="hero-ip-row">
-                        <div class="ip-box" onclick="copiarIP()">
+                        <div class="ip-box" onclick="copiarIP('java')">
                             <div>
-                                <span class="ip-box-label">IP DO SERVIDOR • JAVA 1.21.11+</span>
-                                <span class="ip-box-val" id="hero-ip-val">Em breve • Rede Ravok</span>
+                                <span class="ip-box-label">IP JAVA • PC 1.21.11+</span>
+                                <span class="ip-box-val" id="hero-ip-val">ravok.network</span>
                             </div>
                             <span class="ip-copy-tag"><i class="fa-regular fa-copy"></i> COPIAR</span>
                         </div>
+                        <div class="ip-box" onclick="copiarIP('bedrock')" style="border-color:rgba(56,217,255,0.35);">
+                            <div>
+                                <span class="ip-box-label" style="color:var(--cyan);">IP BEDROCK • PORTA 26825</span>
+                                <span class="ip-box-val" id="hero-bedrock-val">mc.ravok.network</span>
+                            </div>
+                            <span class="ip-copy-tag" style="color:var(--cyan);"><i class="fa-regular fa-copy"></i> COPIAR</span>
+                        </div>
                         <div class="online-chip">
-                            <span class="rvk-dot"></span>
-                            <span id="hero-online-txt">Paper 1.21.11+ • Online</span>
+                            <span class="rvk-dot" id="hero-online-dot"></span>
+                            <span id="hero-online-txt">Verificando servidor...</span>
                         </div>
                         <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="btn-rvk btn-rvk-discord">
                             <i class="fa-brands fa-discord"></i> Entrar no Discord
@@ -1579,10 +1586,16 @@
             window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
         }
 
-        function copiarIP() {
-            const txt = serverIP || 'jogar.rederavok.com';
+        function copiarIP(tipo = 'java') {
+            if (tipo === 'bedrock') {
+                const txt = 'mc.ravok.network';
+                navigator.clipboard?.writeText(txt);
+                showToast('IP Bedrock "mc.ravok.network" copiado! Use a porta 26825.');
+                return;
+            }
+            const txt = serverIP || 'ravok.network';
             navigator.clipboard?.writeText(txt);
-            showToast(serverIP ? `IP "${serverIP}" copiado! Cole no Minecraft 1.21.11+` : 'IP da Rede Ravok copiado!');
+            showToast(`IP Java "${txt}" copiado! Cole no Minecraft 1.21.11+`);
         }
 
         // ==================== RAVOK HOST SCREENSHOT GALLERY ====================
@@ -1630,20 +1643,43 @@
                 }
             } catch (_) {}
 
+            let atualizado = false;
             try {
                 const r2 = await fetch(`${API_URL}/mc_status`);
-                const mc = await r2.json();
-                if (mc && mc.ip) {
-                    serverIP = mc.ip;
-                    document.getElementById('hero-ip-val').innerText = mc.ip;
-                }
-                if (mc && typeof mc.playersOnline === 'number') {
-                    document.getElementById('stat-players').innerText = mc.playersOnline;
-                    document.getElementById('hero-online-txt').innerText = mc.online
-                        ? `${mc.playersOnline} / ${mc.playersMax || 500} Online Agora`
-                        : 'Em Manutenção';
+                if (r2.ok) {
+                    const mc = await r2.json();
+                    if (mc && mc.ip) {
+                        serverIP = mc.ip;
+                        document.getElementById('hero-ip-val').innerText = mc.ip;
+                    }
+                    if (mc && typeof mc.playersOnline === 'number') {
+                        atualizado = true;
+                        document.getElementById('stat-players').innerText = mc.playersOnline;
+                        document.getElementById('hero-online-txt').innerText = mc.online
+                            ? `${mc.playersOnline} / ${mc.playersMax || 100} Online Agora`
+                            : 'Offline / Manutenção';
+                        const dot = document.getElementById('hero-online-dot');
+                        if (dot) dot.style.background = mc.online ? 'var(--emerald)' : '#ef4444';
+                    }
                 }
             } catch (_) {}
+
+            // Fallback direto via api.mcstatus.io caso o bot esteja reiniciando
+            if (!atualizado) {
+                try {
+                    const r3 = await fetch('https://api.mcstatus.io/v2/status/java/ravok.network');
+                    if (r3.ok) {
+                        const d3 = await r3.json();
+                        const on = Boolean(d3.online);
+                        const pl = d3.players ? Number(d3.players.online || 0) : 0;
+                        const mx = d3.players ? Number(d3.players.max || 100) : 100;
+                        document.getElementById('stat-players').innerText = pl;
+                        document.getElementById('hero-online-txt').innerText = on ? `${pl} / ${mx} Online Agora` : 'Offline / Manutenção';
+                        const dot = document.getElementById('hero-online-dot');
+                        if (dot) dot.style.background = on ? 'var(--emerald)' : '#ef4444';
+                    }
+                } catch (_) {}
+            }
         }
 
         renderHostTabs();
