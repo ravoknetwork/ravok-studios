@@ -353,6 +353,305 @@
             transform: translateY(-1px);
         }
 
+        .plug-actions-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+
+        .btn-plug-guide {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(56, 217, 255, 0.1);
+            border: 1px solid rgba(56, 217, 255, 0.32);
+            color: var(--cyan);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-plug-guide:hover {
+            background: rgba(56, 217, 255, 0.2);
+            border-color: var(--cyan);
+            transform: translateY(-1px);
+        }
+
+        /* GUIA DE MONTAGEM & CONFIGURAÇÃO */
+        .guide-section {
+            margin-top: 64px;
+            padding-top: 42px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .guide-panel {
+            background: linear-gradient(160deg, rgba(13, 21, 41, 0.92), rgba(7, 11, 24, 0.96));
+            border: 1px solid rgba(56, 217, 255, 0.24);
+            border-radius: 22px;
+            padding: 28px;
+        }
+
+        .guide-callout {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 18px;
+            border-radius: 14px;
+            background: rgba(245, 197, 66, 0.09);
+            border: 1px solid rgba(245, 197, 66, 0.32);
+            color: var(--text-1);
+            font-size: 0.86rem;
+            line-height: 1.6;
+            margin: 18px 0;
+        }
+
+        .guide-callout.cyan {
+            background: rgba(56, 217, 255, 0.08);
+            border-color: rgba(56, 217, 255, 0.3);
+        }
+
+        .guide-callout i {
+            color: var(--gold-bright);
+            font-size: 1.05rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .guide-callout.cyan i { color: var(--cyan); }
+
+        .guide-cmd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 12px;
+            margin: 16px 0 22px;
+        }
+
+        .guide-cmd-item {
+            background: rgba(5, 9, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.2s ease;
+        }
+
+        .guide-cmd-item:hover {
+            border-color: rgba(56, 217, 255, 0.38);
+        }
+
+        .cmd-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 8px 11px;
+            border-radius: 9px;
+            background: rgba(56, 217, 255, 0.09);
+            border: 1px solid rgba(56, 217, 255, 0.25);
+            color: var(--cyan);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .cmd-copy-btn:hover {
+            background: rgba(56, 217, 255, 0.18);
+            border-color: var(--cyan);
+        }
+
+        .cmd-copy-btn i { font-size: 0.75rem; opacity: 0.8; flex-shrink: 0; }
+
+        .guide-cmd-desc {
+            font-size: 0.81rem;
+            color: var(--text-2);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .islands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .island-card {
+            background: rgba(6, 11, 24, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .island-card:hover {
+            border-color: rgba(245, 197, 66, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .island-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .island-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: rgba(245, 197, 66, 0.14);
+            color: var(--gold-bright);
+            border: 1px solid rgba(245, 197, 66, 0.3);
+        }
+
+        .island-title {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: 1.04rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-1);
+        }
+
+        .island-sub {
+            font-size: 0.76rem;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .island-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-size: 0.8rem;
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+
+        .island-list strong { color: var(--text-1); }
+
+        .island-cmds {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pguide-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .pguide-pill {
+            border: 1px solid var(--border-1);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-2);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .pguide-pill:hover { color: var(--text-1); border-color: rgba(56, 217, 255, 0.4); }
+        .pguide-pill.active {
+            background: rgba(56, 217, 255, 0.16);
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .pguide-card {
+            background: rgba(5, 9, 20, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .pguide-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 16px;
+        }
+
+        .pguide-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .pguide-steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-2);
+            line-height: 1.55;
+        }
+
+        .pguide-steps li i {
+            color: var(--gold-bright);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        /* MODAL DE GUIA DO PLUGIN */
+        .guide-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1600;
+            background: rgba(3, 5, 11, 0.86);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .guide-modal-inner {
+            max-width: 780px;
+            width: 100%;
+            max-height: 86vh;
+            overflow-y: auto;
+            background: #091022;
+            border: 1px solid rgba(56, 217, 255, 0.35);
+            border-radius: 22px;
+            padding: 26px;
+        }
+
+        @media (max-width: 640px) {
+            .guide-panel { padding: 18px; }
+            .plug-actions-row { grid-template-columns: 1fr; }
+        }
+
         /* TEXTURAS & MENUS SECTION */
         .tex-section {
             margin-top: 68px;
@@ -614,25 +913,90 @@
             </div>
             <div class="plug-hero-cta">
                 <span class="soon-banner-pill"><i class="fa-solid fa-clock"></i> Vendas &amp; Downloads em Breve</span>
-                <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="btn-rvk btn-rvk-discord">
-                    <i class="fa-brands fa-discord"></i> Entrar na Lista de Espera
-                </a>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+                    <a href="#guia-config" class="btn-rvk" style="background:rgba(56,217,255,0.14);border:1px solid rgba(56,217,255,0.38);color:var(--cyan);">
+                        <i class="fa-solid fa-book-open"></i> Tutorial de Configuração
+                    </a>
+                    <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="btn-rvk btn-rvk-discord">
+                        <i class="fa-brands fa-discord"></i> Lista de Espera
+                    </a>
+                </div>
             </div>
         </section>
 
         <!-- FILTRO POR CATEGORIA -->
         <div class="plug-toolbar">
             <div class="plug-tabs">
-                <button class="plug-tab active" onclick="filtrarPlugins('gameplay', this)">🐉 Gameplay &amp; Sistemas (5)</button>
+                <button class="plug-tab active" onclick="filtrarPlugins('gameplay', this)">🐉 Gameplay &amp; Sistemas (9)</button>
                 <button class="plug-tab" onclick="filtrarPlugins('rede', this)">🌐 Rede, Proxy &amp; Integração (4)</button>
             </div>
             <div style="font-size:0.8rem;color:var(--text-3);font-weight:600;">
-                <i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:5px;"></i>9 plugins exclusivos em desenvolvimento contínuo
+                <i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:5px;"></i>13 plugins exclusivos com guia de configuração integrado
             </div>
         </div>
 
         <!-- CATALOG GRID -->
         <div class="plugins-catalog" id="plugins-grid"></div>
+
+        <!-- SEÇÃO DE TUTORIAL DE MONTAGEM & CONFIGURAÇÃO -->
+        <section class="guide-section" id="guia-config">
+            <div class="tex-head">
+                <div>
+                    <span class="tex-kicker">DOCUMENTAÇÃO INTERATIVA • CONFIGURAÇÃO &amp; MONTAGEM</span>
+                    <h2 class="tex-title">TUTORIAL DE <span>MONTAGEM &amp; CONFIGURAÇÃO</span></h2>
+                </div>
+                <p class="tex-sub">Guia passo a passo extraído direto dos plugins da Ravok Studios — clique em qualquer comando para copiar na hora!</p>
+            </div>
+
+            <div class="plug-toolbar">
+                <div class="plug-tabs">
+                    <button class="plug-tab guide-tab active" onclick="trocarAbaGuia('mapas', this)">🏝️ Montagem de Mapas (RavokEventos)</button>
+                    <button class="plug-tab guide-tab" onclick="trocarAbaGuia('plugins', this)">📘 Guia de Configuração por Plugin (13)</button>
+                </div>
+                <div style="font-size:0.78rem;color:var(--text-3);font-weight:600;">
+                    <i class="fa-regular fa-copy" style="color:var(--gold-bright);margin-right:5px;"></i>Clique nos comandos para copiar
+                </div>
+            </div>
+
+            <!-- ABA 1: MONTAGEM DE MAPAS / ILHAS DE EVENTOS -->
+            <div class="guide-panel" id="guia-pane-mapas">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+                    <div>
+                        <span class="plug-ver">RavokEventos v1.4.0</span>
+                        <h3 style="font-family:'Oxanium',sans-serif;font-size:1.35rem;margin:8px 0 4px;">🏝️ Guia de Construção — Ilhas de Eventos ao redor do Spawn</h3>
+                        <p style="margin:0;color:var(--text-2);font-size:0.87rem;">Transforme qualquer ilha construída ao redor do Spawn em uma arena oficial de evento <strong>sem nunca perder sua decoração</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="guide-callout">
+                    <i class="fa-solid fa-crown"></i>
+                    <div>
+                        <strong>Regra de Ouro:</strong> Depois que você usar <code style="color:var(--gold-bright);">/evento setilha &lt;evento&gt;</code>, o plugin <strong>NUNCA</strong> vai apagar ou sobrescrever a sua ilha ao iniciar eventos — ele apenas atualiza os pisos dinâmicos (cores do Block Party, as 4 câmaras que desabam e as cadeiras).
+                    </div>
+                </div>
+
+                <h4 style="font-family:'Oxanium',sans-serif;font-size:1.02rem;margin:18px 0 8px;color:var(--gold-bright);"><i class="fa-solid fa-wrench"></i> Comandos Principais de Montagem (Admin)</h4>
+                <div class="guide-cmd-grid" id="mapas-cmds-grid"></div>
+
+                <h4 style="font-family:'Oxanium',sans-serif;font-size:1.02rem;margin:24px 0 6px;color:var(--cyan);"><i class="fa-solid fa-map-location-dot"></i> Passo a Passo por Evento (9 Ilhas)</h4>
+                <p style="margin:0 0 12px;color:var(--text-2);font-size:0.84rem;">Construa cada ilha no mundo <code style="color:var(--cyan);">spawn</code> (mantendo ~150+ blocos de distância entre ilhas), fique exatamente no <strong>bloco central do piso</strong> e rode o comando da ilha correspondente:</p>
+
+                <div class="islands-grid" id="mapas-islands-grid"></div>
+
+                <div class="guide-callout cyan" style="margin-top:22px;margin-bottom:0;">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>Dica Final:</strong> Os blocos sinalizadores (<strong>Ouro, Diamante, Lã, Esmeralda</strong>) são apenas guias visuais — depois de construir sua ilha e definir o lobby com <code style="color:var(--cyan);">/evento setlobby &lt;evento&gt;</code>, você pode trocar esses blocos pelo material da sua construção sem problema (exceto os pisos dinâmicos de <code>pista_real</code> e <code>camaras_destino</code>, controlados automaticamente pelo plugin).
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: GUIA DE CONFIGURAÇÃO POR PLUGIN -->
+            <div class="guide-panel" id="guia-pane-plugins" style="display:none;">
+                <div class="pguide-pills" id="pguide-pills"></div>
+                <div class="pguide-card" id="pguide-content"></div>
+            </div>
+        </section>
 
         <!-- SEÇÃO DE TEXTURAS & MENUS AUTORAIS -->
         <section class="tex-section" id="texturas">
@@ -656,6 +1020,17 @@
             <div class="menus-grid" id="menus-grid"></div>
         </section>
     </main>
+
+    <!-- MODAL DE GUIA RÁPIDO DO PLUGIN -->
+    <div class="guide-modal" id="guide-modal" onclick="if(event.target===this) fecharGuiaModal()">
+        <div class="guide-modal-inner">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+                <span id="gm-title" class="font-display" style="font-size:1.18rem;color:var(--gold-bright);font-weight:800;"></span>
+                <button onclick="fecharGuiaModal()" style="background:rgba(255,255,255,0.08);border:1px solid var(--border-2);color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="gm-body"></div>
+        </div>
+    </div>
 
     <!-- LIGHTBOX -->
     <div class="lightbox" id="lightbox" onclick="if(event.target===this) fecharZoom()">
@@ -706,6 +1081,48 @@
     <script>
         const PLUGINS_LIST = [
             {
+                id: 'ravok-eventos',
+                cat: 'gameplay',
+                name: 'RavokEventos',
+                ver: 'v1.4.0',
+                plat: 'Paper 1.21+ • PlaceholderAPI',
+                badge: 'POPULAR',
+                icon: 'fa-trophy',
+                price: 49.90,
+                oldPrice: 69.90,
+                desc: 'Motor nativo de 9 Eventos Diários + KOTH em ilhas flutuantes no mundo spawn (zero RAM extra), com montagem de arenas customizadas, cutscenes cinematográficas, placar ao vivo e webhooks pro Discord.',
+                features: [
+                    '9 eventos diários automatizados em ilhas flutuantes ou arenas customizadas',
+                    'Sistema /evento setilha e /evento setlobby que preserva 100% da sua decoração',
+                    'Backup automático de inventário/posição + cutscenes e ranking (/evento top)',
+                    'Anúncios automáticos com embeds via Webhook do Discord'
+                ],
+                cmds: ['/evento', '/evento setilha', '/evento setlobby', '/evento top'],
+                guide: {
+                    file: 'plugins/RavokEventos/config.yml + GUIA_MAPAS.md',
+                    summary: 'Sistema nativo de 9 Eventos Diários + KOTH rodando em ilhas flutuantes no mundo spawn sem custo de mundo separado.',
+                    steps: [
+                        'Rode /evento construir (admin) para gerar automaticamente as ilhas padrão ou use /evento setilha <evento> na sua própria ilha decorada.',
+                        'Configure o Webhook do Discord e recompensas em plugins/RavokEventos/config.yml.',
+                        'Use /evento ilhas para conferir o status (✔ customizada / ○ padrão) de todas as 9 arenas.',
+                        'Teste qualquer arena na hora com /evento iniciar <evento> agora (espera de 5s).'
+                    ],
+                    commands: [
+                        ['/evento', 'Abre o menu de eventos ou entra no evento ativo'],
+                        ['/evento entrar / sair', 'Entra ou sai com backup automático de inventário'],
+                        ['/evento setilha <evento>', 'Define centro da ilha e cria blocos funcionais + marcador Lobby'],
+                        ['/evento setlobby <evento>', 'Define o Lobby de Espera / Espectador da ilha'],
+                        ['/evento ir <evento>', 'Teleporta direto ao centro da ilha do evento'],
+                        ['/evento ilhas', 'Lista todas as 9 ilhas e status de customização'],
+                        ['/evento resetilha <evento>', 'Volta o evento para a arena automática padrão'],
+                        ['/evento iniciar <id> agora', 'Inicia o evento imediatamente para testes'],
+                        ['/evento parar / reload', 'Encerra o evento atual ou recarrega o plugin']
+                    ],
+                    perms: ['ravok.admin (ou OP) — Controle total de eventos e ilhas'],
+                    hasMapGuide: true
+                }
+            },
+            {
                 id: 'ravok-pets',
                 cat: 'gameplay',
                 name: 'RavokPets',
@@ -715,52 +1132,216 @@
                 icon: 'fa-paw',
                 price: 59.90,
                 oldPrice: 79.90,
-                desc: 'Sistema completo e leve de Pets 3D animados compatível com BetterModel — suporte a coleção de mascotes por permissão, pets montáveis com habilidades configuráveis e gerenciamento visual via menu.',
+                desc: 'Sistema completo e leve de Pets 3D animados compatível com BetterModel — suporte a coleção de mascotes por permissão, combate automático contra mobs hostis, pets montáveis com habilidades configuráveis e gerenciamento visual via menu.',
                 features: [
                     'Coleção completa de Pets 3D customizados via BetterModel',
-                    'Suporte a pets montáveis, habilidades ativas e animações fluidas',
+                    'Combate automático contra mobs hostis, pets montáveis e animações fluidas',
                     'Desbloqueio individual por permissão (compatível com LuckPerms e lojas)',
                     'Otimizado para Paper 1.21+ com baixo impacto no TPS'
                 ],
-                cmds: ['/pets', '/pet', '/desmontar']
+                cmds: ['/pets', '/desmontar', '/pets reload'],
+                guide: {
+                    file: 'plugins/RavokPets/config.yml',
+                    summary: 'Gerencie sua coleção de pets 3D via BetterModel com combate automático, habilidades ativas configuráveis e menu visual em PT-BR.',
+                    steps: [
+                        'Instale o BetterModel e adicione os modelos 3D dos seus mascotes na pasta de modelos.',
+                        'Configure as permissões de cada mascote no LuckPerms ou na loja do servidor.',
+                        'No jogo, clique direito no pet para interagir (ou montar, em pets montáveis) e SHIFT + Clique Direito para abrir /pets.',
+                        'Use /pets reload sempre que ajustar configurações no arquivo YAML.'
+                    ],
+                    commands: [
+                        ['/pets', 'Abre o menu visual de seleção e gerenciamento de Pets'],
+                        ['/desmontar', 'Desmonta do pet montável atual'],
+                        ['/pets reload', 'Recarrega configurações e definições (Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — Recarregar e administrar pets']
+                }
             },
             {
-                id: 'ravok-eventos',
+                id: 'ravok-minions',
                 cat: 'gameplay',
-                name: 'RavokEventos',
-                ver: 'v1.2.0',
-                plat: 'Paper 1.21+ • PlaceholderAPI',
-                badge: 'POPULAR',
-                icon: 'fa-trophy',
-                price: 49.90,
-                oldPrice: 69.90,
-                desc: 'Motor nativo de eventos diários para servidores Survival com construção automática de arenas, cutscenes cinematográficas, placar ao vivo, ranking e webhooks automáticos pro Discord.',
+                name: 'RavokMinions',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • Vault',
+                badge: 'NOVO',
+                icon: 'fa-robot',
+                price: 44.90,
+                oldPrice: 59.90,
+                desc: 'Trabalhadores animados em áreas demarcadas 10×10 com 4 profissões (Minerador, Lenhador, Fazendeiro e Caçador), evolução do Nível 1 ao 5 e venda direta de estoque por dinheiro.',
                 features: [
-                    'Eventos diários automatizados com arena e controle de entrada',
-                    'Cutscenes cinematográficas e placares/hologramas ao vivo',
-                    'Ranking de campeões integrado (/evento top)',
-                    'Anúncios automáticos com embeds via Webhook do Discord'
+                    '4 profissões animadas: Minerador, Lenhador, Fazendeiro e Caçador (Nv. 1 a 5)',
+                    'Bastão de Demarcação 10×10 para definir exatamente a área de trabalho',
+                    'SHIFT + Clique Direito abre o painel; Clique Esquerdo coleta e Direito vende tudo',
+                    'Limites configuráveis por cargo (Padrão 4, VIP 8, Admin 16)'
                 ],
-                cmds: ['/evento', '/evento menu', '/evento top']
+                cmds: ['/minions', '/minions bastao', '/minions loja'],
+                guide: {
+                    file: 'plugins/RavokMinions/minions.yml',
+                    summary: 'Trabalhadores animados em áreas 10×10 com 4 profissões, upgrades até o Nível 5 e venda direta via Vault.',
+                    steps: [
+                        'Garanta que o Vault e um plugin de economia estejam ativos no servidor.',
+                        'Jogadores pegam o Bastão de Demarcação com /minions bastao e contratam em /minions loja.',
+                        'SHIFT + Botão Direito no Minion abre o painel; no botão Coletar/Vender Tudo: Clique Esquerdo coleta e Clique Direito vende direto por dinheiro.',
+                        'Atribua ravok.minions.vip no LuckPerms para subir o limite de 4 para 8 Minions.'
+                    ],
+                    commands: [
+                        ['/minions', 'Abre o menu Meus Minions'],
+                        ['/minions bastao', 'Recebe o Bastão de Demarcação 10×10'],
+                        ['/minions loja', 'Abre a loja para contratar Minions'],
+                        ['/minions reload', 'Recarrega minions.yml e respawna todos (Admin)'],
+                        ['/minions debug', 'Mostra diagnóstico ao vivo de cada Minion (Admin)']
+                    ],
+                    perms: ['ravok.minions.vip (até 8 Minions)', 'ravok.minions.admin (até 16 Minions + reload/debug)']
+                }
             },
             {
                 id: 'ravok-cidades',
                 cat: 'gameplay',
                 name: 'RavokCidades',
-                ver: 'v1.0.0',
+                ver: 'v2.0.0',
                 plat: 'Paper 1.21+ • Vault + GP',
-                badge: 'NOVO',
+                badge: 'DESTAQUE',
                 icon: 'fa-city',
                 price: 44.90,
                 oldPrice: 59.90,
-                desc: 'Sistema leve e moderno de Cidades totalmente integrado ao GriefPrevention, Vault e hologramas nativos — perfeito para comunidades Survival e Towny sem pesar o TPS.',
+                desc: 'Sistema completo de Cidades com 4 Trilhas de Upgrades (Mineração, Agricultura, Defesa e Comércio), Cofre, Impostos Diários, Selo Pioneira e evento Defesa de Fronteira.',
                 features: [
-                    'Criação de cidades, convites, expulsão e spawn próprio',
-                    'Chat privado exclusivo dos moradores (/cc <mensagem>)',
-                    'Integração nativa com terrenos GriefPrevention e economia Vault',
-                    'Hologramas de centro da cidade e placeholders prontos'
+                    '4 trilhas de upgrades evolutivos + Selo ★ Pioneira ★',
+                    'Cofre compartilhado, doações e cobrança de impostos diários',
+                    'Evento cooperativo Defesa de Fronteira em 3 ondas',
+                    'Chat exclusivo dos moradores (/cc) e placeholder %ravokcidades_nome%'
                 ],
-                cmds: ['/cidade', '/cidade criar', '/cc']
+                cmds: ['/cidade', '/cidade upgrades', '/cidade defesa', '/cc'],
+                guide: {
+                    file: 'plugins/RavokCidades/cities.yml',
+                    summary: 'Sistema completo de Cidades com 4 trilhas de upgrades, Cofre + Impostos Diários e Defesa de Fronteira.',
+                    steps: [
+                        'Instale junto com Vault e GriefPrevention para integração completa de terrenos e economia.',
+                        'Use %ravokcidades_nome% no Scoreboard/TAB via PlaceholderAPI.',
+                        'Moradores gerenciam tudo em /cidade, /cidade upgrades, /cidade cofre e /cidade defesa.',
+                        'Use /cidade reload para recarregar cities.yml e atualizar hologramas.'
+                    ],
+                    commands: [
+                        ['/cidade', 'Abre o menu principal da Cidade (alias /cidades)'],
+                        ['/cidade criar <nome>', 'Funda uma nova cidade'],
+                        ['/cidade upgrades', 'Menu das 4 trilhas (Mineração, Agricultura, Defesa, Comércio)'],
+                        ['/cidade cofre', 'Menu de doações e impostos diários'],
+                        ['/cidade defesa', 'Inicia o evento Defesa de Fronteira (3 ondas)'],
+                        ['/cc <mensagem>', 'Chat exclusivo dos moradores da cidade'],
+                        ['/cidade reload', 'Recarrega cities.yml e hologramas (Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — /cidade reload'],
+                    placeholders: ['%ravokcidades_nome%']
+                }
+            },
+            {
+                id: 'ravok-skills',
+                cat: 'gameplay',
+                name: 'RavokSkills',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • Zero Lag',
+                badge: 'NOVO',
+                icon: 'fa-wand-magic-sparkles',
+                price: 34.90,
+                oldPrice: 49.90,
+                desc: 'Sistema ultraleve de 5 Profissões e Habilidades Temporárias ativadas com Shift + Clique Direito — substitui plugins pesados de skills economizando memória RAM.',
+                features: [
+                    '5 habilidades ativas: Super Mineração, Derrubada Total, Espada Relâmpago, Pá 3×3 e Colheita Abundante',
+                    'Ativação intuitiva com Shift + Clique Direito segurando a ferramenta',
+                    'Menu visual com nível, XP e tempo de recarga de cada profissão (/skills)',
+                    'Zero dependências pesadas e consumo mínimo de RAM'
+                ],
+                cmds: ['/skills', '/habilidades', '/skills reload'],
+                guide: {
+                    file: 'plugins/RavokSkills/data.yml',
+                    summary: 'Profissões e Habilidades Temporárias (12s+ de duração, 90s de recarga) ativadas com Shift + Clique Direito.',
+                    steps: [
+                        'Basta colocar o JAR em plugins/ — não precisa de banco de dados externo.',
+                        'Mineração (Picareta): Super Mineração (Pressa III + 35% drop duplo).',
+                        'Lenhador (Machado): Derrubada Total (quebra a árvore inteira).',
+                        'Combate (Espada): Espada Relâmpago (raios + dano elétrico em área + Força I).',
+                        'Escavação (Pá): Pá em Área 3×3 | Fazenda (Enxada): Colheita Abundante 3×3 com replantio automático.'
+                    ],
+                    commands: [
+                        ['/skills', 'Abre o menu com nível, XP e recarga (aliases /habilidades, /profissoes)'],
+                        ['/skills reload', 'Recarrega os dados do plugin (Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — /skills reload']
+                }
+            },
+            {
+                id: 'ravok-display',
+                cat: 'gameplay',
+                name: 'RavokDisplay',
+                ver: 'v1.1.0',
+                plat: 'Paper 1.21+ • Vault',
+                badge: 'NOVO',
+                icon: 'fa-book-atlas',
+                price: 29.90,
+                oldPrice: 39.90,
+                desc: 'Diário de Exploração e Codex de Descobertas únicas por jogador — recompensa quem explora regiões do servidor com título, som e prêmio em dinheiro sem nunca repetir.',
+                features: [
+                    'Menu visual com progresso de todas as descobertas do servidor (/diario)',
+                    '10 descobertas pré-configuradas (spawn, arena, koth, lobby, nether, end, etc.)',
+                    'Garantia de disparo único por jogador (zero bug de redescoberta repetida)',
+                    'Comandos admin para desbloquear manualmente ou resetar progresso'
+                ],
+                cmds: ['/diario', '/codex', '/codex discover', '/codex reload'],
+                guide: {
+                    file: 'plugins/RavokDisplay/config.yml + discoveries.yml',
+                    summary: 'Diário de Exploração unificado com 10 descobertas únicas por jogador, título, som e recompensa em dinheiro.',
+                    steps: [
+                        'Edite as regiões, mensagens e recompensas em plugins/RavokDisplay/discoveries.yml.',
+                        'Descobertas padrão inclusas: spawn, correio, afk, arena, koth, lobby, reino, mineracao, nether e end.',
+                        'Teste manualmente usando /codex discover <id> [nick] ou resete um jogador com /codex reset <nick>.',
+                        'Aplique alterações ao vivo com /codex reload.'
+                    ],
+                    commands: [
+                        ['/diario (ou /codex)', 'Abre o Diário de Exploração com todas as descobertas'],
+                        ['/codex discover <id> [nick]', 'Desbloqueia manualmente uma descoberta (Admin)'],
+                        ['/codex reset <nick>', 'Reseta as descobertas de um jogador (Admin)'],
+                        ['/codex reload', 'Recarrega config.yml e discoveries.yml (Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — Gerenciar e resetar descobertas']
+                }
+            },
+            {
+                id: 'ravok-skript',
+                cat: 'gameplay',
+                name: 'RavokSkript',
+                ver: 'v1.1.0',
+                plat: 'Paper 1.21+ • All-in-One',
+                badge: 'ESSENCIAL',
+                icon: 'fa-toolbox',
+                price: 34.90,
+                oldPrice: 49.90,
+                desc: 'Canivete suíço de utilitários nativos em Java: substitui 7+ plugins pesados (Filtro de Comandos/Tab, Elevador, XpBottle, Sentar, RTP com Menu, Dia Fixo, Anti-Fantasmas e Área AFK).',
+                features: [
+                    'Filtro de Comandos e TabComplete limpo para proteger a lista de plugins',
+                    'Elevador Vertical (pular sobe / Shift desce) + /sentar + /xpbottle + /rtp',
+                    'Dia Eterno & Sem Chuva em mundos configurados + Anti-Fantasmas nativo',
+                    'Área AFK nativa com ActionBar ao vivo e recompensas automáticas'
+                ],
+                cmds: ['/rtp', '/xpbottle', '/sentar', '/elevador', '/ravokskript'],
+                guide: {
+                    file: 'plugins/RavokSkript/config.yml',
+                    summary: 'Utilitários nativos em Java que substituem EasyCommandBlocker, Elevador, XpBottle, GSit, Clima Fixo, Anti-Phantoms e Área AFK.',
+                    steps: [
+                        'Ajuste command-filter.blocked e command-filter.tab-allowed no config.yml para controlar o Tab dos jogadores.',
+                        'Configure eternal-day-worlds (ex: spawn, lobby) e a distância máxima dos blocos de elevador.',
+                        'Configure as coordenadas e raio da Área AFK nativa (entrega recompensas automáticas a cada 15 min e 60 min).',
+                        'Rode /ravokskript reload para aplicar sem reiniciar o servidor.'
+                    ],
+                    commands: [
+                        ['/rtp [mundo]', 'Abre o menu de Teleporte Aleatório por mundo'],
+                        ['/xpbottle <qtd|tudo>', 'Guarda XP em um frasco físico negociável'],
+                        ['/sentar', 'Senta no bloco atual (substitui GSit)'],
+                        ['/elevador give <nick> [qtd]', 'Entrega blocos de elevador (Admin)'],
+                        ['/setmodeldata <id>', 'Define CustomModelData no item da mão (Admin)'],
+                        ['/ravokskript reload', 'Recarrega config.yml e Área AFK (Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — /setmodeldata, /elevador give e /ravokskript reload']
+                }
             },
             {
                 id: 'ravok-terrenos',
@@ -779,7 +1360,22 @@
                     'Controle de flags de proteção por terreno (PvP, mobs, etc.)',
                     'Permissão administrativa de bypass para a Staff'
                 ],
-                cmds: ['/terrenos', '/terreno', '/claims']
+                cmds: ['/terrenos', '/terrenos lista', '/terrenos reload'],
+                guide: {
+                    file: 'plugins/RavokTerrenos/claims.yml',
+                    summary: 'Painel visual em PT-BR integrado ao GriefPrevention para gerenciar claims, membros e flags.',
+                    steps: [
+                        'Certifique-se de ter o GriefPrevention instalado no servidor.',
+                        'Jogadores usam /terrenos dentro de um claim para gerenciar permissões ou /terrenos lista para ver todos.',
+                        'Use /terrenos reload sempre que editar claims.yml.'
+                    ],
+                    commands: [
+                        ['/terrenos', 'Abre o painel do terreno atual ou a lista de terrenos'],
+                        ['/terrenos lista', 'Lista todos os terrenos do jogador'],
+                        ['/terrenos reload', 'Recarrega claims.yml (Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — /terrenos reload e bypass de staff']
+                }
             },
             {
                 id: 'ravok-spawners',
@@ -791,52 +1387,104 @@
                 icon: 'fa-fire-flame-curved',
                 price: 29.90,
                 oldPrice: 39.90,
-                desc: 'Extensão de alta performance para SmartSpawner com painel de controle dedicado, spawn físico otimizado de mobs empilhados e configuração própria de drops sem derrubar o TPS.',
+                desc: 'Extensão de alta performance para SmartSpawner com painel de controle dedicado, spawn físico otimizado de mobs empilhados e alternância entre drop no chão ou estoque interno.',
                 features: [
-                    'Painel de controle integrado para spawners da rede',
+                    'Painel de controle integrado ao clicar direito em qualquer Spawner',
                     'Spawn físico de mobs empilhados com baixo uso de CPU',
-                    'Tabela de drops totalmente configurável por tipo de mob',
+                    'Alternância entre drop no chão ou coleta no estoque interno',
                     'Ideal para economias de farm Survival em larga escala'
                 ],
-                cmds: ['Painel SmartSpawner', 'Mobs Empilhados', 'Zero Lag']
+                cmds: ['Clique Direito no Spawner', '/ravokspawners reload'],
+                guide: {
+                    file: 'plugins/RavokSpawners/spawners_config.yml',
+                    summary: 'Painel de controle integrado ao SmartSpawner com mobs empilhados e alternância de drops.',
+                    steps: [
+                        'Instale junto com o SmartSpawner e configure os limites em spawners_config.yml.',
+                        'No jogo, clique com o Botão Direito em qualquer Spawner para abrir o painel Ravok.',
+                        'Rode /ravokspawners reload para aplicar novas configurações.'
+                    ],
+                    commands: [
+                        ['Clique Direito no Spawner', 'Abre o painel de controle Ravok do spawner'],
+                        ['/ravokspawners reload', 'Recarrega spawners_config.yml (alias /rspawners, Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — /ravokspawners reload']
+                }
             },
             {
                 id: 'ravok-hub',
                 cat: 'rede',
                 name: 'RavokHub',
-                ver: 'v1.0.0',
-                plat: 'Paper 1.21+ • LuckPerms',
+                ver: 'v2.0.0',
+                plat: 'Paper 1.21+ • Single-Instance',
                 badge: 'REDE',
                 icon: 'fa-compass',
                 price: 34.90,
                 oldPrice: 49.90,
-                desc: 'Plugin oficial de Lobby para redes Minecraft com Seletor de Servidores customizável, Pulo Duplo, proteção total de mundo, parkour integrado e sincronização automática de cargos.',
+                desc: 'Gerencia o Lobby e separa Lobby ↔ Reino dentro de uma única instância Paper (ou rede Velocity), salvando automaticamente inventário, armadura, XP, vida e posição exata.',
                 features: [
-                    'Seletor de Servidores visual (/servidores, /modos, /jogar)',
-                    'Pulo Duplo configurável com permissão própria',
-                    'Proteção completa do Lobby contra dano, fome e quebra',
-                    'RankSync integrado com LuckPerms, PlaceholderAPI e ajParkour'
+                    'Modo Single-Instance: roda Lobby + Survival na mesma host (economiza RAM!)',
+                    'Salva/restaura inventário, XP, vida e posição em reino_states/<uuid>.yml',
+                    'Hotbar do Lobby com Seletor de Servidores, Ocultar Jogadores e Pulo Duplo',
+                    'Placeholders nativos: %ravokhub_online_lobby%, _principal e _total'
                 ],
-                cmds: ['/servidores', '/lobby', '/setlobby', '/ravokhub']
+                cmds: ['/lobby', '/reino', '/servidores', '/setlobby'],
+                guide: {
+                    file: 'plugins/RavokHub/config.yml',
+                    summary: 'Gerencia o Lobby e separa Lobby ↔ Reino dentro de 1 única instância Paper com estado persistente por jogador.',
+                    steps: [
+                        'Defina mode: single-instance em plugins/RavokHub/config.yml para rodar tudo em 1 host (4 GB+ RAM).',
+                        'Vá até o ponto exato de nascimento do mundo lobby e execute /setlobby.',
+                        'Ao usar /reino (ou clicar no NPC/Seletor), o plugin limpa a hotbar do Lobby e restaura o inventário salvo do Reino.',
+                        'Use os placeholders %ravokhub_online_lobby%, %ravokhub_online_principal% e %ravokhub_online_total% no TAB/Scoreboard.'
+                    ],
+                    commands: [
+                        ['/lobby (ou /hub)', 'Salva estado do Reino e volta ao Lobby'],
+                        ['/reino (ou /principal, /towny)', 'Entra no Reino restaurando inventário e posição'],
+                        ['/servidores', 'Abre o Seletor de Servidores'],
+                        ['/setlobby', 'Define o ponto de spawn do Lobby (Admin)'],
+                        ['/ravokhub reload', 'Recarrega config.yml do Lobby (Admin)']
+                    ],
+                    perms: ['ravokhub.admin (ou OP) — /setlobby e /ravokhub reload'],
+                    placeholders: ['%ravokhub_online_lobby%', '%ravokhub_online_principal%', '%ravokhub_online_total%']
+                }
             },
             {
                 id: 'ravok-social',
                 cat: 'rede',
-                name: 'RavokSocial',
-                ver: 'v1.0.0',
-                plat: 'Velocity + Paper 1.21+',
+                name: 'RavokSocialPaper',
+                ver: 'v2.1.0',
+                plat: 'Paper 1.21+ • Discord API',
                 badge: 'DESTAQUE',
                 icon: 'fa-tower-broadcast',
                 price: 39.90,
                 oldPrice: 54.90,
-                desc: 'Pacote duplo (Velocity + Paper) com sistema oficial de divulgação de Lives (/live on) no Lobby e Principal + ponte de Chat Global em tempo real entre Minecraft e Discord.',
+                desc: 'Plugin unificado que substitui 5 plugins pesados: Chat Global/Local, menu /chat de preferências, [item] nativo, Emojis, ChatGames automáticos, Anúncios, /live on e Ponte Discord.',
                 features: [
-                    'Comando /live on para streamers com destaque no Lobby e Principal',
-                    'Chat Global sincronizado em tempo real Minecraft ↔ Discord',
-                    'Arquitetura híbrida Velocity + Paper de baixíssima latência',
-                    'Personalização completa de formatos, cores e canais'
+                    'Chat Global (/g) e Local (/l) com isolamento automático entre Lobby e Reino',
+                    'Menu /chat para cada jogador ativar/desativar canais, Scoreboard e BossBar',
+                    '[item]/[mao] nativo sem ProtocolLib + Emojis + ChatGames a cada 7 min',
+                    'Ponte bidirecional Discord ↔ Minecraft + divulgação de lives (/live on)'
                 ],
-                cmds: ['/live on', 'Chat Global MC ↔ DC']
+                cmds: ['/chat', '/g', '/l', '/live on', '/chatgame start'],
+                guide: {
+                    file: 'plugins/RavokSocialPaper/config.yml + prefs.yml',
+                    summary: 'Substitui DiscordSRV, InteractiveChat, nChat, ChatEmojis e ChatGames em um único plugin ultraleve.',
+                    steps: [
+                        'Configure api-url em plugins/RavokSocialPaper/config.yml apontando para o Bot do Discord.',
+                        'Personalize emojis (:coracao:, :estrela:, :fogo:, :espada:, etc.) e anúncios (interval-seconds: 600).',
+                        'Jogadores podem digitar [item] ou [mao] no chat para mostrar o item segurado com hover.',
+                        'Dê a permissão ravok.live ou ravok.criador para streamers usarem /live on.'
+                    ],
+                    commands: [
+                        ['/chat', 'Menu visual para ligar/desligar chats, anúncios, Scoreboard e BossBar'],
+                        ['/g <msg>', 'Envia mensagem no Chat Global (conectado ao Discord)'],
+                        ['/l <msg>', 'Envia mensagem no Chat Local (50 blocos)'],
+                        ['/live on', 'Anuncia live no servidor e no Discord'],
+                        ['/chatgame start', 'Inicia um desafio de chat na hora (Admin)'],
+                        ['/ravoksocial reload', 'Recarrega config.yml, emojis e anúncios (Admin)']
+                    ],
+                    perms: ['ravok.live / ravok.criador (/live on)', 'ravok.admin (/chatgame start e reload)']
+                }
             },
             {
                 id: 'ravok-site',
@@ -848,14 +1496,30 @@
                 icon: 'fa-globe',
                 price: 39.90,
                 oldPrice: 54.90,
-                desc: 'Ponte oficial entre o servidor Minecraft e a sua Loja Web/Bot Discord — entrega compras automaticamente no jogo (ou no /correio), vincula contas e sincroniza estatísticas dos jogadores.',
+                desc: 'Ponte oficial entre o servidor Minecraft e a sua Loja Web/Bot Discord — entrega compras automaticamente no /correio ou /resgatar, converte VIPs 30d e vincula contas.',
                 features: [
-                    'Entrega automática de compras da loja via API REST segura',
-                    'Compatível com entrega direta ou via Caixa de Correio (/correio)',
+                    'Menu /resgatar integrado ao /correio com botão Coletar Tudo',
+                    'Converte pacotes VIP 30 dias automaticamente no LuckPerms (addtemp 30d)',
                     'Vinculação de conta Minecraft ↔ Site/Discord (/vincular)',
-                    'Ferramentas de debug e recarga ao vivo (/ravokdebug, /ravokreload)'
+                    'Comandos de diagnóstico e recarga ao vivo (/ravoksite reload)'
                 ],
-                cmds: ['/vincular', '/resgatar', '/ravokdebug', '/ravokreload']
+                cmds: ['/resgatar', '/vincular', '/ravoksite reload'],
+                guide: {
+                    file: 'plugins/RavokSite/config.yml',
+                    summary: 'Integração oficial entre a loja web e o servidor Minecraft com entrega automática via /resgatar e /correio.',
+                    steps: [
+                        'Configure api_url e a chave de integração em plugins/RavokSite/config.yml.',
+                        'Compras aprovadas aparecem automaticamente no menu /resgatar (com botão Coletar Tudo) e no /correio.',
+                        'Pacotes VIP 30d são convertidos automaticamente em parent addtemp <grupo> 30d no LuckPerms.',
+                        'Use /ravoksite reload para recarregar alterações sem reiniciar.'
+                    ],
+                    commands: [
+                        ['/resgatar', 'Abre o menu de compras pendentes com botão Coletar Tudo'],
+                        ['/vincular <codigo>', 'Vincula a conta do jogo ao site/Discord'],
+                        ['/ravoksite reload', 'Recarrega config.yml (Admin)']
+                    ],
+                    perms: ['ravok.admin (ou OP) — /ravoksite reload']
+                }
             },
             {
                 id: 'ravok-network-bridge',
@@ -874,11 +1538,93 @@
                     'Proteção contra reconexão duplicada no mesmo servidor',
                     'Mensagens padronizadas em PT-BR no visual da sua rede'
                 ],
-                cmds: ['/lobby', '/hub', '/reino', '/towny', '/eventos']
+                cmds: ['/lobby', '/hub', '/reino', '/towny', '/eventos'],
+                guide: {
+                    file: 'velocity/plugins/RavokNetworkBridge',
+                    summary: 'Ponte ultraleve para Velocity Proxy com comandos diretos de troca de servidor.',
+                    steps: [
+                        'Coloque o JAR na pasta plugins/ do seu Proxy Velocity (não no Paper).',
+                        'Garanta que os nomes dos servidores no velocity.toml correspondam (lobby, principal, eventos).',
+                        'Reinicie o Velocity para ativar todos os comandos de navegação.'
+                    ],
+                    commands: [
+                        ['/lobby / /hub', 'Envia o jogador para o servidor Lobby'],
+                        ['/reino / /principal / /towny', 'Envia o jogador para o servidor Survival'],
+                        ['/eventos', 'Envia o jogador para o servidor de Eventos']
+                    ],
+                    perms: ['Disponível para todos os jogadores da rede']
+                }
+            }
+        ];
+
+        const EVENT_MAP_COMMANDS = [
+            { cmd: '/evento setilha <evento>', desc: 'Salva sua posição como centro oficial da ilha e cria os blocos funcionais + marcador do Lobby (Esmeralda em Y + 12).' },
+            { cmd: '/evento setlobby <evento>', desc: 'Salva sua posição e direção do olhar como Lobby de Espera / Espectador daquela ilha.' },
+            { cmd: '/evento ir <evento>', desc: 'Teleporta você direto para o centro da ilha daquele evento.' },
+            { cmd: '/evento ilhas', desc: 'Lista todos os 9 eventos mostrando quais já têm ilha customizada (✔) e suas coordenadas.' },
+            { cmd: '/evento resetilha <evento>', desc: 'Remove a ilha customizada e volta o evento para a arena automática padrão.' },
+            { cmd: '/evento iniciar <evento> agora', desc: 'Inicia o evento imediatamente (com 5s de inscrição) para testar sua ilha!' }
+        ];
+
+        const EVENT_ISLANDS = [
+            {
+                num: '01', id: 'pista_real', name: 'Pista Real', sub: 'Block Party — Cores que somem',
+                auto: 'Chão colorido interativo 25×25 no nível Y (12 blocos para cada lado) + Esmeralda em Y + 12.',
+                decor: 'Construa paredes, arquibancadas, luzes e palco fora do quadrado 25×25. Deixe embaixo aberto pro vazio (eliminação em Y - 2).',
+                lobby: '/evento setlobby pista_real'
+            },
+            {
+                num: '02', id: 'camaras_destino', name: 'Câmaras do Destino', sub: 'Sorte ou Azar — 4 Câmaras Coloridas',
+                auto: '4 pisos coloridos que desabam (Azul N, Vermelho L, Verde S, Amarelo O) + 4 portões automáticos + Lobby em Y + 12.',
+                decor: 'Faça paredes e tetos das 4 salas em volta dos 4 pisos coloridos, deixando o fundo aberto pro vazio (eliminação em Y - 2).',
+                lobby: '/evento setlobby camaras_destino'
+            },
+            {
+                num: '03', id: 'koth', name: 'Trono da Colina', sub: 'KOTH — Rei do Morro (id: koth ou trono_colina)',
+                auto: 'Topo Dourado 5×5 (GOLD_BLOCK) em Y + 7 (área de pontuação) + 6 blocos de Diamante em Y (raio 13) + Lobby em Y + 12.',
+                decor: 'Construa a montanha/escadaria subindo dos 6 Diamantes até o Topo Dourado 5×5. Pode trocar os Diamantes pelo chão depois.',
+                lobby: '/evento setlobby koth'
+            },
+            {
+                num: '04', id: 'duelo_abismo', name: 'Duelo do Abismo', sub: 'Sumô 1v1',
+                auto: 'Plataforma circular de luta (raio 7) + Lã Azul (X - 4, Lutador A) e Lã Vermelha (X + 4, Lutador B) + Lobby em Y + 12.',
+                decor: 'Deixe o vazio livre ao redor da plataforma (quem cair abaixo de Y - 2 perde o duelo!) e faça arquibancada em cima ou ao lado.',
+                lobby: '/evento setlobby duelo_abismo'
+            },
+            {
+                num: '05', id: 'coliseu_real', name: 'Coliseu Real', sub: 'Gladiador 1v1',
+                auto: 'Bloco de Ouro no centro + Lã Azul (X - 9, Lutador A) e Lã Vermelha (X + 9, Lutador B) + Lobby em Y + 12.',
+                decor: 'Construa um coliseu fechado de raio ~16–20 blocos envolvendo os 2 pontos de duelo + arquibancada.',
+                lobby: '/evento setlobby coliseu_real'
+            },
+            {
+                num: '06', id: 'tronos_musicais', name: 'Tronos Musicais', sub: 'Dança das Cadeiras',
+                auto: 'Anel interno de Quartzo (raio 6 — onde surgem as cadeiras) + anel externo de Ametista (raio 9,5 — spawns) + Lobby em Y + 12.',
+                decor: 'Deixe o anel interno plano e livre para as cadeiras nascerem no bloco Y + 1; decore o salão/palco ao redor!',
+                lobby: '/evento setlobby tronos_musicais'
+            },
+            {
+                num: '07', id: 'pulso_arcano', name: 'Pulso Arcano', sub: 'Quake — Tiro com Cetro',
+                auto: 'Centro (Ouro) + 4 blocos de Diamante (raio 14) marcando spawns + Lobby em Y + 12.',
+                decor: 'Ilha aberta de ~40×40 a 60×60 com obstáculos, pontes e cobertura para troca de tiros.',
+                lobby: '/evento setlobby pulso_arcano'
+            },
+            {
+                num: '08', id: 'bomba_relampago', name: 'Bomba Relâmpago', sub: 'Batata Quente — TNT',
+                auto: 'Centro (Ouro) + 4 blocos de Diamante (raio 4) + Lobby em Y + 12.',
+                decor: 'Arena fechada de ~30×30 com corredores e obstáculos para perseguição.',
+                lobby: '/evento setlobby bomba_relampago'
+            },
+            {
+                num: '09', id: 'sombras_reino', name: 'Sombras do Reino', sub: 'Esconde-Esconde',
+                auto: 'Centro (Ouro) + 4 blocos de Diamante (raio 14) + Lobby em Y + 12.',
+                decor: 'Vila, labirinto ou castelo com bastante esconderijo (~40×40 a 50×50) e cerca/barreira nas bordas.',
+                lobby: '/evento setlobby sombras_reino'
             }
         ];
 
         let catPlugAtual = 'gameplay';
+        let guiaPluginAtual = 'ravok-eventos';
 
         function fmtBRL(v) {
             return `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`;
@@ -892,13 +1638,23 @@
             window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
         }
 
+        function copiarComando(cmd) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(cmd).then(() => {
+                    showToast(`Comando copiado: ${cmd}`);
+                }).catch(() => showToast(`Comando: ${cmd}`));
+            } else {
+                showToast(`Comando: ${cmd}`);
+            }
+        }
+
         function avisarEmBreve(nome) {
             showToast(`Em breve! O download oficial do ${nome} será liberado em breve no nosso Discord.`);
         }
 
         function filtrarPlugins(cat, btn) {
             catPlugAtual = cat;
-            document.querySelectorAll('.plug-tab:not(.tex-tab)').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.plug-tab:not(.tex-tab):not(.guide-tab)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderPlugins();
         }
@@ -940,15 +1696,153 @@
                             </div>
                             <span class="plug-license">Licença Vitalícia</span>
                         </div>
-                        <button class="btn-download-soon" onclick="avisarEmBreve('${p.name}')">
-                            <i class="fa-solid fa-download"></i> Download — Em Breve
-                        </button>
+                        <div class="plug-actions-row">
+                            <button class="btn-download-soon" onclick="avisarEmBreve('${p.name}')">
+                                <i class="fa-solid fa-download"></i> Download — Em Breve
+                            </button>
+                            <button class="btn-plug-guide" onclick="abrirGuiaModal('${p.id}')" title="Ver tutorial de configuração">
+                                <i class="fa-solid fa-book"></i> Guia
+                            </button>
+                        </div>
                     </div>
                 </article>
             `).join('');
         }
 
+        // ==================== TUTORIAL DE MONTAGEM & CONFIGURAÇÃO ====================
+        function renderMapasGuide() {
+            const cmdGrid = document.getElementById('mapas-cmds-grid');
+            if (cmdGrid) {
+                cmdGrid.innerHTML = EVENT_MAP_COMMANDS.map(c => `
+                    <div class="guide-cmd-item">
+                        <button class="cmd-copy-btn" onclick="copiarComando('${c.cmd.replace(/'/g, "\\'")}')">
+                            <span>${c.cmd.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <p class="guide-cmd-desc">${c.desc}</p>
+                    </div>
+                `).join('');
+            }
+
+            const islGrid = document.getElementById('mapas-islands-grid');
+            if (islGrid) {
+                islGrid.innerHTML = EVENT_ISLANDS.map(isl => `
+                    <article class="island-card">
+                        <div class="island-head">
+                            <div>
+                                <h5 class="island-title">${isl.name}</h5>
+                                <div class="island-sub">${isl.sub}</div>
+                            </div>
+                            <span class="island-num">#${isl.num}</span>
+                        </div>
+                        <ul class="island-list">
+                            <li><strong>Gera automático:</strong> ${isl.auto}</li>
+                            <li><strong>Como decorar:</strong> ${isl.decor}</li>
+                        </ul>
+                        <div class="island-cmds">
+                            <button class="cmd-copy-btn" onclick="copiarComando('/evento setilha ${isl.id}')">
+                                <span>/evento setilha ${isl.id}</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button class="cmd-copy-btn" style="background:rgba(245,197,66,0.08);border-color:rgba(245,197,66,0.28);color:var(--gold-bright);" onclick="copiarComando('${isl.lobby}')">
+                                <span>${isl.lobby}</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </article>
+                `).join('');
+            }
+        }
+
+        function buildPluginGuideHtml(p) {
+            const g = p.guide;
+            if (!g) return '';
+            return `
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="plug-ico" style="width:42px;height:42px;font-size:1.05rem;"><i class="fa-solid ${p.icon}"></i></div>
+                        <div>
+                            <h3 style="margin:0;font-family:'Oxanium',sans-serif;font-size:1.25rem;">${p.name} <span class="plug-ver" style="vertical-align:middle;margin-left:6px;">${p.ver}</span></h3>
+                            <div style="font-size:0.78rem;color:var(--text-3);font-family:'JetBrains Mono',monospace;margin-top:3px;"><i class="fa-regular fa-file-code" style="color:var(--cyan);margin-right:5px;"></i>${g.file}</div>
+                        </div>
+                    </div>
+                    ${g.hasMapGuide ? `<button class="btn-plug-guide" onclick="fecharGuiaModal(); irParaGuiaMapas()"><i class="fa-solid fa-map"></i> Abrir Guia das 9 Ilhas</button>` : ''}
+                </div>
+
+                <p style="color:var(--text-2);font-size:0.88rem;line-height:1.6;margin:14px 0 16px;">${g.summary}</p>
+
+                <h4 style="font-family:'Oxanium',sans-serif;font-size:0.94rem;color:var(--gold-bright);margin:0 0 10px;"><i class="fa-solid fa-list-check"></i> Passo a Passo de Configuração</h4>
+                <ul class="pguide-steps">
+                    ${g.steps.map(s => `<li><i class="fa-solid fa-chevron-right"></i><span>${s}</span></li>`).join('')}
+                </ul>
+
+                <h4 style="font-family:'Oxanium',sans-serif;font-size:0.94rem;color:var(--cyan);margin:0 0 10px;"><i class="fa-solid fa-terminal"></i> Comandos Principais (clique para copiar)</h4>
+                <div class="guide-cmd-grid" style="margin:0 0 16px;">
+                    ${g.commands.map(([cmd, desc]) => `
+                        <div class="guide-cmd-item">
+                            <button class="cmd-copy-btn" onclick="copiarComando('${cmd.replace(/'/g, "\\'")}')">
+                                <span>${cmd.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <p class="guide-cmd-desc">${desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.07);font-size:0.8rem;color:var(--text-2);">
+                    <span><strong style="color:var(--gold-bright);"><i class="fa-solid fa-key"></i> Permissões:</strong> ${g.perms.join(' • ')}</span>
+                    ${g.placeholders ? `<span style="margin-left:auto;"><strong style="color:var(--cyan);">Placeholders:</strong> ${g.placeholders.map(ph => `<code style="color:var(--cyan);margin-left:4px;">${ph}</code>`).join('')}</span>` : ''}
+                </div>
+            `;
+        }
+
+        function renderPluginGuidesTabs() {
+            const pills = document.getElementById('pguide-pills');
+            const box = document.getElementById('pguide-content');
+            if (!pills || !box) return;
+            const list = PLUGINS_LIST.filter(p => p.guide);
+            pills.innerHTML = list.map(p => `
+                <button class="pguide-pill ${p.id === guiaPluginAtual ? 'active' : ''}" onclick="selecionarGuiaPlugin('${p.id}')">
+                    <i class="fa-solid ${p.icon}" style="margin-right:5px;"></i>${p.name}
+                </button>
+            `).join('');
+            const sel = list.find(p => p.id === guiaPluginAtual) || list[0];
+            box.innerHTML = buildPluginGuideHtml(sel);
+        }
+
+        function selecionarGuiaPlugin(id) {
+            guiaPluginAtual = id;
+            renderPluginGuidesTabs();
+        }
+
+        function trocarAbaGuia(aba, btn) {
+            document.querySelectorAll('.guide-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.getElementById('guia-pane-mapas').style.display = aba === 'mapas' ? 'block' : 'none';
+            document.getElementById('guia-pane-plugins').style.display = aba === 'plugins' ? 'block' : 'none';
+        }
+
+        function irParaGuiaMapas() {
+            const btnMapas = document.querySelectorAll('.guide-tab')[0];
+            trocarAbaGuia('mapas', btnMapas);
+            document.getElementById('guia-config').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function abrirGuiaModal(id) {
+            const p = PLUGINS_LIST.find(x => x.id === id);
+            if (!p || !p.guide) return;
+            document.getElementById('gm-title').innerText = `📘 Guia de Configuração — ${p.name}`;
+            document.getElementById('gm-body').innerHTML = buildPluginGuideHtml(p);
+            document.getElementById('guide-modal').style.display = 'flex';
+        }
+
+        function fecharGuiaModal() {
+            document.getElementById('guide-modal').style.display = 'none';
+        }
+
         renderPlugins();
+        renderMapasGuide();
+        renderPluginGuidesTabs();
 
         // ==================== TEXTURAS & MENUS (MOVIDO DO INÍCIO) ====================
         let MENUS_DATA = [];
