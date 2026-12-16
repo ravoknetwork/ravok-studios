@@ -217,7 +217,7 @@
             <div class="nav-section-label">💬 Discord</div>
             <a onclick="abrirAba('aba-visao', this)" class="nav-item"><i class="fa-solid fa-bolt"></i> Estrutura &amp; Console DC</a>
             <a onclick="abrirAba('aba-paineis', this)" class="nav-item"><i class="fa-solid fa-cubes"></i> Sistemas &amp; Modais DC</a>
-            <a onclick="abrirAba('aba-acoes', this)" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Eventos, Limpeza &amp; Staff-Log</a>
+            <a onclick="abrirAba('aba-acoes', this); carregarGaleria();" class="nav-item"><i class="fa-solid fa-wand-magic-sparkles"></i> Eventos, Limpeza &amp; Staff-Log</a>
             <a onclick="abrirAba('aba-criadores', this); carregarCriadores();" class="nav-item"><i class="fa-solid fa-video"></i> Criadores &amp; Chat Global</a>
             <a onclick="abrirAba('aba-uploads', this); carregarGaleria();" class="nav-item"><i class="fa-solid fa-images"></i> Galeria &amp; Banners</a>
             <a onclick="abrirAba('aba-cargos', this); carregarDadosDiscord();" class="nav-item"><i class="fa-solid fa-user-shield"></i> Cargos &amp; Equipe DC</a>
@@ -630,12 +630,91 @@
                     <button onclick="postJson('/acao', {tipo: 'limpar', canal_id: document.getElementById('limpar-canal').value, quantidade: document.getElementById('limpar-qtd').value})" class="btn btn-danger">Limpar Chat</button>
                 </div>
 
-                <div class="card">
-                    <div class="card-title">💬 Enviar Mensagem pelo Bot RAVOK</div>
-                    <div class="form-group"><label>Canal</label><select id="msg-canal" class="select-dark channel-select"></select></div>
-                    <div class="form-group"><label>Mensagem</label><textarea id="msg-texto" class="textarea-dark"></textarea></div>
-                    <div class="form-group"><label>Mencionar Cargo</label><select id="msg-cargos" class="select-dark role-select"></select></div>
-                    <button onclick="enviarMensagemSimples()" class="btn btn-primary">Enviar Mensagem</button>
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="card-title"><i class="fa-solid fa-paper-plane text-cyan"></i> Enviar Mensagem pelo Bot RAVOK</div>
+                    <div class="card-desc">Envie mensagens completas com texto fora do embed, título, cor, rodapé, menção de cargo e imagem (da Galeria, URL ou direto do seu PC).</div>
+
+                    <div class="grid-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label>Canal de Destino</label>
+                            <select id="msg-canal" class="select-dark channel-select"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mencionar Cargo (vai fora do embed para notificar)</label>
+                            <select id="msg-cargos" class="select-dark role-select"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mensagem Fora do Embed (opcional — aparece acima do cartão ou sozinha)</label>
+                        <textarea id="msg-conteudo-fora" class="textarea-dark" style="min-height: 68px;" placeholder="Ex: Atenção pessoal! Novidade acabando de sair no servidor..."></textarea>
+                    </div>
+
+                    <label style="display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; cursor: pointer; font-weight: 700; color: var(--cyan);">
+                        <input type="checkbox" id="msg-usar-embed" checked onchange="toggleCamposEmbedMsg()" style="width: 18px; height: 18px;">
+                        <span>Enviar dentro de um Embed (Cartão Visual com título, cor e rodapé)</span>
+                    </label>
+
+                    <div id="msg-embed-campos">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Título do Embed</label>
+                                <input type="text" id="msg-titulo" class="input-dark" placeholder="Ex: 📢 AVISO IMPORTANTE • REDE RAVOK">
+                            </div>
+                            <div class="form-group">
+                                <label>Cor da Barra Lateral</label>
+                                <div style="display: flex; gap: 8px; align-items: center;">
+                                    <input type="color" id="msg-cor" value="#f5c542" style="width: 48px; height: 38px; border: 1px solid var(--border-subtle); border-radius: 8px; background: transparent; cursor: pointer;">
+                                    <button type="button" onclick="document.getElementById('msg-cor').value='#f5c542'" class="btn btn-sm" style="background:#f5c542;color:#000;padding:6px 10px;">Ouro</button>
+                                    <button type="button" onclick="document.getElementById('msg-cor').value='#38d9ff'" class="btn btn-sm" style="background:#38d9ff;color:#000;padding:6px 10px;">Ciano</button>
+                                    <button type="button" onclick="document.getElementById('msg-cor').value='#22c55e'" class="btn btn-sm" style="background:#22c55e;color:#000;padding:6px 10px;">Verde</button>
+                                    <button type="button" onclick="document.getElementById('msg-cor').value='#ef4444'" class="btn btn-sm" style="background:#ef4444;color:#fff;padding:6px 10px;">Vermelho</button>
+                                    <button type="button" onclick="document.getElementById('msg-cor').value='#a855f7'" class="btn btn-sm" style="background:#a855f7;color:#fff;padding:6px 10px;">Roxo</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descrição / Mensagem do Embed</label>
+                            <textarea id="msg-texto" class="textarea-dark" style="min-height: 110px;" placeholder="Escreva o conteúdo principal da mensagem... (suporta **negrito**, *itálico*, listas e emojis)"></textarea>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Rodapé (Footer — opcional)</label>
+                                <input type="text" id="msg-footer" class="input-dark" placeholder="Ex: RAVOK STUDIOS • Rede Ravok">
+                            </div>
+                            <div class="form-group">
+                                <label>Miniatura / Thumbnail (canto direito — opcional)</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <select class="select-dark list-images-galeria" style="flex: 1;" onchange="if(this.value) document.getElementById('msg-thumb').value = this.value;"></select>
+                                    <input type="text" id="msg-thumb" class="input-dark" style="flex: 1;" placeholder="URL ou Galeria...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Imagem / Banner (puxe da Galeria, cole uma URL ou selecione do seu PC)</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                            <select id="msg-galeria-sel" class="select-dark list-images-galeria" style="flex: 1; min-width: 190px;" onchange="if(this.value){ document.getElementById('msg-imagem').value = this.value; atualizarPreviewMsgImg(); }"></select>
+                            <input type="text" id="msg-imagem" class="input-dark" style="flex: 1.4; min-width: 220px;" placeholder="https://... ou /uploads/..." oninput="atualizarPreviewMsgImg()">
+                            <label class="btn btn-cyan" style="margin: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                <i class="fa-solid fa-upload"></i> Do PC
+                                <input type="file" id="msg-arquivo-img" accept="image/png,image/jpeg,image/gif,image/webp" style="display: none;" onchange="selecionarArquivoMsg()">
+                            </label>
+                        </div>
+                        <div id="msg-img-preview-box" style="display: none; align-items: center; gap: 12px; padding: 10px 12px; background: rgba(0,0,0,0.35); border: 1px solid var(--border-subtle); border-radius: 10px;">
+                            <img id="msg-img-preview" src="" alt="Preview" style="max-height: 90px; max-width: 220px; border-radius: 8px; object-fit: cover;">
+                            <div style="flex: 1; font-size: 0.8rem; color: var(--text-muted);" id="msg-img-preview-info"></div>
+                            <button type="button" onclick="limparImagemMsg()" class="btn btn-danger btn-sm"><i class="fa-solid fa-xmark"></i> Remover</button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                        <button type="button" id="btn-enviar-msg-bot" onclick="enviarMensagemSimples()" class="btn btn-primary" style="flex: 1; min-width: 200px;"><i class="fa-solid fa-paper-plane"></i> Enviar Mensagem no Discord</button>
+                        <button type="button" onclick="limparFormularioMsg()" class="btn btn-sm" style="background: rgba(255,255,255,0.07); color: #fff; padding: 0 18px;"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -644,13 +723,17 @@
         <div id="aba-uploads" class="secao-aba">
             <div class="card">
                 <div class="card-title"><i class="fa-solid fa-cloud-arrow-up text-cyan"></i> Hospedar Imagem na Galeria do Bot</div>
-                <div style="display: flex; gap: 12px;">
-                    <input type="file" id="arquivo-img" class="input-dark" style="flex: 2;">
-                    <button onclick="hospedarImagem()" class="btn btn-cyan" style="flex: 1; margin: 0;">Fazer Upload</button>
+                <div class="card-desc">Envie banners, logos ou prints (PNG, JPG, GIF ou WEBP até 10 MB). As imagens ficam hospedadas em HTTPS e aparecem automaticamente nos seletores de mensagens e lives!</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+                    <input type="file" id="arquivo-img" accept="image/png,image/jpeg,image/gif,image/webp" class="input-dark" style="flex: 2; min-width: 220px;">
+                    <button type="button" id="btn-upload-galeria" onclick="hospedarImagem()" class="btn btn-cyan" style="flex: 1; min-width: 160px; margin: 0;"><i class="fa-solid fa-upload"></i> Fazer Upload</button>
                 </div>
             </div>
             <div class="card">
-                <div class="card-title">🖼️ Galeria de Banners & Mídias</div>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+                    <div class="card-title" style="margin: 0;">🖼️ Galeria de Banners &amp; Mídias <span id="galeria-count" style="font-size:0.82rem;color:var(--cyan);font-weight:700;margin-left:6px;"></span></div>
+                    <button type="button" onclick="carregarGaleria()" class="btn btn-sm btn-cyan"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+                </div>
                 <div class="galeria-grid" id="box-galeria"></div>
             </div>
         </div>
@@ -1513,53 +1596,247 @@
             });
         }
 
-        function enviarMensagemSimples() {
-            const cargo = document.getElementById('msg-cargos').value;
-            postJson("/acao", {
-                tipo: "enviar_mensagem",
-                canal_id: document.getElementById('msg-canal').value,
-                texto: document.getElementById('msg-texto').value,
-                cargos: [cargo]
+        let msgImagemBase64 = null;
+        let msgImagemNome = null;
+
+        function lerArquivoComoDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
+                reader.readAsDataURL(file);
             });
         }
 
-        async function carregarGaleria() {
-            try {
-                const r = await fetch(`${API_URL}/galeria`, {headers: getAuthHeaders()});
-                const data = await r.json();
-                const box = document.getElementById('box-galeria');
-                box.innerHTML = '';
-                const selects = document.querySelectorAll('.list-images-galeria');
-                selects.forEach(s => s.innerHTML = '<option value="">Puxar da Galeria...</option>');
-                if (data.imagens) {
-                    data.imagens.forEach(img => {
-                        box.innerHTML += `
-                            <div class="galeria-item">
-                                <img src="${img.url}">
-                                <input type="text" id="ren-${img.nome}" value="${img.nome}" class="input-dark" style="font-size: 0.72rem; padding: 5px;">
-                                <div style="display:flex; gap:5px; justify-content:center;">
-                                    <button onclick="postJson('/renomear_imagem', {antigo:'${img.nome}', novo:document.getElementById('ren-${img.nome}').value}); setTimeout(carregarGaleria, 500);" class="btn btn-success btn-sm"><i class="fa-solid fa-check"></i></button>
-                                    <button onclick="copiarTexto('${img.url}')" class="btn btn-cyan btn-sm"><i class="fa-solid fa-link"></i></button>
-                                    <button onclick="fetch('${API_URL}/galeria', {method:'DELETE', headers:getAuthHeaders(), body:JSON.stringify({nome:'${img.nome}'})}); setTimeout(carregarGaleria, 500);" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
-                                </div>
-                            </div>
-                        `;
-                        selects.forEach(s => s.innerHTML += `<option value="${img.url}">${img.nome}</option>`);
-                    });
-                }
-            } catch (e) {}
+        async function uploadImagemParaGaleria(file) {
+            if (!file) throw new Error('Selecione uma imagem!');
+            if (file.size > 10 * 1024 * 1024) throw new Error('Imagem muito grande (máx 10 MB).');
+            const dataUrl = await lerArquivoComoDataUrl(file);
+            const r = await fetch(`${API_URL}/upload`, {
+                method: 'POST',
+                headers: getAuthHeaders(),
+                body: JSON.stringify({ nome: file.name, dataUrl })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(d.erro || `Erro HTTP ${r.status}`);
+            return d;
         }
 
-        function hospedarImagem() {
-            const file = document.getElementById('arquivo-img').files[0];
-            if (!file) return showToast("Selecione uma imagem!", "error");
-            const fd = new FormData();
-            fd.append("imagem", file);
-            fetch(`${API_URL}/upload`, {
-                method: 'POST',
-                headers: getAuthHeaders(true),
-                body: fd
-            }).then(() => { showToast("Upload concluído!"); carregarGaleria(); });
+        function toggleCamposEmbedMsg() {
+            const on = document.getElementById('msg-usar-embed').checked;
+            document.getElementById('msg-embed-campos').style.display = on ? 'block' : 'none';
+        }
+
+        function atualizarPreviewMsgImg() {
+            const url = (document.getElementById('msg-imagem').value || '').trim();
+            const box = document.getElementById('msg-img-preview-box');
+            const img = document.getElementById('msg-img-preview');
+            const info = document.getElementById('msg-img-preview-info');
+            if (msgImagemBase64) {
+                img.src = msgImagemBase64;
+                info.innerText = `Arquivo local selecionado: ${msgImagemNome} (será anexado direto no Discord)`;
+                box.style.display = 'flex';
+            } else if (url) {
+                img.src = url;
+                info.innerText = `Imagem selecionada: ${url}`;
+                box.style.display = 'flex';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+        async function selecionarArquivoMsg() {
+            const input = document.getElementById('msg-arquivo-img');
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('Imagem muito grande (máx 10 MB).', 'error');
+                input.value = '';
+                return;
+            }
+            try {
+                msgImagemBase64 = await lerArquivoComoDataUrl(file);
+                msgImagemNome = file.name;
+                document.getElementById('msg-imagem').value = '';
+                atualizarPreviewMsgImg();
+                showToast(`Imagem "${file.name}" anexada!`);
+            } catch (e) {
+                showToast('Não foi possível ler a imagem.', 'error');
+            }
+        }
+
+        function limparImagemMsg() {
+            msgImagemBase64 = null;
+            msgImagemNome = null;
+            document.getElementById('msg-imagem').value = '';
+            const sel = document.getElementById('msg-galeria-sel');
+            if (sel) sel.value = '';
+            const inp = document.getElementById('msg-arquivo-img');
+            if (inp) inp.value = '';
+            atualizarPreviewMsgImg();
+        }
+
+        function limparFormularioMsg() {
+            document.getElementById('msg-conteudo-fora').value = '';
+            document.getElementById('msg-titulo').value = '';
+            document.getElementById('msg-texto').value = '';
+            document.getElementById('msg-footer').value = '';
+            document.getElementById('msg-thumb').value = '';
+            document.getElementById('msg-cargos').value = '';
+            limparImagemMsg();
+        }
+
+        async function enviarMensagemSimples() {
+            const btn = document.getElementById('btn-enviar-msg-bot');
+            const canal_id = document.getElementById('msg-canal').value;
+            const cargo = document.getElementById('msg-cargos').value;
+            const usar_embed = document.getElementById('msg-usar-embed').checked;
+            const conteudo_fora = document.getElementById('msg-conteudo-fora').value;
+            const titulo = document.getElementById('msg-titulo').value;
+            const texto = document.getElementById('msg-texto').value;
+            const cor = document.getElementById('msg-cor').value;
+            const footer = document.getElementById('msg-footer').value;
+            const url_imagem = document.getElementById('msg-imagem').value;
+            const url_thumb = document.getElementById('msg-thumb').value;
+
+            if (!canal_id) return showToast('Selecione um canal!', 'error');
+            if (!conteudo_fora.trim() && !titulo.trim() && !texto.trim() && !url_imagem.trim() && !msgImagemBase64) {
+                return showToast('Escreva uma mensagem, título ou selecione uma imagem!', 'error');
+            }
+
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...'; }
+            try {
+                const r = await fetch(`${API_URL}/acao`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({
+                        tipo: 'enviar_mensagem',
+                        canal_id,
+                        cargos: cargo ? [cargo] : [],
+                        usar_embed,
+                        conteudo_fora,
+                        titulo,
+                        texto,
+                        cor,
+                        footer,
+                        url_imagem,
+                        url_thumb,
+                        imagem_base64: msgImagemBase64,
+                        imagem_nome: msgImagemNome
+                    })
+                });
+                const d = await r.json().catch(() => ({}));
+                if (r.ok) {
+                    showToast(d.mensagem || 'Mensagem enviada no Discord!');
+                } else {
+                    showToast(d.erro || 'Erro ao enviar mensagem.', 'error');
+                }
+            } catch (e) {
+                showToast('Falha de conexão com o bot.', 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Mensagem no Discord'; }
+            }
+        }
+
+        async function carregarGaleria() {
+            const box = document.getElementById('box-galeria');
+            const cnt = document.getElementById('galeria-count');
+            try {
+                const r = await fetch(`${API_URL}/galeria`, { headers: getAuthHeaders() });
+                const data = await r.json();
+                if (!r.ok) {
+                    if (box) box.innerHTML = `<div style="grid-column:1/-1;color:#f87171;padding:12px;">Erro ao carregar galeria: ${data.erro || r.status}</div>`;
+                    return;
+                }
+                const imgs = data.imagens || [];
+                if (cnt) cnt.innerText = `(${imgs.length} ${imgs.length === 1 ? 'imagem' : 'imagens'})`;
+                const selects = document.querySelectorAll('.list-images-galeria');
+                selects.forEach(s => s.innerHTML = '<option value="">🖼️ Puxar da Galeria...</option>');
+                if (!box) return;
+                if (imgs.length === 0) {
+                    box.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--text-muted);">Nenhuma imagem na galeria ainda. Use o botão acima para fazer o primeiro upload!</div>`;
+                    return;
+                }
+                box.innerHTML = imgs.map((img, idx) => {
+                    const kb = img.tamanho ? `${Math.max(1, Math.round(img.tamanho / 1024))} KB` : '';
+                    const copyUrl = img.publicUrl || (window.location.origin + img.url);
+                    const safeNome = img.nome.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    const safeUrl = copyUrl.replace(/'/g, "\\'");
+                    return `
+                        <div class="galeria-item">
+                            <img src="${img.url}" alt="${safeNome}" loading="lazy" onerror="this.style.opacity='0.3'">
+                            <div style="font-size:0.7rem;color:var(--text-muted);margin:6px 0 4px;">${kb}</div>
+                            <input type="text" id="ren-idx-${idx}" value="${safeNome}" class="input-dark" style="font-size: 0.74rem; padding: 6px; margin-bottom: 8px;">
+                            <div style="display:flex; gap:6px; justify-content:center;">
+                                <button type="button" title="Salvar novo nome" onclick="renomearImagemGaleria('${safeNome}', 'ren-idx-${idx}')" class="btn btn-success btn-sm"><i class="fa-solid fa-check"></i></button>
+                                <button type="button" title="Copiar link HTTPS" onclick="copiarTexto('${safeUrl}')" class="btn btn-cyan btn-sm"><i class="fa-solid fa-link"></i></button>
+                                <button type="button" title="Excluir imagem" onclick="excluirImagemGaleria('${safeNome}')" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                imgs.forEach(img => {
+                    const optVal = img.publicUrl || img.url;
+                    selects.forEach(s => s.innerHTML += `<option value="${optVal}">${img.nome}</option>`);
+                });
+            } catch (e) {
+                if (box) box.innerHTML = `<div style="grid-column:1/-1;color:#f87171;padding:12px;">Falha ao conectar com a API da galeria.</div>`;
+            }
+        }
+
+        async function renomearImagemGaleria(antigo, inputId) {
+            const novo = (document.getElementById(inputId)?.value || '').trim();
+            if (!novo || novo === antigo) return;
+            try {
+                const r = await fetch(`${API_URL}/renomear_imagem`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ antigo, novo })
+                });
+                const d = await r.json().catch(() => ({}));
+                if (r.ok) {
+                    showToast(d.mensagem || 'Imagem renomeada!');
+                    carregarGaleria();
+                } else {
+                    showToast(d.erro || 'Erro ao renomear.', 'error');
+                }
+            } catch (e) { showToast('Erro de conexão ao renomear.', 'error'); }
+        }
+
+        async function excluirImagemGaleria(nome) {
+            if (!confirm(`Remover "${nome}" da galeria?`)) return;
+            try {
+                const r = await fetch(`${API_URL}/galeria`, {
+                    method: 'DELETE',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ nome })
+                });
+                const d = await r.json().catch(() => ({}));
+                if (r.ok) {
+                    showToast(d.mensagem || 'Imagem removida!');
+                    carregarGaleria();
+                } else {
+                    showToast(d.erro || 'Erro ao remover imagem.', 'error');
+                }
+            } catch (e) { showToast('Erro de conexão ao remover.', 'error'); }
+        }
+
+        async function hospedarImagem() {
+            const inp = document.getElementById('arquivo-img');
+            const btn = document.getElementById('btn-upload-galeria');
+            const file = inp.files && inp.files[0];
+            if (!file) return showToast('Selecione uma imagem!', 'error');
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...'; }
+            try {
+                const d = await uploadImagemParaGaleria(file);
+                showToast(d.mensagem || 'Upload concluído!');
+                inp.value = '';
+                await carregarGaleria();
+            } catch (e) {
+                showToast(e.message || 'Erro no upload!', 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-upload"></i> Fazer Upload'; }
+            }
         }
 
         async function carregarUsuarios() {
@@ -1712,24 +1989,16 @@
         async function uploadBannerCriador() {
             const input = document.getElementById('criador-banner-upload');
             if (!input.files || !input.files[0]) return;
-            const fd = new FormData();
-            fd.append('imagem', input.files[0]);
             try {
-                const res = await fetch(`${API_URL}/upload`, {
-                    method: 'POST',
-                    headers: getAuthHeaders(true),
-                    body: fd
-                });
-                const d = await res.json();
-                if (res.ok && d.url) {
-                    document.getElementById('criador-banner').value = d.url;
+                const d = await uploadImagemParaGaleria(input.files[0]);
+                const bannerUrl = d.publicUrl || d.url;
+                if (bannerUrl) {
+                    document.getElementById('criador-banner').value = bannerUrl;
                     atualizarPreviewBanner();
                     await carregarGaleriaBannersCriador();
                     showToast('Banner enviado para a Galeria e selecionado!');
-                } else {
-                    showToast(d.erro || 'Erro ao enviar banner', 'error');
                 }
-            } catch (e) { showToast('Falha no upload do banner', 'error'); }
+            } catch (e) { showToast(e.message || 'Falha no upload do banner', 'error'); }
             input.value = '';
         }
 
