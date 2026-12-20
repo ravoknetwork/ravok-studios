@@ -3,8 +3,8 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "http://bots-01.magnohost.com.br:25746/api/:path*"
+      "source": "/api/((?!stripe/).*)",
+      "destination": "http://bots-01.magnohost.com.br:25746/api/$1"
     },
     {
       "source": "/uploads/:path*",

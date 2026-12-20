@@ -1017,13 +1017,22 @@
         </div>
         <div class="drawer-body" id="cart-items-list"></div>
         <div class="drawer-foot">
+            <div style="margin-bottom:10px;">
+                <input type="email" id="mc-email-input" placeholder="E-mail para recibo (opcional)" autocomplete="email"
+                    style="width:100%;padding:9px 12px;border-radius:10px;background:rgba(5,8,18,0.85);border:1px solid var(--border-2);color:var(--text-1);font-size:0.82rem;outline:none;">
+            </div>
             <div class="drawer-total">
                 <span style="color:var(--text-2);font-weight:700;">Total do Pedido</span>
                 <span id="cart-total">R$ 0,00</span>
             </div>
-            <button class="btn-rvk btn-rvk-gold" style="width:100%;" onclick="finalizarPedido()">
-                <i class="fa-solid fa-check-double"></i> Finalizar Pedido & Pagar
-            </button>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+                <button class="btn-rvk btn-rvk-gold" style="width:100%;" onclick="finalizarPedido('pix')">
+                    <i class="fa-solid fa-qrcode"></i> Pagar com PIX (QR Code na Hora)
+                </button>
+                <button class="btn-rvk" style="width:100%;background:linear-gradient(135deg,#635bff,#4f46e5);color:#fff;border:1px solid rgba(255,255,255,0.16);" onclick="finalizarPedido('checkout')">
+                    <i class="fa-solid fa-credit-card"></i> Pagar com Cartão / Link (Stripe)
+                </button>
+            </div>
             <p id="cart-feedback" style="font-size:0.78rem; color:var(--cyan); margin-top:10px; text-align:center; line-height:1.45;"></p>
         </div>
     </aside>
@@ -1189,6 +1198,7 @@
         }
 
         function fecharDetalhe() {
+            if (typeof pararPollPix === 'function') pararPollPix();
             document.getElementById('detail-modal').style.display = 'none';
         }
 
@@ -1257,55 +1267,129 @@
         }
 
         let ultimoResumoPedido = '';
+        let pixCodigoAtual = '';
+        let pixPollTimer = null;
+
+        function pararPollPix() {
+            if (pixPollTimer) {
+                clearInterval(pixPollTimer);
+                pixPollTimer = null;
+            }
+        }
+
+        function copiarCodigoPix() {
+            if (!pixCodigoAtual) return;
+            navigator.clipboard?.writeText(pixCodigoAtual).catch(() => {});
+            showToast('Código PIX Copia e Cola copiado! Abra o app do seu banco.');
+        }
 
         function copiarResumoPedido() {
             if (!ultimoResumoPedido) return;
             navigator.clipboard?.writeText(ultimoResumoPedido);
-            showToast('Resumo do pedido copiado! Cole no canal #📩｜ajuda do Discord.');
+            showToast('Resumo do pedido copiado!');
         }
 
-        function abrirModalPedido(idPed, nick, flatItems, total, offlineFallback = false) {
+        function abrirModalConfirmado(orderId, nick, itensTexto) {
+            pararPollPix();
+            document.getElementById('detail-content').innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="width:40px;height:40px;border-radius:12px;background:rgba(34,197,94,0.18);border:1px solid rgba(34,197,94,0.5);color:#4ade80;display:flex;align-items:center;justify-content:center;font-size:1.25rem;"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <div style="font-size:0.72rem;color:#4ade80;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">Pagamento Aprovado via Stripe</div>
+                            <h3 class="font-display" style="font-size:1.25rem;color:var(--gold-bright);margin:0;">${orderId || 'Pedido Confirmado'}</h3>
+                        </div>
+                    </div>
+                    <button class="drawer-close" onclick="fecharDetalhe()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div style="background:rgba(5,8,18,0.85);border:1px solid rgba(34,197,94,0.28);border-radius:14px;padding:15px;margin-bottom:14px;font-size:0.86rem;line-height:1.6;">
+                    <div><span style="color:var(--text-3);">Jogador:</span> <strong style="color:var(--text-1);">${nick || 'Seu Nick'}</strong></div>
+                    ${itensTexto ? `<div><span style="color:var(--text-3);">Itens:</span> <strong style="color:var(--text-1);">${itensTexto}</strong></div>` : ''}
+                    <div style="margin-top:8px;color:#86efac;font-weight:700;">
+                        <i class="fa-solid fa-box-open"></i> Seus itens já foram enviados para a entrega automática no servidor!
+                    </div>
+                </div>
+                <div style="background:rgba(56,217,255,0.08);border:1px solid rgba(56,217,255,0.25);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:0.84rem;color:var(--text-2);line-height:1.55;">
+                    Entre no servidor da <strong>Rede Ravok</strong> e digite <strong style="color:var(--gold-bright);">/resgatar</strong> ou <strong style="color:var(--gold-bright);">/correio</strong> para coletar tudo na hora!
+                </div>
+                <button class="btn-rvk btn-rvk-gold" style="width:100%;" onclick="fecharDetalhe()">Continuar na Loja</button>
+            `;
+            document.getElementById('detail-modal').style.display = 'flex';
+        }
+
+        function abrirModalPixStripe(d, nick, flatItems, total) {
+            pararPollPix();
+            pixCodigoAtual = d.pix?.copyPaste || '';
+            const itensTxt = flatItems.map(p => p.name).join(', ');
+            const qrImg = d.pix?.imageUrlPng || d.pix?.imageUrlSvg || '';
+            const hostedUrl = d.pix?.hostedUrl || '';
+
+            document.getElementById('detail-content').innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="width:36px;height:36px;border-radius:10px;background:rgba(56,217,255,0.16);border:1px solid rgba(56,217,255,0.4);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-size:1.1rem;"><i class="fa-solid fa-qrcode"></i></span>
+                        <div>
+                            <div style="font-size:0.72rem;color:var(--cyan);font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">Pagar com PIX • Stripe</div>
+                            <h3 class="font-display" style="font-size:1.18rem;color:var(--gold-bright);margin:0;">${d.orderId} • ${formatBRL(total)}</h3>
+                        </div>
+                    </div>
+                    <button class="drawer-close" onclick="fecharDetalhe()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div style="display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:center;background:rgba(5,8,18,0.88);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;margin-bottom:12px;">
+                    <div style="background:#fff;border-radius:12px;padding:8px;display:flex;align-items:center;justify-content:center;min-height:174px;">
+                        ${qrImg ? `<img src="${qrImg}" alt="QR Code PIX" style="width:166px;height:166px;display:block;">` : `<span style="color:#111;font-size:0.8rem;">Use o botão Copiar PIX</span>`}
+                    </div>
+                    <div style="font-size:0.82rem;color:var(--text-2);line-height:1.55;">
+                        <div style="margin-bottom:6px;"><strong style="color:var(--text-1);">1.</strong> Abra o app do seu banco e escolha pagar com <strong style="color:var(--cyan);">PIX</strong>.</div>
+                        <div style="margin-bottom:6px;"><strong style="color:var(--text-1);">2.</strong> Escaneie o QR Code ao lado ou cole o código abaixo.</div>
+                        <div><strong style="color:var(--text-1);">3.</strong> Assim que pagar, a entrega chega no <strong style="color:var(--gold-bright);">/resgatar</strong> e <strong style="color:var(--gold-bright);">/correio</strong> em segundos!</div>
+                        <div id="pix-status-badge" style="margin-top:10px;padding:6px 10px;border-radius:8px;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.3);color:#fde047;font-weight:700;font-size:0.78rem;">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Aguardando pagamento para ${nick}...
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    ${pixCodigoAtual ? `<button class="btn-rvk btn-rvk-gold" style="width:100%;" onclick="copiarCodigoPix()"><i class="fa-regular fa-copy"></i> Copiar código PIX (Copia e Cola)</button>` : ''}
+                    ${hostedUrl ? `<a href="${hostedUrl}" target="_blank" rel="noopener" class="btn-rvk" style="width:100%;background:rgba(99,91,255,0.22);color:#c7d2fe;border:1px solid rgba(99,91,255,0.45);"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir página PIX da Stripe (ou simular no Sandbox)</a>` : ''}
+                </div>
+            `;
+            document.getElementById('detail-modal').style.display = 'flex';
+
+            if (d.paymentIntentId) {
+                pixPollTimer = setInterval(async () => {
+                    try {
+                        const r = await fetch(`/api/stripe/status?payment_intent=${encodeURIComponent(d.paymentIntentId)}`);
+                        const st = await r.json();
+                        if (st.paid) {
+                            abrirModalConfirmado(st.orderId || d.orderId, st.nick || nick, itensTxt);
+                            showToast('Pagamento PIX confirmado! Entrega liberada no servidor!');
+                        }
+                    } catch (_) {}
+                }, 4000);
+            }
+        }
+
+        function abrirModalPedidoFallback(idPed, nick, flatItems, total, reasonMsg) {
             const resumo = `PEDIDO ${idPed} | Nick: ${nick} | Itens: ${flatItems.map(p => p.name).join(', ')} | Total: ${formatBRL(total)}`;
             ultimoResumoPedido = resumo;
             navigator.clipboard?.writeText(resumo).catch(() => {});
 
             document.getElementById('detail-content').innerHTML = `
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                    <div style="display:flex;align-items:center;gap:10px;">
-                        <span style="width:36px;height:36px;border-radius:10px;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.4);color:#4ade80;display:flex;align-items:center;justify-content:center;font-size:1.1rem;"><i class="fa-solid fa-check"></i></span>
-                        <div>
-                            <div style="font-size:0.72rem;color:var(--cyan);font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">${offlineFallback ? 'Resumo Gerado' : 'Pedido Registrado'}</div>
-                            <h3 class="font-display" style="font-size:1.25rem;color:var(--gold-bright);margin:0;">${idPed}</h3>
-                        </div>
+                    <div>
+                        <div style="font-size:0.72rem;color:var(--cyan);font-weight:800;letter-spacing:0.08em;text-transform:uppercase;">Checkout Alternativo</div>
+                        <h3 class="font-display" style="font-size:1.25rem;color:var(--gold-bright);margin:0;">${idPed}</h3>
                     </div>
                     <button class="drawer-close" onclick="fecharDetalhe()"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-
-                <div style="background:rgba(5,8,18,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;margin-bottom:14px;font-size:0.85rem;">
-                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-                        <span style="color:var(--text-3);">Nick Minecraft:</span>
-                        <strong style="color:var(--text-1);">${nick}</strong>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-                        <span style="color:var(--text-3);">Itens (${flatItems.length}):</span>
-                        <strong style="color:var(--text-1);text-align:right;max-width:65%;">${flatItems.map(p => p.name).join(', ')}</strong>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07);">
-                        <span style="color:var(--text-2);font-weight:700;">Total via PIX:</span>
-                        <strong style="color:var(--gold-bright);font-size:1.05rem;">${formatBRL(total)}</strong>
-                    </div>
+                <div style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:12px;padding:12px;margin-bottom:14px;font-size:0.82rem;color:#fde68a;">
+                    ⚠️ ${reasonMsg || 'Checkout automático indisponível no momento.'}
                 </div>
-
-                <div style="background:rgba(56,217,255,0.08);border:1px solid rgba(56,217,255,0.25);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:0.82rem;color:var(--text-2);line-height:1.55;">
-                    <strong style="color:var(--cyan);display:block;margin-bottom:4px;"><i class="fa-solid fa-envelope-open-text"></i> Como receber no /correio:</strong>
-                    1. Clique abaixo para entrar no Discord e cole o pedido em <strong>#📩｜𝗮𝗷𝘂𝗱𝗮</strong> para pagar via PIX.<br>
-                    2. Assim que a Staff aprovar, seus itens chegam direto na sua Caixa de Correio.<br>
-                    3. No servidor, digite <strong style="color:var(--gold-bright);">/correio</strong> e clique no pacote para resgatar!
-                </div>
-
                 <div style="display:flex;flex-direction:column;gap:10px;">
                     <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="btn-rvk btn-rvk-discord" style="width:100%;">
-                        <i class="fa-brands fa-discord"></i> Abrir Discord & Finalizar PIX
+                        <i class="fa-brands fa-discord"></i> Finalizar no Discord
                     </a>
                     <button class="btn-rvk" style="width:100%;background:rgba(255,255,255,0.06);color:var(--text-1);border:1px solid var(--border-2);" onclick="copiarResumoPedido()">
                         <i class="fa-regular fa-copy"></i> Copiar Resumo do Pedido
@@ -1315,7 +1399,7 @@
             document.getElementById('detail-modal').style.display = 'flex';
         }
 
-        async function finalizarPedido() {
+        async function finalizarPedido(mode = 'pix') {
             if (!carrinho.length) return showToast('Adicione pelo menos um item ao carrinho!');
             const nick = document.getElementById('mc-nick-input').value.trim();
             if (!nick) {
@@ -1323,39 +1407,67 @@
                 document.getElementById('mc-nick-input').focus();
                 return showToast('Digite seu nick do Minecraft antes de finalizar!');
             }
+            const email = (document.getElementById('mc-email-input')?.value || '').trim();
             const fb = document.getElementById('cart-feedback');
-            fb.innerText = 'Registrando pedido na Rede Ravok...';
+            fb.innerText = mode === 'pix' ? 'Gerando QR Code PIX na Stripe...' : 'Abrindo Stripe Checkout seguro...';
+
             const flatItems = [];
             carrinho.forEach(it => { for (let i = 0; i < it.qty; i++) flatItems.push(it.prod); });
             const totalCalc = flatItems.reduce((a, p) => a + (Number(p.price) || 0), 0);
+            const payloadItems = carrinho.map(it => ({ id: it.prod.id, qty: it.qty }));
+            const idemKey = (crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()));
 
             try {
-                const r = await fetch('/api/orders/manual', {
+                const r = await fetch('/api/stripe/create-checkout', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ nick, items: flatItems })
+                    body: JSON.stringify({ nick, email, mode, items: payloadItems, idempotencyKey: idemKey })
                 });
                 const d = await r.json();
-                if (d.status === 'sucesso' && d.order) {
-                    const idPed = d.order.id;
+                if (r.ok && d.status === 'sucesso') {
                     carrinho = [];
                     document.getElementById('cart-count').innerText = '0';
                     renderDrawer();
                     fecharCarrinho();
-                    abrirModalPedido(idPed, nick, flatItems, d.order.total, false);
-                    showToast(`Pedido ${idPed} criado e copiado!`);
-                } else {
-                    fb.innerText = '⚠️ ' + (d.erro || 'Erro ao registrar pedido');
+
+                    if (mode === 'checkout' && d.url) {
+                        window.location.href = d.url;
+                        return;
+                    }
+                    abrirModalPixStripe(d, nick, flatItems, totalCalc);
+                    showToast(`PIX ${d.orderId} gerado! Escaneie o QR Code.`);
+                    return;
                 }
-            } catch (_) {
-                const localId = 'PED-' + Math.floor(100000 + Math.random() * 900000);
-                carrinho = [];
-                document.getElementById('cart-count').innerText = '0';
-                renderDrawer();
-                fecharCarrinho();
-                abrirModalPedido(localId, nick, flatItems, totalCalc, true);
-                showToast('Resumo do pedido copiado para enviar no Discord!');
+                fb.innerText = '⚠️ ' + (d.erro || 'Erro ao iniciar pagamento Stripe.');
+            } catch (err) {
+                abrirModalPedidoFallback('PED-OFFLINE', nick, flatItems, totalCalc, err?.message || 'Falha de conexão.');
             }
+        }
+
+        async function verificarRetornoStripe() {
+            const params = new URLSearchParams(window.location.search);
+            const st = params.get('stripe_status');
+            const sessionId = params.get('session_id');
+            const orderId = params.get('order_id');
+            if (!st) return;
+
+            if (st === 'cancel') {
+                showToast('Pagamento cancelado. Seus itens continuam disponíveis na loja.');
+            } else if (st === 'success' && sessionId) {
+                showToast('Confirmando pagamento na Stripe...');
+                try {
+                    const r = await fetch(`/api/stripe/status?session_id=${encodeURIComponent(sessionId)}`);
+                    const d = await r.json();
+                    if (d.paid) {
+                        abrirModalConfirmado(d.orderId || orderId, d.nick, '');
+                    } else {
+                        showToast('Pagamento em processamento. Assim que aprovar, chega no /resgatar!');
+                    }
+                } catch (_) {
+                    showToast('Pagamento recebido! Digite /resgatar no servidor em alguns segundos.');
+                }
+            }
+            window.history.replaceState({}, '', '/loja');
         }
 
         async function carregarCatalogo() {
@@ -1392,6 +1504,7 @@
         }
 
         carregarCatalogo();
+        verificarRetornoStripe();
     </script>
 </body>
 </html>
