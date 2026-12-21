@@ -1195,6 +1195,46 @@
                 }
             },
             {
+                id: 'ravok-minas',
+                cat: 'gameplay',
+                name: 'RavokMinas',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • Nativo',
+                badge: 'NOVO',
+                icon: 'fa-gem',
+                price: 39.90,
+                oldPrice: 54.90,
+                desc: 'Plugin nativo de mineração e exploração para áreas como Nidavellir e cavernas customizadas: regeneração inteligente de minérios por tempo, baús de tesouro com loot aleatório por peso e spawners de mobs guardiões por zona.',
+                features: [
+                    'Regeneração automática de minérios e blocos dentro de regiões demarcadas (/minas varinha)',
+                    'Compatível com Fortuna, Toque Suave e encantamentos do ExcellentEnchants, restaurando pendentes ao desligar',
+                    'Baús de tesouro com reabastecimento periódico e loot aleatório configurável (config.yml)',
+                    'Spawners de mobs guardiões por zona com limite vivo, nome customizado, vida e ativação por proximidade'
+                ],
+                cmds: ['/minas', '/minas varinha', '/minas criar', '/minas bau', '/minas mob'],
+                guide: {
+                    file: 'plugins/RavokMinas/config.yml + GUIA.md',
+                    summary: 'Crie minas regeneráveis, baús com loot aleatório e spawners de mobs guardiões em áreas como Nidavellir com persistência assíncrona zero-lag.',
+                    steps: [
+                        'Pegue a varinha com /minas varinha e marque Pos1 (Botão Esquerdo) e Pos2 (Botão Direito), ou use /minas pos1 e /minas pos2.',
+                        'Crie a região com /minas criar nidavellir (já aplica os minérios padrão do config.yml e protege a estrutura).',
+                        'Use /minas bloco <mina> add <MATERIAL> <segundos> para personalizar blocos ou tempos de regeneração.',
+                        'Olhe para um baú e use /minas bau add <mina> (ou /minas bau scan <mina>) para ativar loot aleatório automático.',
+                        'Adicione guardiões na posição atual com /minas mob add <mina> <ENTIDADE> <max> <segundos> [nome] [vida].'
+                    ],
+                    commands: [
+                        ['/minas varinha', 'Entrega o Bastão de Demarcação Pos1/Pos2'],
+                        ['/minas criar <nome>', 'Cria uma área de mina na seleção atual'],
+                        ['/minas bloco <mina> add <MAT> [seg]', 'Define minério/bloco e tempo de respawn'],
+                        ['/minas bau <add|scan|refill> <mina>', 'Registra e reabastece baús com loot aleatório'],
+                        ['/minas mob add <mina> <MOB> <max> <seg>', 'Cria ponto de spawn de guardiões na mina'],
+                        ['/minas regen <mina|todas>', 'Regenera blocos e baús imediatamente'],
+                        ['/minas bypass', 'Ativa/desativa modo construtor dentro da mina']
+                    ],
+                    perms: ['ravok.minas.admin (padrão OP) — Controle total do /minas']
+                }
+            },
+            {
                 id: 'ravok-cidades',
                 cat: 'gameplay',
                 name: 'RavokCidades',
