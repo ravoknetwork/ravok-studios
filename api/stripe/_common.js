@@ -233,6 +233,7 @@ async function fulfillPaidPayment(stripe, { paymentIntentId, orderId, nick, comp
 module.exports = {
   getStripe,
   getBaseUrl,
+  readCatalogMap,
   resolveCartItems,
   createPendingOrderOnBot,
   fulfillPaidPayment
