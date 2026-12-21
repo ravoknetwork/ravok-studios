@@ -1195,43 +1195,46 @@
                 }
             },
             {
-                id: 'ravok-minas',
+                id: 'ravok-dimensoes',
                 cat: 'gameplay',
-                name: 'RavokMinas',
+                name: 'RavokDimensões',
                 ver: 'v1.0.0',
                 plat: 'Paper 1.21+ • Nativo',
                 badge: 'NOVO',
-                icon: 'fa-gem',
-                price: 39.90,
-                oldPrice: 54.90,
-                desc: 'Plugin nativo de mineração e exploração para áreas como Nidavellir e cavernas customizadas: regeneração inteligente de minérios por tempo, baús de tesouro com loot aleatório por peso e spawners de mobs guardiões por zona.',
+                icon: 'fa-portal-enter',
+                price: 49.90,
+                oldPrice: 69.90,
+                desc: 'Plugin unificado de Dimensões, Spawns Protegidos, PvP por Mundo, Arena PvP, RTP via NPC e Mineração Regenerável (Nidavellir, Nether e The End) com proteção Pos1/Pos2 via Cajado, baús de loot aleatório e mobs guardiões.',
                 features: [
-                    'Regeneração automática de minérios e blocos dentro de regiões demarcadas (/minas varinha)',
-                    'Compatível com Fortuna, Toque Suave e encantamentos do ExcellentEnchants, restaurando pendentes ao desligar',
-                    'Baús de tesouro com reabastecimento periódico e loot aleatório configurável (config.yml)',
-                    'Spawners de mobs guardiões por zona com limite vivo, nome customizado, vida e ativação por proximidade'
+                    'Spawns individuais por dimensão (Nidavellir, Nether, The End e Arena PvP) conectados direto ao /rtp',
+                    'Cajado de Seleção Pos1/Pos2 para proteger a área de cada Spawn (sem quebra, explosões, baldes ou PvP dentro)',
+                    'Regras automáticas de PvP por mundo: Survival e Nidavellir pacíficos; Nether e End com PvP livre fora do Spawn; Arena PvP 100% liberada',
+                    'Teleporte aleatório seguro por NPC (/dimensoes rtp <mundo> <player>) evitando a área protegida do Spawn',
+                    'Sistema completo de minas regeneráveis em Nidavellir (/minas): blocos com respawn por tempo, baús com loot aleatório e spawners de mobs'
                 ],
-                cmds: ['/minas', '/minas varinha', '/minas criar', '/minas bau', '/minas mob'],
+                cmds: ['/dimensoes', '/dimensoes varinha', '/dimensoes setspawn', '/dimensoes setarea', '/dimensoes rtp', '/minas'],
                 guide: {
-                    file: 'plugins/RavokMinas/config.yml + GUIA.md',
-                    summary: 'Crie minas regeneráveis, baús com loot aleatório e spawners de mobs guardiões em áreas como Nidavellir com persistência assíncrona zero-lag.',
+                    file: 'plugins/RavokDimensoes/config.yml + dimensions.yml + GUIA.md',
+                    summary: 'Gerencie os Spawns e proteções de Nidavellir, Nether, The End e Arena PvP (/dimensoes) além de todas as minas regeneráveis, baús e mobs guardiões (/minas) em um único plugin leve.',
                     steps: [
-                        'Pegue a varinha com /minas varinha e marque Pos1 (Botão Esquerdo) e Pos2 (Botão Direito), ou use /minas pos1 e /minas pos2.',
-                        'Crie a região com /minas criar nidavellir (já aplica os minérios padrão do config.yml e protege a estrutura).',
-                        'Use /minas bloco <mina> add <MATERIAL> <segundos> para personalizar blocos ou tempos de regeneração.',
-                        'Olhe para um baú e use /minas bau add <mina> (ou /minas bau scan <mina>) para ativar loot aleatório automático.',
-                        'Adicione guardiões na posição atual com /minas mob add <mina> <ENTIDADE> <max> <segundos> [nome] [vida].'
+                        'Vá até o local exato de chegada em cada dimensão (survival_nether, survival_the_end, nidavellir ou arenapvp) e execute /dimensoes setspawn <id>.',
+                        'Pegue a varinha com /dimensoes varinha, clique Esquerdo (Pos1) e Direito (Pos2) para delimitar o Spawn protegido (ou os limites da Arena PvP) e execute /dimensoes setarea <id>.',
+                        'Para os NPCs dentro de cada Spawn (Nether, End e Nidavellir), configure o comando de console: /dimensoes rtp <mundo> %player_name%.',
+                        'Crie áreas de mineração regeneráveis em Nidavellir com /minas criar <nome>, adicione minérios (/minas bloco) e ative baús (/minas bau) ou guardiões (/minas mob).'
                     ],
                     commands: [
-                        ['/minas varinha', 'Entrega o Bastão de Demarcação Pos1/Pos2'],
-                        ['/minas criar <nome>', 'Cria uma área de mina na seleção atual'],
-                        ['/minas bloco <mina> add <MAT> [seg]', 'Define minério/bloco e tempo de respawn'],
-                        ['/minas bau <add|scan|refill> <mina>', 'Registra e reabastece baús com loot aleatório'],
-                        ['/minas mob add <mina> <MOB> <max> <seg>', 'Cria ponto de spawn de guardiões na mina'],
-                        ['/minas regen <mina|todas>', 'Regenera blocos e baús imediatamente'],
-                        ['/minas bypass', 'Ativa/desativa modo construtor dentro da mina']
+                        ['/dimensoes ir <id>', 'Teleporta para o Spawn seguro da dimensão (ou Arena PvP)'],
+                        ['/dimensoes varinha', 'Entrega o Cajado de Demarcação Pos1 (Esq) / Pos2 (Dir)'],
+                        ['/dimensoes setspawn <id>', 'Define o ponto de Spawn da dimensão ou Arena PvP'],
+                        ['/dimensoes setarea <id>', 'Salva a caixa Pos1–Pos2 protegida do Spawn (ou Arena PvP)'],
+                        ['/dimensoes rtp <mundo> [jogador]', 'Teleporte aleatório seguro para usar nos NPCs'],
+                        ['/dimensoes pvp <mundo> <true|false>', 'Altera a regra global de PvP de um mundo'],
+                        ['/minas criar|bloco|bau|mob', 'Gerencia minas regeneráveis, baús aleatórios e guardiões']
                     ],
-                    perms: ['ravok.minas.admin (padrão OP) — Controle total do /minas']
+                    perms: [
+                        'ravok.dimensoes.ir (padrão Todos) — Permite usar /dimensoes ir pelo menu ou comando',
+                        'ravok.dimensoes.admin / ravok.minas.admin (padrão OP) — Administração completa'
+                    ]
                 }
             },
             {
