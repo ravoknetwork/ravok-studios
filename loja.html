@@ -286,6 +286,44 @@
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
         }
+        .vip-tier-section {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .vip-tier-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(14, 22, 43, 0.72);
+            border: 1px solid rgba(245, 197, 66, 0.22);
+        }
+        .vip-tier-header h3 {
+            margin: 0;
+            font-size: 1.02rem;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .vip-tier-header span {
+            font-size: 0.78rem;
+            color: var(--text-2);
+        }
+        .vip-5col-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+        }
+        @media (max-width: 1180px) {
+            .vip-5col-row { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+        }
 
         .prod-card {
             --accent: #f5c542;
@@ -1129,7 +1167,7 @@
             }
 
             const currentNick = (document.getElementById('mc-nick-input')?.value || '').trim();
-            grid.innerHTML = lista.map(p => {
+            const renderCard = (p) => {
                 let imgSrc = p.image ? (p.image.startsWith('/') || p.image.startsWith('http') ? p.image : '/' + p.image) : '/assets/logo.jpg';
                 if (p.isMiniPlayer && currentNick) {
                     imgSrc = `https://mc-heads.net/body/${encodeURIComponent(currentNick)}/120`;
@@ -1169,7 +1207,31 @@
                         </div>
                     </div>
                 `;
-            }).join('');
+            };
+
+            if (!q && catAtual === 'VIPs') {
+                const vips30 = lista.filter(p => !String(p.id).endsWith('-15d'));
+                const vips15 = lista.filter(p => String(p.id).endsWith('-15d'));
+                grid.innerHTML = `
+                    <div class="vip-tier-section">
+                        <div class="vip-tier-header">
+                            <h3>👑 Planos VIP Mensais (30 Dias)</h3>
+                            <span>Vantagens completas por 30 dias no Reino</span>
+                        </div>
+                        <div class="vip-5col-row">${vips30.map(renderCard).join('')}</div>
+                    </div>
+                    <div class="vip-tier-section">
+                        <div class="vip-tier-header">
+                            <h3>⏳ Planos VIP Temporários (15 Dias)</h3>
+                            <span>Mesmo rank e kits por 15 dias com valor acessível</span>
+                        </div>
+                        <div class="vip-5col-row">${vips15.map(renderCard).join('')}</div>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = lista.map(renderCard).join('');
         }
 
         function verDetalhe(id) {
@@ -1478,7 +1540,7 @@
             }
             let localProds = [];
             try {
-                const r2 = await fetch('/assets/loja_produtos.json?v=5');
+                const r2 = await fetch('/assets/loja_produtos.json?v=6');
                 localProds = await r2.json();
             } catch (_) {}
 
