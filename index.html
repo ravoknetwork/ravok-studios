@@ -988,6 +988,195 @@
             object-fit: contain;
             border-radius: 12px;
         }
+
+        /* MAPA EM TEMPO REAL (SQUAREMAP) */
+        .map-shell {
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            background:
+                radial-gradient(circle at 14% 12%, rgba(0, 210, 255, 0.14), transparent 45%),
+                radial-gradient(circle at 86% 88%, rgba(245, 197, 66, 0.12), transparent 45%),
+                linear-gradient(155deg, rgba(12, 20, 40, 0.92) 0%, rgba(6, 10, 20, 0.97) 100%);
+            border: 1px solid var(--border-cyan);
+            box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(14px);
+        }
+
+        @media (max-width: 680px) { .map-shell { padding: 16px; } }
+
+        .map-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .map-worlds {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .map-world-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border-1);
+            background: rgba(10, 17, 34, 0.85);
+            color: var(--text-2);
+            font-family: 'Oxanium', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .map-world-btn:hover {
+            border-color: var(--border-cyan);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .map-world-btn.active {
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.22), rgba(14, 116, 144, 0.28));
+            border-color: var(--cyan);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.22);
+        }
+
+        .map-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .map-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: var(--emerald);
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.64rem;
+        }
+
+        .map-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 10px var(--emerald);
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .map-stage {
+            position: relative;
+            width: 100%;
+            height: 560px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 217, 255, 0.28);
+            background:
+                radial-gradient(circle at 50% 45%, rgba(0, 210, 255, 0.08), transparent 60%),
+                repeating-linear-gradient(0deg, rgba(56, 217, 255, 0.04) 0 1px, transparent 1px 40px),
+                repeating-linear-gradient(90deg, rgba(56, 217, 255, 0.04) 0 1px, transparent 1px 40px),
+                #050914;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+        }
+
+        @media (max-width: 768px) { .map-stage { height: 420px; } }
+
+        .map-stage iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #050914;
+        }
+
+        .map-fallback-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 28px;
+            background: radial-gradient(circle at center, rgba(8, 14, 29, 0.88), rgba(4, 7, 15, 0.96));
+            backdrop-filter: blur(6px);
+            z-index: 3;
+            transition: opacity 0.25s ease;
+        }
+
+        .map-fallback-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .map-fallback-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 1.8rem;
+            color: var(--cyan);
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid var(--border-cyan);
+            box-shadow: 0 0 32px rgba(0, 210, 255, 0.22);
+            margin-bottom: 16px;
+        }
+
+        .map-fallback-overlay h3 {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .map-fallback-overlay p {
+            max-width: 540px;
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .map-hud-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.78rem;
+            color: var(--text-3);
+        }
+
+        .map-hud-hints {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .map-hud-hints span i { color: var(--cyan); margin-right: 5px; }
     </style>
 </head>
 <body>
@@ -1248,6 +1437,60 @@
                             </div>
                             <div class="crew-sub">Lives & Conteúdo Oficial</div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2.5: MAPA EM TEMPO REAL DO REINO -->
+        <section class="sec-block" id="mapa-reino">
+            <div class="sec-head">
+                <div>
+                    <span class="sec-kicker">EXPLORAÇÃO AO VIVO • SQUAREMAP</span>
+                    <h2 class="sec-title">MAPA EM TEMPO REAL <span>DO REINO</span></h2>
+                </div>
+                <p class="sec-sub">Acompanhe os mundos do Reino Escondido, construções das cidades e jogadores explorando ao vivo.</p>
+            </div>
+
+            <div class="map-shell">
+                <div class="map-toolbar">
+                    <div class="map-worlds" id="map-world-tabs">
+                        <button class="map-world-btn active" data-world="survival" onclick="trocarMundoMapa('survival', this)"><i class="fa-solid fa-tree"></i> Survival</button>
+                        <button class="map-world-btn" data-world="spawn" onclick="trocarMundoMapa('spawn', this)"><i class="fa-solid fa-chess-rook"></i> Spawn</button>
+                        <button class="map-world-btn" data-world="nidavellir" onclick="trocarMundoMapa('nidavellir', this)"><i class="fa-solid fa-gem"></i> Nidavellir</button>
+                        <button class="map-world-btn" data-world="lobby" onclick="trocarMundoMapa('lobby', this)"><i class="fa-solid fa-snowflake"></i> Lobby</button>
+                        <button class="map-world-btn" data-world="eventos" onclick="trocarMundoMapa('eventos', this)"><i class="fa-solid fa-trophy"></i> Eventos</button>
+                    </div>
+                    <div class="map-actions">
+                        <span class="map-live-pill" id="map-live-badge"><span class="map-live-dot" id="map-live-dot"></span> <span id="map-live-txt">CONECTANDO AO MAPA...</span></span>
+                        <a href="/mapa/" target="_blank" rel="noopener" id="map-open-full" class="btn-rvk" style="padding:8px 14px;font-size:0.78rem;background:rgba(56,217,255,0.12);color:var(--cyan);border:1px solid rgba(56,217,255,0.35);">
+                            <i class="fa-solid fa-up-right-from-square"></i> Tela Cheia
+                        </a>
+                    </div>
+                </div>
+
+                <div class="map-stage">
+                    <iframe id="ravok-map-frame" title="Mapa em Tempo Real — Rede Ravok" loading="lazy" allowfullscreen></iframe>
+                    <div class="map-fallback-overlay" id="map-fallback-overlay">
+                        <div class="map-fallback-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h3>Mapa Squaremap em Preparação</h3>
+                        <p id="map-fallback-desc">O plugin <strong>Squaremap 26.3</strong> está instalado no servidor renderizando os mundos do Reino. Assim que a porta HTTP dedicada da hospedagem for vinculada, o mapa ao vivo aparecerá automaticamente aqui.</p>
+                        <button class="btn-rvk" onclick="verificarMapaAoVivo(true)" style="padding:9px 18px;font-size:0.82rem;background:rgba(56,217,255,0.16);color:#fff;border:1px solid var(--cyan);cursor:pointer;">
+                            <i class="fa-solid fa-rotate"></i> Verificar Conexão
+                        </button>
+                    </div>
+                </div>
+
+                <div class="map-hud-footer">
+                    <div class="map-hud-hints">
+                        <span><i class="fa-solid fa-hand"></i> Arraste para navegar</span>
+                        <span><i class="fa-solid fa-magnifying-glass-plus"></i> Scroll para dar zoom</span>
+                        <span><i class="fa-solid fa-users"></i> Jogadores e ícones ao vivo</span>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <span class="cmd-pill">/spawn</span>
+                        <span class="cmd-pill">/rtp</span>
+                        <span class="cmd-pill">/cidade</span>
                     </div>
                 </div>
             </div>
@@ -1682,9 +1925,51 @@
             }
         }
 
+        let currentMapWorld = 'survival';
+        let mapOnline = false;
+
+        function trocarMundoMapa(world, btn) {
+            currentMapWorld = world;
+            document.querySelectorAll('#map-world-tabs .map-world-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const fullBtn = document.getElementById('map-open-full');
+            if (fullBtn) fullBtn.href = `/mapa/?world=${encodeURIComponent(world)}&zoom=3`;
+            const frame = document.getElementById('ravok-map-frame');
+            if (frame && mapOnline) {
+                frame.src = `/mapa/?world=${encodeURIComponent(world)}&zoom=3`;
+            }
+        }
+
+        async function verificarMapaAoVivo(forceReload = false) {
+            const badgeTxt = document.getElementById('map-live-txt');
+            const dot = document.getElementById('map-live-dot');
+            const overlay = document.getElementById('map-fallback-overlay');
+            const frame = document.getElementById('ravok-map-frame');
+            try {
+                const res = await fetch('/mapa/tiles/settings.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || !Array.isArray(data.worlds)) throw new Error('Invalid settings');
+                const wasOffline = !mapOnline;
+                mapOnline = true;
+                if (badgeTxt) badgeTxt.innerText = 'MAPA AO VIVO • ONLINE';
+                if (dot) dot.style.background = 'var(--emerald)';
+                if (overlay) overlay.classList.add('hidden');
+                if (frame && (wasOffline || forceReload || !frame.src)) {
+                    frame.src = `/mapa/?world=${encodeURIComponent(currentMapWorld)}&zoom=3`;
+                }
+            } catch (_) {
+                mapOnline = false;
+                if (badgeTxt) badgeTxt.innerText = 'AGUARDANDO PORTA HTTP';
+                if (dot) dot.style.background = 'var(--gold)';
+                if (overlay) overlay.classList.remove('hidden');
+            }
+        }
+
         renderHostTabs();
         carregarPrints();
         carregarDados();
+        verificarMapaAoVivo();
         setInterval(carregarDados, 15000);
         setInterval(carregarPrints, 120000);
     </script>
