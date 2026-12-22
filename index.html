@@ -1455,11 +1455,11 @@
             <div class="map-shell">
                 <div class="map-toolbar">
                     <div class="map-worlds" id="map-world-tabs">
-                        <button class="map-world-btn active" data-world="survival" onclick="trocarMundoMapa('survival', this)"><i class="fa-solid fa-tree"></i> Survival</button>
-                        <button class="map-world-btn" data-world="spawn" onclick="trocarMundoMapa('spawn', this)"><i class="fa-solid fa-chess-rook"></i> Spawn</button>
-                        <button class="map-world-btn" data-world="nidavellir" onclick="trocarMundoMapa('nidavellir', this)"><i class="fa-solid fa-gem"></i> Nidavellir</button>
-                        <button class="map-world-btn" data-world="lobby" onclick="trocarMundoMapa('lobby', this)"><i class="fa-solid fa-snowflake"></i> Lobby</button>
-                        <button class="map-world-btn" data-world="eventos" onclick="trocarMundoMapa('eventos', this)"><i class="fa-solid fa-trophy"></i> Eventos</button>
+                        <button class="map-world-btn active" data-world="minecraft_overworld" onclick="trocarMundoMapa('minecraft_overworld', this)"><i class="fa-solid fa-tree"></i> Survival</button>
+                        <button class="map-world-btn" data-world="minecraft_spawn" onclick="trocarMundoMapa('minecraft_spawn', this)"><i class="fa-solid fa-chess-rook"></i> Spawn</button>
+                        <button class="map-world-btn" data-world="minecraft_nidavellir" onclick="trocarMundoMapa('minecraft_nidavellir', this)"><i class="fa-solid fa-gem"></i> Nidavellir</button>
+                        <button class="map-world-btn" data-world="minecraft_lobby" onclick="trocarMundoMapa('minecraft_lobby', this)"><i class="fa-solid fa-snowflake"></i> Lobby</button>
+                        <button class="map-world-btn" data-world="minecraft_eventos" onclick="trocarMundoMapa('minecraft_eventos', this)"><i class="fa-solid fa-trophy"></i> Eventos</button>
                     </div>
                     <div class="map-actions">
                         <span class="map-live-pill" id="map-live-badge"><span class="map-live-dot" id="map-live-dot"></span> <span id="map-live-txt">CONECTANDO AO MAPA...</span></span>
@@ -1925,7 +1925,7 @@
             }
         }
 
-        let currentMapWorld = 'survival';
+        let currentMapWorld = 'minecraft_overworld';
         let mapOnline = false;
 
         function trocarMundoMapa(world, btn) {

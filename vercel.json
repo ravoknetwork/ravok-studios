@@ -1,6 +1,13 @@
 {
   "version": 2,
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/mapa",
+      "destination": "/mapa/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/((?!stripe/).*)",
@@ -11,7 +18,7 @@
       "destination": "http://bots-01.magnohost.com.br:25746/uploads/:path*"
     },
     {
-      "source": "/mapa",
+      "source": "/mapa/",
       "destination": "http://play02.endhosting.com.br:26826/"
     },
     {
