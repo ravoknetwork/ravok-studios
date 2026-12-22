@@ -11,6 +11,14 @@
       "destination": "http://bots-01.magnohost.com.br:25746/uploads/:path*"
     },
     {
+      "source": "/mapa",
+      "destination": "http://play02.endhosting.com.br:26826/"
+    },
+    {
+      "source": "/mapa/:path*",
+      "destination": "http://play02.endhosting.com.br:26826/:path*"
+    },
+    {
       "source": "/wiki",
       "destination": "/wiki.html"
     },
