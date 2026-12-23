@@ -912,8 +912,18 @@
                         Configure abaixo o <strong>IP do servidor Minecraft</strong> que o bot deve acompanhar. O canal <strong>#🖥️｜status</strong> no Discord será atualizado automaticamente a cada <strong>60 segundos</strong> com status Online/Offline, versão, quantidade de jogadores e os <strong>nicks de quem está jogando</strong>!
                     </div>
                     <div class="form-group">
-                        <label>🌐 IP do Servidor Minecraft (pode incluir :porta)</label>
-                        <input type="text" id="mc-ip" class="input-dark" placeholder="Ex: jogar.ravokstudios.com.br ou 123.45.67.89:25565">
+                        <label>💻 IP Java Edition (PC)</label>
+                        <input type="text" id="mc-ip" class="input-dark" placeholder="Ex: ravok.network">
+                    </div>
+                    <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 12px;">
+                        <div class="form-group">
+                            <label>📱 IP Bedrock Edition (Celular / Console)</label>
+                            <input type="text" id="mc-bedrock-ip" class="input-dark" placeholder="Ex: mc.ravok.network">
+                        </div>
+                        <div class="form-group">
+                            <label>🔌 Porta Bedrock</label>
+                            <input type="text" id="mc-bedrock-port" class="input-dark" placeholder="Ex: 26825">
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>🏷️ Nome do Servidor (Título no Discord)</label>
@@ -1867,6 +1877,8 @@
         function renderizarStatusMinecraft(st, cfg) {
             if (cfg) {
                 if (cfg.mc_server_ip !== undefined) document.getElementById('mc-ip').value = cfg.mc_server_ip;
+                if (cfg.mc_server_bedrock_ip !== undefined && document.getElementById('mc-bedrock-ip')) document.getElementById('mc-bedrock-ip').value = cfg.mc_server_bedrock_ip;
+                if (cfg.mc_server_bedrock_port !== undefined && document.getElementById('mc-bedrock-port')) document.getElementById('mc-bedrock-port').value = cfg.mc_server_bedrock_port;
                 if (cfg.mc_server_nome !== undefined) document.getElementById('mc-nome').value = cfg.mc_server_nome;
                 if (cfg.mc_server_tipo !== undefined) document.getElementById('mc-tipo').value = cfg.mc_server_tipo;
                 if (cfg.mc_server_versao !== undefined) document.getElementById('mc-versao').value = cfg.mc_server_versao;
@@ -1936,6 +1948,8 @@
         async function salvarStatusMinecraft() {
             const payload = {
                 mc_server_ip: document.getElementById('mc-ip').value.trim(),
+                mc_server_bedrock_ip: (document.getElementById('mc-bedrock-ip')?.value || '').trim(),
+                mc_server_bedrock_port: (document.getElementById('mc-bedrock-port')?.value || '').trim(),
                 mc_server_nome: document.getElementById('mc-nome').value.trim(),
                 mc_server_tipo: document.getElementById('mc-tipo').value,
                 mc_server_versao: document.getElementById('mc-versao').value.trim(),
