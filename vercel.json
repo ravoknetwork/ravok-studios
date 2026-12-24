@@ -26,6 +26,10 @@
       "destination": "http://play02.endhosting.com.br:26826/:path*"
     },
     {
+      "source": "/discord",
+      "destination": "http://bots-01.magnohost.com.br:25746/api/discord_redirect"
+    },
+    {
       "source": "/links",
       "destination": "/links.html"
     },
