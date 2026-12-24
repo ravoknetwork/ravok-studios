@@ -1247,17 +1247,17 @@
                 icon: 'fa-dungeon',
                 price: 59.90,
                 oldPrice: 79.90,
-                desc: 'Plugin completo de Masmorras 100% configurável para BetterModel — configure quantos chefes e lacaios quiser em arenas individuais ou compartilhadas, com drops de Fragmentos físicos, Forja de Moedas virtuais (Aço Negro & Mitril), Loja de Mérito texturizada e Painel Administrativo visual.',
+                desc: 'Plugin completo de Masmorras 100% configurável para BetterModel — configure quantos chefes e lacaios quiser em arenas individuais ou compartilhadas, com drops de Fragmentos físicos, Forja de Moedas virtuais (Aço Negro & Mitril), Loja da Masmorra texturizada e Painel Administrativo visual.',
                 features: [
                     'Agnóstico a modelos: adicione qualquer Boss e Lacaio do BetterModel no config.yml',
                     'Suporta uma arena exclusiva por chefe ou múltiplos chefes compartilhando o mesmo mapa',
-                    'Economia por Mérito: drops de Fragmentos físicos, Forja de Moedas (Aço Negro / Mitril) e Loja de Masmorra',
+                    'Economia exclusiva: drops de Fragmentos físicos, Forja de Moedas (Aço Negro / Mitril) e Loja da Masmorra',
                     'Menus texturizados (/masmorras, /masmorras loja, /masmorras admin) + Placeholders PAPI (%ravokmasmorras_aco%, %ravokmasmorras_mitril%)'
                 ],
                 cmds: ['/masmorras', '/masmorras loja', '/masmorras admin', '/masmorras forja'],
                 guide: {
                     file: 'plugins/RavokMasmorras/config.yml + GUIA.md',
-                    summary: 'Motor de Masmorras configurável com Bosses BetterModel, Lacaios de patrulha, Forja de Fragmentos e Loja de Mérito.',
+                    summary: 'Motor de Masmorras configurável com Bosses BetterModel, Lacaios de patrulha, Forja de Fragmentos e Loja da Masmorra.',
                     steps: [
                         'Coloque seus modelos .bbmodel na pasta plugins/BetterModel/models/ e execute /bm reload.',
                         'Cadastre cada masmorra em plugins/RavokMasmorras/config.yml (dentro de dungeons:) definindo model, habilidades, minion e drops.',
@@ -1266,13 +1266,13 @@
                     ],
                     commands: [
                         ['/masmorras', 'Abre o menu principal de Masmorras e teleporte para as arenas'],
-                        ['/masmorras loja', 'Abre a Loja de Mérito e a Forja de Fragmentos → Moedas (alias /masmorras forja)'],
+                        ['/masmorras loja', 'Abre a Loja da Masmorra e a Forja de Fragmentos → Moedas (alias /masmorras forja)'],
                         ['/masmorras admin', 'Painel administrativo visual (ativar, spawnar boss, interromper, limpar, recarregar)'],
                         ['/masmorras admin setentrada|setboss|addpatrulha <id>', 'Marca entrada, ponto do boss e patrulhas (suporta 1 ou vários bosses por mapa)'],
                         ['/masmorras darmoeda|darfrag <jogador> <aco|mitril> <qtd>', 'Entrega moedas virtuais ou fragmentos físicos (Admin)']
                     ],
                     perms: [
-                        'Todos os jogadores — Menu /masmorras, loja por mérito e forja',
+                        'Todos os jogadores — Menu /masmorras, loja da masmorra e forja',
                         'ravok.masmorras.admin (padrão OP) — Painel /masmorras admin e comandos administrativos'
                     ],
                     placeholders: ['%ravokmasmorras_aco%', '%ravokmasmorras_mitril%']
