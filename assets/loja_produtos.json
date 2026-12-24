@@ -486,20 +486,6 @@
     "coinPrice": 350
   },
   {
-    "id": "enchant-remendo",
-    "cat": "Encantamentos",
-    "badge": "ESSENCIAL",
-    "badgeColor": "orange",
-    "icon": "📖",
-    "image": "images/products/livro_remendo.png",
-    "name": "Livro: Remendo (Mending)",
-    "description": "Livro de Encantamento Remendo. Repara seus itens e ferramentas automaticamente através da coleta de esferas de XP.",
-    "price": 3.9,
-    "oldPrice": 16.9,
-    "command": "eenchants book minecraft:mending 1 {player}",
-    "coinPrice": 390
-  },
-  {
     "id": "enchant-soulbound",
     "cat": "Encantamentos",
     "badge": "PROTEÇÃO",
@@ -1079,153 +1065,6 @@
     "coinPrice": 2000
   },
   {
-    "id": "pet-galaxy_dragon",
-    "cat": "Pets",
-    "badge": "LENDÁRIO",
-    "badgeColor": "gold",
-    "icon": "🌌",
-    "image": "/assets/pets/pet_galaxy_dragon.png",
-    "isPixelPet": true,
-    "name": "PET 3D: DRAGÃO DA GALÁXIA",
-    "description": "Dragão cósmico das estrelas e nebulosas infinitas.",
-    "price": 34.9,
-    "oldPrice": 44.9,
-    "perksList": [
-      "Pet 3D [DRAGÃO DA GALÁXIA] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 2.000 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.galaxy_dragon true",
-    "coinPrice": 2000
-  },
-  {
-    "id": "pet-light_dragon",
-    "cat": "Pets",
-    "badge": "LENDÁRIO",
-    "badgeColor": "gold",
-    "icon": "☀️",
-    "image": "/assets/pets/pet_light_dragon.png",
-    "isPixelPet": true,
-    "name": "PET 3D: DRAGÃO DA LUZ",
-    "description": "Dragão celestial radiante com brilho dourado sagrado.",
-    "price": 34.9,
-    "oldPrice": 44.9,
-    "perksList": [
-      "Pet 3D [DRAGÃO DA LUZ] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 2.000 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.light_dragon true",
-    "coinPrice": 2000
-  },
-  {
-    "id": "pet-darkness_dragon",
-    "cat": "Pets",
-    "badge": "LENDÁRIO",
-    "badgeColor": "gold",
-    "icon": "🌑",
-    "image": "/assets/pets/pet_darkness_dragon.png",
-    "isPixelPet": true,
-    "name": "PET 3D: DRAGÃO DAS TREVAS",
-    "description": "Dragão sombrio do eclipse com aura de obsidiana.",
-    "price": 34.9,
-    "oldPrice": 44.9,
-    "perksList": [
-      "Pet 3D [DRAGÃO DAS TREVAS] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 2.000 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.darkness_dragon true",
-    "coinPrice": 2000
-  },
-  {
-    "id": "pet-air_dragon",
-    "cat": "Pets",
-    "badge": "LENDÁRIO",
-    "badgeColor": "gold",
-    "icon": "🌪️",
-    "image": "/assets/pets/pet_air_dragon.png",
-    "isPixelPet": true,
-    "name": "PET 3D: DRAGÃO DO AR",
-    "description": "Dragão veloz das nuvens que plana suavemente ao seu lado.",
-    "price": 34.9,
-    "oldPrice": 44.9,
-    "perksList": [
-      "Pet 3D [DRAGÃO DO AR] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 2.000 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.air_dragon true",
-    "coinPrice": 2000
-  },
-  {
-    "id": "pet-earth_dragon",
-    "cat": "Pets",
-    "badge": "LENDÁRIO",
-    "badgeColor": "gold",
-    "icon": "⛰️",
-    "image": "/assets/pets/pet_earth_dragon.png",
-    "isPixelPet": true,
-    "name": "PET 3D: DRAGÃO DA TERRA",
-    "description": "Colosso guardião das montanhas e das cavernas profundas.",
-    "price": 34.9,
-    "oldPrice": 44.9,
-    "perksList": [
-      "Pet 3D [DRAGÃO DA TERRA] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 2.000 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.earth_dragon true",
-    "coinPrice": 2000
-  },
-  {
-    "id": "pet-nature_dragon",
-    "cat": "Pets",
-    "badge": "LENDÁRIO",
-    "badgeColor": "gold",
-    "icon": "🌿",
-    "image": "/assets/pets/pet_nature_dragon.png",
-    "isPixelPet": true,
-    "name": "PET 3D: DRAGÃO DA NATUREZA",
-    "description": "Protetor esmeralda das matas antigas e florestas vivas.",
-    "price": 34.9,
-    "oldPrice": 44.9,
-    "perksList": [
-      "Pet 3D [DRAGÃO DA NATUREZA] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 2.000 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.nature_dragon true",
-    "coinPrice": 2000
-  },
-  {
-    "id": "pet-skelly_warlock",
-    "cat": "Pets",
-    "badge": "ÉPICO",
-    "badgeColor": "gold",
-    "icon": "💀",
-    "image": "/assets/pets/pet_skelly_warlock.png",
-    "isPixelPet": true,
-    "name": "PET 3D: BRUXO ESQUELETO",
-    "description": "Feiticeiro ancestral invocado das profundezas arcanas.",
-    "price": 24.9,
-    "oldPrice": 32.9,
-    "perksList": [
-      "Pet 3D [BRUXO ESQUELETO] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 1.200 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.skelly_warlock true",
-    "coinPrice": 1200
-  },
-  {
     "id": "pet-soul_weaver",
     "cat": "Pets",
     "badge": "ÉPICO",
@@ -1247,27 +1086,6 @@
     "coinPrice": 1200
   },
   {
-    "id": "pet-meowgician",
-    "cat": "Pets",
-    "badge": "RARO",
-    "badgeColor": "gold",
-    "icon": "🧙",
-    "image": "/assets/pets/pet_meowgician.png",
-    "isPixelPet": true,
-    "name": "PET 3D: GATO MAGO",
-    "description": "Um gato feiticeiro com chapéu mágico e feitiços felinos.",
-    "price": 16.9,
-    "oldPrice": 22.9,
-    "perksList": [
-      "Pet 3D [GATO MAGO] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 600 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.meowgician true",
-    "coinPrice": 600
-  },
-  {
     "id": "pet-arctic_witch",
     "cat": "Pets",
     "badge": "RARO",
@@ -1287,27 +1105,6 @@
     ],
     "command": "lp user {player} permission set ravok.pet.arctic_witch true",
     "coinPrice": 600
-  },
-  {
-    "id": "pet-gothic_hag",
-    "cat": "Pets",
-    "badge": "RARO",
-    "badgeColor": "gold",
-    "icon": "🧪",
-    "image": "/assets/pets/pet_gothic_hag.png",
-    "isPixelPet": true,
-    "name": "PET 3D: BRUXA GÓTICA",
-    "description": "Mestre das poções antigas e encantamentos misteriosos.",
-    "price": 16.9,
-    "oldPrice": 22.9,
-    "perksList": [
-      "Pet 3D [BRUXA GÓTICA] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
-      "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 650 Coins"
-    ],
-    "command": "lp user {player} permission set ravok.pet.gothic_hag true",
-    "coinPrice": 650
   },
   {
     "id": "pet-ebony_cat",
@@ -1352,24 +1149,24 @@
     "coinPrice": 250
   },
   {
-    "id": "pet-forest_keeper",
+    "id": "pet-capivara",
     "cat": "Pets",
-    "badge": "COMUM",
+    "badge": "FAUNA AUTORAL",
     "badgeColor": "gold",
-    "icon": "🌲",
-    "image": "/assets/pets/pet_forest_keeper.png",
+    "icon": "🦫",
+    "image": "/assets/pets/pet_capivara.png",
     "isPixelPet": true,
-    "name": "PET 3D: GUARDIÃO DA FLORESTA",
-    "description": "Espírito encantado da floresta que acompanha seus passos.",
-    "price": 9.9,
-    "oldPrice": 14.9,
+    "name": "PET 3D: CAPIVARA ZEN",
+    "description": "Mascote autoral super tranquilo da fauna brasileira, com animações suaves e companhia fiel nas aventuras!",
+    "price": 29.9,
+    "oldPrice": 39.9,
     "perksList": [
-      "Pet 3D [GUARDIÃO DA FLORESTA] permanente na sua coleção (/pets)",
-      "Modelo 3D exclusivo renderizado no pacote de textura Ravok",
+      "Pet 3D [CAPIVARA ZEN] permanente na sua coleção (/pets)",
+      "Modelo autoral exclusivo da Rede Ravok",
       "Entrega direta no /correio após aprovação",
-      "Também disponível in-game na CoinShop por 250 Coins"
+      "Também disponível in-game na CoinShop por 1.500 Coins"
     ],
-    "command": "lp user {player} permission set ravok.pet.forest_keeper true",
-    "coinPrice": 250
+    "command": "lp user {player} permission set ravok.pet.capivara true",
+    "coinPrice": 1500
   }
 ]

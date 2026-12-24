@@ -1238,6 +1238,48 @@
                 }
             },
             {
+                id: 'ravok-masmorras',
+                cat: 'gameplay',
+                name: 'RavokMasmorras',
+                ver: 'v1.0.0',
+                plat: 'Paper 1.21+ • BetterModel • Vault',
+                badge: 'NOVO',
+                icon: 'fa-dungeon',
+                price: 59.90,
+                oldPrice: 79.90,
+                desc: 'Plugin completo de Masmorras 100% configurável para BetterModel — configure quantos chefes e lacaios quiser em arenas individuais ou compartilhadas, com drops de Fragmentos físicos, Forja de Moedas virtuais (Aço Negro & Mitril), Loja de Mérito texturizada e Painel Administrativo visual.',
+                features: [
+                    'Agnóstico a modelos: adicione qualquer Boss e Lacaio do BetterModel no config.yml',
+                    'Suporta uma arena exclusiva por chefe ou múltiplos chefes compartilhando o mesmo mapa',
+                    'Economia por Mérito: drops de Fragmentos físicos, Forja de Moedas (Aço Negro / Mitril) e Loja de Masmorra',
+                    'Menus texturizados (/masmorras, /masmorras loja, /masmorras admin) + Placeholders PAPI (%ravokmasmorras_aco%, %ravokmasmorras_mitril%)'
+                ],
+                cmds: ['/masmorras', '/masmorras loja', '/masmorras admin', '/masmorras forjar'],
+                guide: {
+                    file: 'plugins/RavokMasmorras/config.yml + GUIA.md',
+                    summary: 'Motor de Masmorras configurável com Bosses BetterModel, Lacaios de patrulha, Forja de Fragmentos e Loja de Mérito.',
+                    steps: [
+                        'Coloque seus modelos .bbmodel na pasta do BetterModel e execute /bettermodel reload.',
+                        'Declare cada masmorra em plugins/RavokMasmorras/config.yml definindo model-id do chefe, habilidades, minions e moedas/fragmentos.',
+                        'Entre em cada arena no jogo e use /masmorras admin (ou /masmorras setentrada / setboss / addpatrulha <id>) para marcar entradas, ponto de spawn do chefe e rondas dos lacaios.',
+                        'Configure livremente os produtos, preços em Moedas (aço negro ou mitril) e comandos de recompensa na seção loja-merito do config.yml.'
+                    ],
+                    commands: [
+                        ['/masmorras', 'Abre o menu principal de Masmorras e teleporte seguro'],
+                        ['/masmorras loja', 'Abre a Loja de Mérito e a Forja de Fragmentos -> Moedas'],
+                        ['/masmorras ir <id>', 'Entra diretamente na masmorra configurada'],
+                        ['/masmorras forjar <aco|mitril>', 'Converte fragmentos físicos em moedas virtuais'],
+                        ['/masmorras admin', 'Painel administrativo visual (ativar, spawnar boss, interromper, limpar, recarregar)'],
+                        ['/masmorras setentrada|setboss|addpatrulha <id>', 'Marca entrada, ponto do boss e pontos de patrulha dos lacaios (aceita múltiplos bosses por mapa)']
+                    ],
+                    perms: [
+                        'ravok.masmorras.usar (padrão Todos) — Menu, entrada, forja e loja de mérito',
+                        'ravok.masmorras.admin (padrão OP) — Painel /masmorras admin e comandos de setup'
+                    ],
+                    placeholders: ['%ravokmasmorras_aco%', '%ravokmasmorras_mitril%']
+                }
+            },
+            {
                 id: 'ravok-cidades',
                 cat: 'gameplay',
                 name: 'RavokCidades',
