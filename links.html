@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAVOK STUDIOS — Links Oficiais • Rede Ravok</title>
+    <meta name="description" content="Todos os links oficiais da Rede Ravok: Discord, Site, Loja, Modpack Base, Wiki, Plugins e IPs Java & Bedrock.">
+    <meta property="og:title" content="RAVOK STUDIOS — Links Oficiais">
+    <meta property="og:description" content="Survival Custom • Reino Escondido — Java: ravok.network | Bedrock: mc.ravok.network:26825">
+    <meta property="og:image" content="https://ravok-studios.vercel.app/assets/logo.jpg">
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/assets/ravok-theme.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 36px 16px 48px;
+        }
+
+        .bio-shell {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* PROFILE HEADER */
+        .bio-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            padding-top: 4px;
+        }
+
+        .bio-logo-wrap {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .bio-logo-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 197, 66, 0.32) 0%, rgba(56, 217, 255, 0.16) 52%, transparent 74%);
+            filter: blur(14px);
+            z-index: 0;
+        }
+
+        .bio-logo {
+            position: relative;
+            z-index: 1;
+            width: 122px;
+            height: 122px;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+            animation: bioFloat 4.2s ease-in-out infinite;
+        }
+
+        @keyframes bioFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .bio-name {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-1);
+        }
+
+        .bio-name span {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bio-verified {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), #2563eb);
+            color: #050914;
+            font-size: 0.7rem;
+            box-shadow: 0 0 14px rgba(56, 217, 255, 0.45);
+        }
+
+        .bio-tagline {
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            color: var(--cyan);
+            margin: 6px 0 12px;
+            text-transform: uppercase;
+        }
+
+        .bio-desc {
+            font-size: 0.86rem;
+            color: var(--text-2);
+            line-height: 1.55;
+            max-width: 400px;
+            margin: 0 0 14px;
+        }
+
+        .bio-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(10, 17, 36, 0.88);
+            border: 1px solid rgba(56, 217, 255, 0.3);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-1);
+            backdrop-filter: blur(10px);
+        }
+
+        .bio-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 10px #4ade80;
+            flex-shrink: 0;
+        }
+
+        .bio-dot.off {
+            background: #f87171;
+            box-shadow: 0 0 10px #f87171;
+        }
+
+        /* IP COPY BOXES */
+        .bio-ip-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .bio-ip-btn {
+            background: linear-gradient(155deg, rgba(13, 22, 45, 0.92), rgba(7, 12, 26, 0.96));
+            border: 1px solid rgba(245, 197, 66, 0.28);
+            border-radius: 15px;
+            padding: 11px 13px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-family: inherit;
+        }
+
+        .bio-ip-btn.bedrock {
+            border-color: rgba(56, 217, 255, 0.28);
+        }
+
+        .bio-ip-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold-bright);
+            box-shadow: 0 10px 26px -10px rgba(245, 197, 66, 0.32);
+        }
+
+        .bio-ip-btn.bedrock:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 10px 26px -10px rgba(56, 217, 255, 0.32);
+        }
+
+        .bio-ip-label {
+            font-size: 0.67rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bio-ip-btn.bedrock .bio-ip-label {
+            color: var(--cyan);
+        }
+
+        .bio-ip-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-1);
+            word-break: break-all;
+        }
+
+        .bio-ip-sub {
+            font-size: 0.69rem;
+            color: var(--text-3);
+            font-weight: 600;
+        }
+
+        /* LINK LIST */
+        .bio-links {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .bio-section-label {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 6px 0 -2px;
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.14em;
+            color: var(--text-3);
+            text-transform: uppercase;
+        }
+
+        .bio-section-label::before,
+        .bio-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .bio-card {
+            --accent: #f5c542;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 17px;
+            text-decoration: none;
+            background: linear-gradient(155deg, rgba(13, 21, 42, 0.9), rgba(8, 13, 28, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bio-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            opacity: 0.85;
+        }
+
+        .bio-card:hover {
+            transform: translateY(-3px) scale(1.008);
+            border-color: var(--accent);
+            box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.85), 0 0 22px -10px var(--accent);
+        }
+
+        .bio-card.featured {
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.24), rgba(13, 21, 42, 0.95));
+            border-color: rgba(88, 101, 242, 0.45);
+        }
+
+        .bio-card-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            flex-shrink: 0;
+        }
+
+        .bio-card-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .bio-card-title {
+            font-family: 'Oxanium', 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-1);
+            margin: 0 0 2px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .bio-card-badge {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(245, 197, 66, 0.16);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            color: var(--gold-bright);
+        }
+
+        .bio-card-sub {
+            font-size: 0.78rem;
+            color: var(--text-2);
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        .bio-card-arrow {
+            color: var(--text-3);
+            font-size: 0.85rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .bio-card:hover .bio-card-arrow {
+            color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        /* SHARE & FOOTER */
+        .bio-share-btn {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-2);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .bio-share-btn:hover {
+            color: var(--gold-bright);
+            border-color: rgba(245, 197, 66, 0.4);
+            background: rgba(245, 197, 66, 0.08);
+        }
+
+        .bio-footer {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-3);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 460px) {
+            .bio-ip-grid { grid-template-columns: 1fr; }
+            .bio-name { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="ravok-live-bg"></canvas>
+
+    <main class="bio-shell">
+        <!-- PERFIL -->
+        <section class="bio-profile">
+            <div class="bio-logo-wrap">
+                <img src="/assets/showcase/ravok_logo_float.png" alt="RAVOK STUDIOS" class="bio-logo">
+            </div>
+            <h1 class="bio-name">
+                RAVOK <span>STUDIOS</span>
+                <span class="bio-verified" title="Perfil Oficial"><i class="fa-solid fa-check"></i></span>
+            </h1>
+            <div class="bio-tagline">REDE RAVOK • SURVIVAL CUSTOM</div>
+            <p class="bio-desc">Servidor brasileiro de Minecraft Survival Custom para Java &amp; Bedrock — cidades, pets 3D, eventos diários e plugins autorais.</p>
+
+            <div class="bio-status-pill">
+                <span class="bio-dot" id="bio-dot"></span>
+                <span id="bio-status-txt">Conectando ao servidor...</span>
+            </div>
+        </section>
+
+        <!-- COPIAR IPS RÁPIDO -->
+        <section class="bio-ip-grid" aria-label="IPs do Servidor">
+            <button type="button" class="bio-ip-btn" onclick="copiarBio('ravok.network', 'IP Java copiado: ravok.network')">
+                <span class="bio-ip-label"><span><i class="fa-solid fa-desktop"></i> Java (PC)</span><i class="fa-regular fa-copy"></i></span>
+                <span class="bio-ip-val">ravok.network</span>
+                <span class="bio-ip-sub">Toque para copiar</span>
+            </button>
+            <button type="button" class="bio-ip-btn bedrock" onclick="copiarBio('mc.ravok.network', 'IP Bedrock copiado! Porta: 26825')">
+                <span class="bio-ip-label"><span><i class="fa-solid fa-mobile-screen"></i> Bedrock</span><i class="fa-regular fa-copy"></i></span>
+                <span class="bio-ip-val">mc.ravok.network</span>
+                <span class="bio-ip-sub">Porta: 26825 • Toque p/ copiar</span>
+            </button>
+        </section>
+
+        <!-- LINKS PRINCIPAIS -->
+        <div class="bio-section-label">Comunidade &amp; Oficial</div>
+        <section class="bio-links">
+            <a href="https://discord.gg/yVAzv3zjHd" target="_blank" rel="noopener" class="bio-card featured" style="--accent:#5865F2;">
+                <div class="bio-card-ico"><i class="fa-brands fa-discord"></i></div>
+                <div class="bio-card-body">
+                    <div class="bio-card-title">Discord Oficial <span class="bio-card-badge" style="background:rgba(88,101,242,0.22);border-color:rgba(129,140,248,0.45);color:#c7d2fe;">Entre Agora</span></div>
+                    <p class="bio-card-sub">Avisos, sorteios, eventos diários, vitrine de prints e suporte</p>
+                </div>
+                <i class="fa-solid fa-chevron-right bio-card-arrow"></i>
+            </a>
+
+            <a href="/" class="bio-card" style="--accent:#f5c542;">
+                <div class="bio-card-ico"><i class="fa-solid fa-globe"></i></div>
+                <div class="bio-card-body">
+                    <div class="bio-card-title">Site Oficial da Rede Ravok</div>
+                    <p class="bio-card-sub">Conheça o Reino Escondido, mapa ao vivo e nossa equipe</p>
+                </div>
+                <i class="fa-solid fa-chevron-right bio-card-arrow"></i>
+            </a>
+
+            <a href="/loja" class="bio-card" style="--accent:#4ade80;">
+                <div class="bio-card-ico"><i class="fa-solid fa-bag-shopping"></i></div>
+                <div class="bio-card-body">
+                    <div class="bio-card-title">Loja Oficial <span class="bio-card-badge">VIPs &amp; Pets</span></div>
+                    <p class="bio-card-sub">VIPs, Tags Animadas, Pets 3D e entrega rápida no /correio</p>
+                </div>
+                <i class="fa-solid fa-chevron-right bio-card-arrow"></i>
+            </a>
+
+            <div class="bio-section-label">Downloads &amp; Guias</div>
+
+            <a href="/uploads/Ravok-ReinoEscondido-26.3.mrpack" download class="bio-card" style="--accent:#38d9ff;">
+                <div class="bio-card-ico"><i class="fa-solid fa-box-open"></i></div>
+                <div class="bio-card-body">
+                    <div class="bio-card-title">Modpack Base Oficial <span class="bio-card-badge" style="background:rgba(56,217,255,0.14);border-color:rgba(56,217,255,0.35);color:var(--cyan);">Fabric 26.3</span></div>
+                    <p class="bio-card-sub">Voice Chat, Emotes, Minimapa, Zoomify e melhorias visuais (.mrpack)</p>
+                </div>
+                <i class="fa-solid fa-download bio-card-arrow"></i>
+            </a>
+
+            <a href="/wiki" class="bio-card" style="--accent:#a855f7;">
+                <div class="bio-card-ico"><i class="fa-solid fa-book-open"></i></div>
+                <div class="bio-card-body">
+                    <div class="bio-card-title">Wiki &amp; Guia do Jogador</div>
+                    <p class="bio-card-sub">Tutorial para iniciantes, como criar terreno e lista de comandos</p>
+                </div>
+                <i class="fa-solid fa-chevron-right bio-card-arrow"></i>
+            </a>
+
+            <a href="/plugins" class="bio-card" style="--accent:#fb923c;">
+                <div class="bio-card-ico"><i class="fa-solid fa-puzzle-piece"></i></div>
+                <div class="bio-card-body">
+                    <div class="bio-card-title">Plugins Próprios &amp; Texturas</div>
+                    <p class="bio-card-sub">Sistemas autorais da Ravok Studios e menus personalizados</p>
+                </div>
+                <i class="fa-solid fa-chevron-right bio-card-arrow"></i>
+            </a>
+
+            <a href="/portal" class="bio-card" style="--accent:#f472b6;">
+                <div class="bio-card-ico"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="bio-card-body">
+                    <div class="bio-card-title">Ravok Portal — Sugestões &amp; Bugs</div>
+                    <p class="bio-card-sub">Envie ideias e ajude a evoluir o servidor junto com a equipe</p>
+                </div>
+                <i class="fa-solid fa-chevron-right bio-card-arrow"></i>
+            </a>
+        </section>
+
+        <button type="button" class="bio-share-btn" onclick="compartilharBio()">
+            <i class="fa-solid fa-share-nodes"></i> Compartilhar esta página
+        </button>
+
+        <footer class="bio-footer">
+            <div>© 2026 RAVOK STUDIOS • Reino Escondido</div>
+            <div>Não somos afiliados à Mojang AB ou Microsoft.</div>
+        </footer>
+    </main>
+
+    <div class="rvk-toast" id="rvk-toast"><i class="fa-solid fa-check" style="color:var(--gold-bright);"></i><span id="rvk-toast-msg"></span></div>
+
+    <script src="/assets/ravok-bg.js"></script>
+    <script>
+        function showToast(msg) {
+            const t = document.getElementById('rvk-toast');
+            document.getElementById('rvk-toast-msg').innerText = msg;
+            t.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        function copiarBio(texto, msg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(() => showToast(msg)).catch(() => showToast(msg));
+            } else {
+                showToast(msg);
+            }
+        }
+
+        function compartilharBio() {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({ title: 'RAVOK STUDIOS — Links Oficiais', url }).catch(() => {});
+            } else {
+                copiarBio(url, 'Link da bio copiado!');
+            }
+        }
+
+        async function carregarStatusBio() {
+            const dot = document.getElementById('bio-dot');
+            const txt = document.getElementById('bio-status-txt');
+            try {
+                let d = null;
+                try {
+                    const r = await fetch('/api/mc_status');
+                    if (r.ok) d = await r.json();
+                } catch (_) {}
+
+                if (!d || typeof d.online === 'undefined') {
+                    const r2 = await fetch('https://api.mcstatus.io/v2/status/java/ravok.network');
+                    if (r2.ok) {
+                        const j = await r2.json();
+                        d = {
+                            online: Boolean(j.online),
+                            playersOnline: j.players?.online || 0,
+                            playersMax: j.players?.max || 100
+                        };
+                    }
+                }
+
+                if (d && d.online) {
+                    dot.classList.remove('off');
+                    txt.innerText = `ONLINE • ${d.playersOnline}/${d.playersMax} jogando agora`;
+                } else {
+                    dot.classList.add('off');
+                    txt.innerText = 'Servidor em manutenção';
+                }
+            } catch (_) {
+                txt.innerText = 'Java: ravok.network • Bedrock: 26825';
+            }
+        }
+
+        carregarStatusBio();
+    </script>
+</body>
+</html>

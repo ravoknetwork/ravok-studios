@@ -26,6 +26,14 @@
       "destination": "http://play02.endhosting.com.br:26826/:path*"
     },
     {
+      "source": "/links",
+      "destination": "/links.html"
+    },
+    {
+      "source": "/bio",
+      "destination": "/links.html"
+    },
+    {
       "source": "/wiki",
       "destination": "/wiki.html"
     },
