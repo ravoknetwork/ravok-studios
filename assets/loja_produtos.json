@@ -363,17 +363,17 @@
     "coinPrice": 0
   },
   {
-    "id": "key-voto",
+    "id": "key-masmorra",
     "cat": "Chaves",
-    "badge": "VOTO",
+    "badge": "MASMORRA",
     "badgeColor": "orange",
     "icon": "🗝️",
     "image": "images/products/key_voto_3x_hd.png",
-    "name": "3x Chave de Voto",
-    "description": "Abra a Caixa de Voto no spawn e retire recompensas diárias e boosters.",
-    "price": 4.99,
-    "command": "crate key give {player} vote 3",
-    "coinPrice": 80
+    "name": "3x Chave da Masmorra",
+    "description": "Abra a Caixa das Masmorras no spawn para buscar Fragmentos, Moedas e relíquias raras!",
+    "price": 6.99,
+    "command": "crate key give {player} masmorra 3",
+    "coinPrice": 120
   },
   {
     "id": "key-comum",
