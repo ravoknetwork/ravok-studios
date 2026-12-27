@@ -365,15 +365,16 @@
   {
     "id": "key-masmorra",
     "cat": "Chaves",
-    "badge": "MASMORRA",
+    "badge": "MASMORRA S3",
     "badgeColor": "orange",
     "icon": "🗝️",
-    "image": "images/products/key_voto_3x_hd.png",
-    "name": "3x Chave da Masmorra",
-    "description": "Abra a Caixa das Masmorras no spawn para buscar Fragmentos, Moedas e relíquias raras!",
-    "price": 6.99,
-    "command": "crate key give {player} masmorra 3",
-    "coinPrice": 120
+    "image": "images/products/key_masmorra_hd.png",
+    "name": "Chave da Masmorra S3",
+    "description": "Abra a Caixa das Masmorras (Eldorado S3) no spawn para buscar Fragmentos, Moedas e relíquias raras!",
+    "price": 11.9,
+    "oldPrice": 29.9,
+    "command": "crate key give {player} masmorra 1",
+    "coinPrice": 200
   },
   {
     "id": "key-comum",
