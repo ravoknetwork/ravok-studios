@@ -1084,8 +1084,8 @@
                 id: 'ravok-eventos',
                 cat: 'gameplay',
                 name: 'RavokEventos',
-                ver: 'v1.4.0',
-                plat: 'Paper 1.21+ • PlaceholderAPI',
+                ver: 'v1.5.0',
+                plat: 'Paper 26.3 / 1.21+ • PlaceholderAPI',
                 badge: 'POPULAR',
                 icon: 'fa-trophy',
                 price: 49.90,
@@ -1126,35 +1126,37 @@
                 id: 'ravok-pets',
                 cat: 'gameplay',
                 name: 'RavokPets',
-                ver: 'v1.2.0',
-                plat: 'Paper 1.21+ • BetterModel',
+                ver: 'v1.3.0',
+                plat: 'Paper 26.3 / 1.21+ • BetterModel',
                 badge: 'DESTAQUE',
                 icon: 'fa-paw',
                 price: 59.90,
                 oldPrice: 79.90,
-                desc: 'Sistema completo e leve de Pets 3D animados compatível com BetterModel — suporte a coleção de mascotes por permissão, combate automático contra mobs hostis, pets montáveis com habilidades configuráveis e gerenciamento visual via menu.',
+                desc: 'Sistema completo de Pets 3D animados via BetterModel — pets autorais do Folclore Brasileiro, Wumpus 3D, Fazenda de Adoção no Spawn, combate automático contra mobs hostis, montaria e menu de atributos.',
                 features: [
-                    'Coleção completa de Pets 3D customizados via BetterModel',
-                    'Combate automático contra mobs hostis, pets montáveis e animações fluidas',
-                    'Desbloqueio individual por permissão (compatível com LuckPerms e lojas)',
-                    'Otimizado para Paper 1.21+ com baixo impacto no TPS'
+                    'Coleção de Pets 3D customizados via BetterModel (incluindo Folclore & Dragões)',
+                    'Fazenda de Adoção interativa no Spawn (/fazendapets) e NPC Wumpus 3D (/wumpus)',
+                    'Combate automático contra mobs hostis, montaria com disparo de plasma e Shift+Clique para ver nível/status',
+                    'Desbloqueio individual por permissão (/darpet), compatível com LuckPerms e Loja'
                 ],
-                cmds: ['/pets', '/desmontar', '/pets reload'],
+                cmds: ['/pets', '/desmontar', '/fazendapets', '/darpet'],
                 guide: {
                     file: 'plugins/RavokPets/config.yml',
-                    summary: 'Gerencie sua coleção de pets 3D via BetterModel com combate automático, habilidades ativas configuráveis e menu visual em PT-BR.',
+                    summary: 'Gerencie sua coleção de pets 3D via BetterModel com Fazenda de Adoção, combate automático, habilidades ativas e painel de estatísticas.',
                     steps: [
-                        'Instale o BetterModel e adicione os modelos 3D dos seus mascotes na pasta de modelos.',
-                        'Configure as permissões de cada mascote no LuckPerms ou na loja do servidor.',
-                        'No jogo, clique direito no pet para interagir (ou montar, em pets montáveis) e SHIFT + Clique Direito para abrir /pets.',
-                        'Use /pets reload sempre que ajustar configurações no arquivo YAML.'
+                        'Instale o BetterModel e adicione os modelos 3D dos seus mascotes em plugins/BetterModel/models/.',
+                        'Use /fazendapets para posicionar os mascotes demonstrativos da Fazenda de Adoção no Spawn.',
+                        'No jogo, clique direito no pet para interagir (ou montar) e SHIFT + Clique Direito para abrir atributos ou /pets.',
+                        'Use /darpet <jogador> <pet> para entregar mascotes via loja ou eventos e /pets reload para recarregar.'
                     ],
                     commands: [
                         ['/pets', 'Abre o menu visual de seleção e gerenciamento de Pets'],
+                        ['/fazendapets', 'Gerencia a Fazenda de Adoção de Pets no Spawn (Admin)'],
+                        ['/darpet <nick> <pet>', 'Entrega ou remove um Pet 3D de um jogador (Admin)'],
                         ['/desmontar', 'Desmonta do pet montável atual'],
                         ['/pets reload', 'Recarrega configurações e definições (Admin)']
                     ],
-                    perms: ['ravok.admin (ou OP) — Recarregar e administrar pets']
+                    perms: ['ravok.admin (ou OP) — /darpet, /fazendapets e /pets reload']
                 }
             },
             {
@@ -1195,11 +1197,50 @@
                 }
             },
             {
+                id: 'ravok-armadura',
+                cat: 'gameplay',
+                name: 'RavokArmadura',
+                ver: 'v1.1.0',
+                plat: 'Paper 26.3 / 1.21+ • PacketEvents • Floodgate',
+                badge: 'NOVO',
+                icon: 'fa-shield',
+                price: 49.90,
+                oldPrice: 69.90,
+                desc: 'Plugin exclusivo para fundir Peitoral com Élitra mantendo 100% da proteção, ocultar visualmente qualquer peça de armadura mantendo a Élitra sempre visível, aplicar Skins de Élitra customizadas e traduzir títulos de menus Java para Bedrock.',
+                features: [
+                    'Fusão de Peitoral + Élitra em um único item (/armadura juntar e /armadura separar) sem perder encantamentos',
+                    'Armadura Invisível por peça (Capacete, Peitoral, Calça, Botas) via PacketEvents mantendo a Élitra visível',
+                    'Suporte nativo a 4 Skins exclusivas de Élitra (Solar, Dracônica, Fundador Soberano e Beta)',
+                    'BedrockUiSanitizer integrado: limpa fontes negativas dos menus Java para jogadores Bedrock'
+                ],
+                cmds: ['/armadura', '/armadura invisivel', '/armadura juntar', '/armadura separar'],
+                guide: {
+                    file: 'plugins/RavokArmadura/config.yml + bedrock_titles.properties',
+                    summary: 'Gerencie Armadura Invisível, fusão Peitoral+Élitra e sanitização automática de títulos de GUIs para Bedrock.',
+                    steps: [
+                        'Instale o PacketEvents (obrigatório) e opcionalmente o Floodgate para sanitização automática de menus Bedrock.',
+                        'Jogadores usam /armadura para abrir o menu Luxury Velvet ou /armadura invisivel para alternar rapidamente.',
+                        'Na aba Fundir Elitra, coloque o Peitoral e a Élitra para criar a Élitra Blindada sem perder proteção ou encantamentos.',
+                        'Adicione novos códigos PUA em bedrock_titles.properties se criar novos menus com texturas customizadas.'
+                    ],
+                    commands: [
+                        ['/armadura', 'Abre o menu principal de Armadura Invisível e Fusão de Élitra'],
+                        ['/armadura invisivel', 'Liga ou desliga rapidamente a visibilidade da armadura'],
+                        ['/armadura juntar / separar', 'Funde ou separa Peitoral + Élitra'],
+                        ['/armadura reload', 'Recarrega config.yml (Admin)']
+                    ],
+                    perms: [
+                        'ravokarmadura.use (padrão Todos) — Uso completo de /armadura',
+                        'ravokarmadura.admin (padrão OP) — /armadura reload'
+                    ]
+                }
+            },
+            {
                 id: 'ravok-dimensoes',
                 cat: 'gameplay',
                 name: 'RavokDimensões',
-                ver: 'v1.0.0',
-                plat: 'Paper 1.21+ • Nativo',
+                ver: 'v1.2.0',
+                plat: 'Paper 26.3 / 1.21+ • Nativo',
                 badge: 'NOVO',
                 icon: 'fa-portal-enter',
                 price: 49.90,
@@ -1241,39 +1282,39 @@
                 id: 'ravok-masmorras',
                 cat: 'gameplay',
                 name: 'RavokMasmorras',
-                ver: 'v1.0.0',
-                plat: 'Paper 1.21+ • BetterModel • Vault',
-                badge: 'NOVO',
+                ver: 'v1.3.0',
+                plat: 'Paper 26.3 / 1.21+ • BetterModel • Vault',
+                badge: 'ATUALIZADO',
                 icon: 'fa-dungeon',
                 price: 59.90,
                 oldPrice: 79.90,
-                desc: 'Plugin completo de Masmorras 100% configurável para BetterModel — configure quantos chefes e lacaios quiser em arenas individuais ou compartilhadas, com drops de Fragmentos físicos, Forja de Moedas virtuais (Aço Negro & Mitril), Loja da Masmorra texturizada e Painel Administrativo visual.',
+                desc: 'Plugin completo de Masmorras 100% configurável para BetterModel — configure quantos chefes e lacaios quiser em arenas individuais ou compartilhadas, com drops de Fragmentos físicos, Forja de Moedas virtuais (Aço Negro & Mitril), Pedra da Restauração, Loja texturizada e catálogo /tesouro.',
                 features: [
-                    'Agnóstico a modelos: adicione qualquer Boss e Lacaio do BetterModel no config.yml',
-                    'Suporta uma arena exclusiva por chefe ou múltiplos chefes compartilhando o mesmo mapa',
-                    'Economia exclusiva: drops de Fragmentos físicos, Forja de Moedas (Aço Negro / Mitril) e Loja da Masmorra',
-                    'Menus texturizados (/masmorras, /masmorras loja, /masmorras admin) + Placeholders PAPI (%ravokmasmorras_aco%, %ravokmasmorras_mitril%)'
+                    'Agnóstico a modelos: adicione qualquer Boss e Lacaio do BetterModel no config.yml + remoção individual de pontos por chefe',
+                    'Suporta uma arena exclusiva por chefe ou múltiplos chefes compartilhando o mesmo mapa (ex: Eldorado S3)',
+                    'Economia exclusiva: Fragmentos físicos, Forja de Moedas (Aço Negro / Mitril), Pedra da Restauração, Medalhas e Tags',
+                    'Menus texturizados (/masmorras, /masmorras loja, /masmorras admin, /tesouro) + Placeholders PAPI'
                 ],
-                cmds: ['/masmorras', '/masmorras loja', '/masmorras admin', '/masmorras forja'],
+                cmds: ['/masmorras', '/masmorras loja', '/masmorras admin', '/tesouro'],
                 guide: {
                     file: 'plugins/RavokMasmorras/config.yml + GUIA.md',
-                    summary: 'Motor de Masmorras configurável com Bosses BetterModel, Lacaios de patrulha, Forja de Fragmentos e Loja da Masmorra.',
+                    summary: 'Motor de Masmorras configurável com Bosses BetterModel, Lacaios de patrulha, Forja de Fragmentos, Loja e /tesouro Admin.',
                     steps: [
                         'Coloque seus modelos .bbmodel na pasta plugins/BetterModel/models/ e execute /bm reload.',
                         'Cadastre cada masmorra em plugins/RavokMasmorras/config.yml (dentro de dungeons:) definindo model, habilidades, minion e drops.',
-                        'Entre em cada arena no jogo e use /masmorras admin (ou /masmorras admin setentrada / setboss / addpatrulha <id>) para marcar entradas, ponto do boss e rondas dos lacaios.',
-                        'Configure livremente os produtos, preços em Moedas (cost-aco ou cost-mitril) e comandos de recompensa na seção shop: do config.yml.'
+                        'Use /masmorras admin para marcar entradas, ponto do boss, patrulhas e remover individualmente qualquer posição salva.',
+                        'Use /tesouro [ovos|elytras|armas|reliquias] (Admin) para testar e retirar qualquer item customizado, ovo ou relíquia.'
                     ],
                     commands: [
                         ['/masmorras', 'Abre o menu principal de Masmorras e teleporte para as arenas'],
                         ['/masmorras loja', 'Abre a Loja da Masmorra e a Forja de Fragmentos → Moedas (alias /masmorras forja)'],
-                        ['/masmorras admin', 'Painel administrativo visual (ativar, spawnar boss, interromper, limpar, recarregar)'],
-                        ['/masmorras admin setentrada|setboss|addpatrulha <id>', 'Marca entrada, ponto do boss e patrulhas (suporta 1 ou vários bosses por mapa)'],
+                        ['/masmorras admin', 'Painel administrativo visual (ativar, spawnar boss, interromper, limpar, remover pontos, recarregar)'],
+                        ['/tesouro [aba]', 'Catálogo Admin de Ovos Customizados, Elytras, Armas e Relíquias'],
                         ['/masmorras darmoeda|darfrag <jogador> <aco|mitril> <qtd>', 'Entrega moedas virtuais ou fragmentos físicos (Admin)']
                     ],
                     perms: [
                         'Todos os jogadores — Menu /masmorras, loja da masmorra e forja',
-                        'ravok.masmorras.admin (padrão OP) — Painel /masmorras admin e comandos administrativos'
+                        'ravok.masmorras.admin (padrão OP) — Painel /masmorras admin e /tesouro'
                     ],
                     placeholders: ['%ravokmasmorras_aco%', '%ravokmasmorras_mitril%']
                 }
@@ -1393,20 +1434,20 @@
                 id: 'ravok-skript',
                 cat: 'gameplay',
                 name: 'RavokSkript',
-                ver: 'v1.1.0',
-                plat: 'Paper 1.21+ • All-in-One',
+                ver: 'v2.0.0',
+                plat: 'Paper 26.3 / 1.21+ • All-in-One',
                 badge: 'ESSENCIAL',
                 icon: 'fa-toolbox',
-                price: 34.90,
-                oldPrice: 49.90,
-                desc: 'Canivete suíço de utilitários nativos em Java: substitui 7+ plugins pesados (Filtro de Comandos/Tab, Elevador, XpBottle, Sentar, RTP com Menu, Dia Fixo, Anti-Fantasmas e Área AFK).',
+                price: 39.90,
+                oldPrice: 54.90,
+                desc: 'Suíte completa em Java puro: Filtro de Comandos/Tab, Passe de Batalha (36 níveis), /trolar Luxury Velvet, /correio, /pix, /rtp, /xpbottle, /sentar, /beta, /shop automático para Bedrock, Bares e Limpa-Chão com ActionBar.',
                 features: [
-                    'Filtro de Comandos e TabComplete limpo para proteger a lista de plugins',
-                    'Elevador Vertical (pular sobe / Shift desce) + /sentar + /xpbottle + /rtp',
-                    'Dia Eterno & Sem Chuva em mundos configurados + Anti-Fantasmas nativo',
-                    'Área AFK nativa com ActionBar ao vivo e recompensas automáticas'
+                    'Passe de Batalha completo de 36 níveis (Grátis & Premium) com recompensas exclusivas',
+                    'Painel /trolar completo (Lista, Ações e Locais) com texturas Luxury Velvet + /correio e /pix',
+                    'Elevador Vertical, /xpbottle, /sentar, /rtp por dimensão, /beta e roteamento automático /shop (Java ↔ Bedrock)',
+                    'Dia Eterno, Anti-Fantasmas, Área AFK e Limpa-Chão sutil com contagem regressiva na ActionBar'
                 ],
-                cmds: ['/rtp', '/xpbottle', '/sentar', '/elevador', '/ravokskript'],
+                cmds: ['/rtp', '/passe', '/correio', '/pix', '/trolar', '/xpbottle'],
                 guide: {
                     file: 'plugins/RavokSkript/config.yml',
                     summary: 'Utilitários nativos em Java que substituem EasyCommandBlocker, Elevador, XpBottle, GSit, Clima Fixo, Anti-Phantoms e Área AFK.',
@@ -1536,18 +1577,18 @@
                 id: 'ravok-social',
                 cat: 'rede',
                 name: 'RavokSocialPaper',
-                ver: 'v2.1.0',
-                plat: 'Paper 1.21+ • Discord API',
+                ver: 'v2.2.0',
+                plat: 'Paper 26.3 / 1.21+ • Discord API',
                 badge: 'DESTAQUE',
                 icon: 'fa-tower-broadcast',
                 price: 39.90,
                 oldPrice: 54.90,
-                desc: 'Plugin unificado que substitui 5 plugins pesados: Chat Global/Local, menu /chat de preferências, [item] nativo, Emojis, ChatGames automáticos, Anúncios, /live on e Ponte Discord.',
+                desc: 'Plugin unificado de Chat & Comunidade: Chat Global/Local sem delay para Staff/VIPs/Criadores, menu /chat texturizado, [item] nativo, Emojis, ChatGames com Chaves Comuns, /live on e Ponte bidirecional Discord.',
                 features: [
-                    'Chat Global (/g) e Local (/l) com isolamento automático entre Lobby e Reino',
-                    'Menu /chat para cada jogador ativar/desativar canais, Scoreboard e BossBar',
-                    '[item]/[mao] nativo sem ProtocolLib + Emojis + ChatGames a cada 7 min',
-                    'Ponte bidirecional Discord ↔ Minecraft + divulgação de lives (/live on)'
+                    'Chat Global (/g) e Local (/l) com zero delay para Staff, Criadores e VIPs + isolamento Lobby/Reino',
+                    'Menu /chat texturizado para ativar/desativar canais, Scoreboard e BossBar',
+                    '[item]/[mao] nativo + Emojis + ChatGames automáticos premiando com Chaves Comuns',
+                    'Ponte bidirecional Discord ↔ Minecraft + divulgação estilizada de lives (/live on)'
                 ],
                 cmds: ['/chat', '/g', '/l', '/live on', '/chatgame start'],
                 guide: {
@@ -1574,20 +1615,20 @@
                 id: 'ravok-site',
                 cat: 'rede',
                 name: 'RavokSite',
-                ver: 'v1.1.0',
-                plat: 'Paper 1.21+ • API REST',
+                ver: 'v2.0.0',
+                plat: 'Paper 26.3 / 1.21+ • API REST + Stripe',
                 badge: 'E-COMMERCE',
                 icon: 'fa-globe',
-                price: 39.90,
-                oldPrice: 54.90,
-                desc: 'Ponte oficial entre o servidor Minecraft e a sua Loja Web/Bot Discord — entrega compras automaticamente no /correio ou /resgatar, converte VIPs 30d e vincula contas.',
+                price: 44.90,
+                oldPrice: 59.90,
+                desc: 'Loja Oficial In-Game (/lojaonline) com QR Code PIX e Cartão via Stripe (Dialog 26.3 no Java + checkout no chat para Bedrock), compra por Coins na mesma tela e entrega instantânea no /correio.',
                 features: [
-                    'Menu /resgatar integrado ao /correio com botão Coletar Tudo',
-                    'Converte pacotes VIP 30 dias automaticamente no LuckPerms (addtemp 30d)',
-                    'Vinculação de conta Minecraft ↔ Site/Discord (/vincular)',
-                    'Comandos de diagnóstico e recarga ao vivo (/ravoksite reload)'
+                    'Catálogo Luxury Velvet (/lojaonline) integrado ao site com categorias VIPs (30d e 15d), Coins, Chaves, Tags e Encantamentos',
+                    'Checkout nativo via Dialog 26.3 com QR Code PIX real (Java) e link/Copia-e-Cola inteligente (Bedrock)',
+                    'Opção dupla de pagamento na confirmação: PIX/Cartão ou saldo de Coins em tempo real',
+                    'Converte VIPs 15d/30d automaticamente no LuckPerms e entrega via /correio'
                 ],
-                cmds: ['/resgatar', '/vincular', '/ravoksite reload'],
+                cmds: ['/lojaonline', '/resgatar', '/vincular', '/ravokreload'],
                 guide: {
                     file: 'plugins/RavokSite/config.yml',
                     summary: 'Integração oficial entre a loja web e o servidor Minecraft com entrega automática via /resgatar e /correio.',
