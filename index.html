@@ -201,10 +201,30 @@
             flex-shrink: 0;
         }
 
-        .ti-gold { background: rgba(245, 197, 66, 0.14); color: var(--gold); border: 1px solid rgba(245, 197, 66, 0.25); }
-        .ti-cyan { background: rgba(0, 210, 255, 0.13); color: var(--cyan); border: 1px solid rgba(0, 210, 255, 0.25); }
-        .ti-green { background: rgba(34, 197, 94, 0.13); color: var(--emerald); border: 1px solid rgba(34, 197, 94, 0.25); }
-        .ti-purple { background: rgba(168, 85, 247, 0.14); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.25); }
+        .ti-gold {
+            background: linear-gradient(180deg, #ffe27a 0%, #f5c542 55%, #d69614 100%);
+            color: #05070d;
+            border: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #916207, 0 8px 18px -6px rgba(245, 197, 66, 0.42);
+        }
+        .ti-cyan {
+            background: linear-gradient(180deg, #67e8ff 0%, #00c4f0 55%, #0284c7 100%);
+            color: #04101d;
+            border: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 #075985, 0 8px 18px -6px rgba(0, 210, 255, 0.4);
+        }
+        .ti-green {
+            background: linear-gradient(180deg, #6ee7b7 0%, #22c55e 55%, #15803d 100%);
+            color: #041a0d;
+            border: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 0 #14532d, 0 8px 18px -6px rgba(34, 197, 94, 0.4);
+        }
+        .ti-purple {
+            background: linear-gradient(180deg, #d8b4fe 0%, #a855f7 55%, #7e22ce 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #581c87, 0 8px 18px -6px rgba(168, 85, 247, 0.42);
+        }
 
         .telemetry-val {
             font-family: 'Oxanium', sans-serif;
@@ -428,9 +448,10 @@
             border-radius: 11px;
             display: grid;
             place-items: center;
-            background: rgba(0, 210, 255, 0.12);
-            color: var(--cyan);
-            border: 1px solid rgba(0, 210, 255, 0.25);
+            background: linear-gradient(180deg, #ffe27a 0%, #f5c542 55%, #d69614 100%);
+            color: #05070d;
+            border: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 0 #916207, 0 8px 16px -6px rgba(245, 197, 66, 0.38);
             font-size: 1rem;
         }
 
@@ -1144,10 +1165,10 @@
             display: grid;
             place-items: center;
             font-size: 1.8rem;
-            color: var(--cyan);
-            background: rgba(0, 210, 255, 0.12);
-            border: 1px solid var(--border-cyan);
-            box-shadow: 0 0 32px rgba(0, 210, 255, 0.22);
+            color: #05070d;
+            background: linear-gradient(180deg, #ffe27a 0%, #f5c542 55%, #d69614 100%);
+            border: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 0 #916207, 0 14px 32px -6px rgba(245, 197, 66, 0.45);
             margin-bottom: 16px;
         }
 
