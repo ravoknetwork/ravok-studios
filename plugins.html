@@ -337,9 +337,10 @@
             gap: 9px;
             padding: 12px 18px;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px dashed rgba(245, 197, 66, 0.45);
-            color: var(--gold-bright);
+            background: linear-gradient(180deg, #ffe27a 0%, #f5c542 55%, #d69614 100%);
+            border: none;
+            color: #05070d;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 0 #916207, 0 10px 24px -6px rgba(245, 197, 66, 0.38);
             font-family: inherit;
             font-size: 0.88rem;
             font-weight: 800;
@@ -348,9 +349,9 @@
         }
 
         .btn-download-soon:hover {
-            background: rgba(245, 197, 66, 0.12);
-            border-style: solid;
-            transform: translateY(-1px);
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 0 #916207, 0 14px 30px -6px rgba(245, 197, 66, 0.5);
         }
 
         .plug-actions-row {
@@ -366,9 +367,9 @@
             gap: 7px;
             padding: 12px 14px;
             border-radius: 12px;
-            background: rgba(56, 217, 255, 0.1);
-            border: 1px solid rgba(56, 217, 255, 0.32);
-            color: var(--cyan);
+            background: rgba(245, 197, 66, 0.12);
+            border: 1px solid rgba(245, 197, 66, 0.4);
+            color: var(--gold-bright);
             font-family: inherit;
             font-size: 0.82rem;
             font-weight: 800;
@@ -378,8 +379,9 @@
         }
 
         .btn-plug-guide:hover {
-            background: rgba(56, 217, 255, 0.2);
-            border-color: var(--cyan);
+            background: linear-gradient(180deg, #ffe27a 0%, #f5c542 55%, #d69614 100%);
+            color: #05070d;
+            border-color: transparent;
             transform: translateY(-1px);
         }
 
@@ -914,7 +916,7 @@
             <div class="plug-hero-cta">
                 <span class="soon-banner-pill"><i class="fa-solid fa-clock"></i> Vendas &amp; Downloads em Breve</span>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
-                    <a href="#guia-config" class="btn-rvk" style="background:rgba(56,217,255,0.14);border:1px solid rgba(56,217,255,0.38);color:var(--cyan);">
+                    <a href="#guia-config" class="btn-rvk btn-rvk-gold">
                         <i class="fa-solid fa-book-open"></i> Tutorial de Configuração
                     </a>
                     <a href="/discord" target="_blank" rel="noopener" class="btn-rvk btn-rvk-discord">
