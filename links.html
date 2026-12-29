@@ -4,298 +4,353 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAVOK STUDIOS — @ravoknetwork • Links Oficiais</title>
-    <meta name="description" content="Links oficiais da @ravoknetwork: Instagram, TikTok, Twitch, GitHub, Discord, Site, Loja e Modpack.">
+    <meta name="description" content="Todos os links oficiais da @ravoknetwork: Instagram, TikTok, Twitch, GitHub, Discord, Site, Loja, Modpack e Wiki.">
     <meta property="og:title" content="RAVOK STUDIOS (@ravoknetwork) — Links Oficiais">
-    <meta property="og:description" content="Reino Escondido • Java: ravok.network | Bedrock: mc.ravok.network:26825">
-    <meta property="og:image" content="https://ravok-studios.vercel.app/assets/world/footer_night_sky.jpg">
+    <meta property="og:description" content="Survival Custom • Reino Escondido — Java: ravok.network | Bedrock: mc.ravok.network:26825">
+    <meta property="og:image" content="https://ravok-studios.vercel.app/assets/logo.jpg">
     <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="/assets/ravok-theme.css">
     <style>
         body {
-            margin: 0;
             min-height: 100vh;
-            background: #060b1a;
-            color: var(--text-1);
-            overflow-x: hidden;
-            position: relative;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 14px 44px;
         }
 
-        /* FUNDO FULL-BLEED CONTÍNUO DE ILHAS FLUTUANTES NOTURNAS (SEM BORDAS CORTADAS) */
-        .world-bg-top {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background:
-                linear-gradient(180deg, rgba(6, 11, 26, 0.25) 0%, rgba(7, 13, 32, 0.58) 42%, rgba(6, 10, 24, 0.92) 78%, #050814 100%),
-                url('/assets/world/footer_night_sky.jpg') center top / cover no-repeat;
-        }
-
-        /* TRILHA CONSTELAÇÃO / CORDA DOURADA SUTIL NO FUNDO */
-        .constellation-svg {
-            position: absolute;
-            top: 220px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 680px;
-            height: calc(100% - 260px);
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.35;
-        }
-
-        .bio-wrap {
+        .bio-shell {
             position: relative;
             z-index: 2;
             width: 100%;
             max-width: 520px;
-            margin: 0 auto;
-            padding: 44px 18px 56px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
         }
 
-        /* PERFIL */
-        .bio-head {
+        /* HERO CARD NO MESMO PADRÃO DO SITE PRINCIPAL */
+        .bio-hero-card {
             width: 100%;
+            background: linear-gradient(155deg, rgba(13, 21, 41, 0.92), rgba(7, 11, 23, 0.96));
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            padding: 28px 22px 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .bio-hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
         }
 
         .bio-logo-wrap {
             position: relative;
-            width: 132px;
-            height: 132px;
+            width: 118px;
+            height: 118px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 8px;
+            margin: 6px 0 6px;
         }
 
         .bio-logo-wrap::before {
             content: '';
             position: absolute;
-            inset: 8px;
+            inset: 6px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(245, 197, 66, 0.34) 0%, rgba(56, 217, 255, 0.16) 55%, transparent 75%);
-            filter: blur(16px);
+            background: radial-gradient(circle, rgba(245, 197, 66, 0.30) 0%, rgba(0, 210, 255, 0.14) 55%, transparent 75%);
+            filter: blur(14px);
         }
 
         .bio-logo {
             position: relative;
             z-index: 1;
-            width: 122px;
-            height: 122px;
+            width: 110px;
+            height: 110px;
             object-fit: contain;
-            filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.72));
-            animation: logoFloat 4.2s ease-in-out infinite;
+            filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72));
+            animation: bioFloat 4.2s ease-in-out infinite;
         }
 
-        @keyframes logoFloat {
+        @keyframes bioFloat {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
+            50% { transform: translateY(-6px); }
         }
 
-        .bio-name {
+        .bio-title {
             font-family: 'Oxanium', 'Poppins', sans-serif;
-            font-size: clamp(1.7rem, 5vw, 2.05rem);
+            font-size: clamp(1.6rem, 5.5vw, 2rem);
             font-weight: 800;
             letter-spacing: 0.04em;
-            margin: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+            margin: 4px 0 6px;
+            line-height: 1.1;
         }
 
-        .bio-name span {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+        .bio-title span {
+            background: linear-gradient(135deg, var(--gold-bright), var(--cyan));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .bio-handle {
-            margin: 6px 0 10px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 13px;
-            border-radius: 999px;
-            background: rgba(10, 18, 40, 0.72);
-            border: 1px solid rgba(245, 197, 66, 0.34);
-            color: var(--gold-bright);
-            font-size: 0.82rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
             font-weight: 700;
-            backdrop-filter: blur(10px);
+            color: var(--cyan);
+            margin-bottom: 10px;
         }
-
-        .bio-handle i { color: var(--cyan); font-size: 0.78rem; }
 
         .bio-desc {
-            font-size: 0.87rem;
+            font-size: 0.84rem;
             color: var(--text-2);
             line-height: 1.55;
-            max-width: 400px;
+            max-width: 410px;
             margin: 0 0 14px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
         }
 
-        .bio-live-pill {
+        .bio-status-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 7px 15px;
+            padding: 7px 14px;
             border-radius: 999px;
-            background: rgba(9, 17, 38, 0.8);
-            border: 1px solid rgba(56, 217, 255, 0.32);
-            backdrop-filter: blur(12px);
-            font-size: 0.78rem;
+            background: rgba(5, 9, 20, 0.85);
+            border: 1px solid var(--border-cyan);
+            font-size: 0.76rem;
             font-weight: 700;
             color: var(--text-1);
         }
 
         .bio-dot {
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #4ade80;
-            box-shadow: 0 0 10px #4ade80;
+            background: var(--emerald);
+            box-shadow: 0 0 10px var(--emerald);
             flex-shrink: 0;
         }
 
         .bio-dot.off {
-            background: #f87171;
-            box-shadow: 0 0 10px #f87171;
+            background: var(--rose);
+            box-shadow: 0 0 10px var(--rose);
         }
 
-        /* RÓTULO SUTIL DE SEÇÃO */
-        .sec-label {
+        /* RÓTULO DE SEÇÃO NO PADRÃO RAVOK */
+        .bio-kicker {
             width: 100%;
             display: flex;
             align-items: center;
             gap: 10px;
-            margin: 4px 0 -6px;
-            font-family: 'Oxanium', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 800;
+            margin: 4px 0 -4px;
+            font-family: 'Silkscreen', monospace;
+            font-size: 0.65rem;
             letter-spacing: 0.14em;
-            text-transform: uppercase;
             color: var(--cyan);
+            text-transform: uppercase;
         }
 
-        .sec-label::before,
-        .sec-label::after {
+        .bio-kicker::before,
+        .bio-kicker::after {
             content: '';
             flex: 1;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(56, 217, 255, 0.28), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
         }
 
-        /* PRIORIDADE: REDES SOCIAIS (@ravoknetwork) EM CRISTAIS DE VIDRO */
+        /* PRIORIDADE 1: REDES SOCIAIS @ravoknetwork */
         .social-grid {
             width: 100%;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
         }
 
-        .glass-social {
-            --accent: #38d9ff;
+        .social-card {
+            --accent: var(--gold);
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 14px 15px;
-            border-radius: 18px;
+            padding: 13px 14px;
+            border-radius: 16px;
             text-decoration: none;
             color: var(--text-1);
-            background: linear-gradient(155deg, rgba(16, 28, 60, 0.76), rgba(8, 14, 32, 0.88));
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 28px -16px rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(14px);
+            background: linear-gradient(160deg, rgba(13, 21, 41, 0.9), rgba(8, 13, 28, 0.95));
+            border: 1px solid var(--border-1);
+            box-shadow: var(--shadow-card);
             position: relative;
             overflow: hidden;
+            min-height: 68px;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .glass-social::after {
+        .social-card::before {
             content: '';
             position: absolute;
             top: 0;
-            left: 16px;
-            right: 16px;
-            height: 1px;
+            left: 14px;
+            right: 14px;
+            height: 1.5px;
             background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            opacity: 0.65;
+            opacity: 0.7;
         }
 
-        .glass-social:hover {
-            transform: translateY(-3px);
+        .social-card:hover {
+            transform: translateY(-2px);
             border-color: var(--accent);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 14px 30px -12px rgba(0, 0, 0, 0.85), 0 0 24px -10px var(--accent);
+            box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.9), 0 0 22px -12px var(--accent);
         }
 
-        .gs-ico {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
+        .social-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: #ffffff;
             background: var(--ico-bg);
-            box-shadow: 0 6px 16px -6px var(--accent);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             flex-shrink: 0;
         }
 
-        .gs-name {
+        .social-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .social-name {
             font-family: 'Oxanium', sans-serif;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 800;
             line-height: 1.15;
         }
 
-        .gs-at {
-            font-size: 0.73rem;
+        .social-at {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
             color: var(--text-3);
-            font-weight: 600;
             margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* CARDS DE LINK EM VIDRO TRANSLÚCIDO RAVOK */
-        .link-stack {
+        /* IPS JAVA & BEDROCK */
+        .ip-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .ip-btn {
+            background: linear-gradient(160deg, rgba(13, 21, 41, 0.9), rgba(8, 13, 28, 0.95));
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-height: 72px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ip-btn.bedrock {
+            border-color: var(--border-cyan);
+        }
+
+        .ip-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold-bright);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .ip-btn.bedrock:hover {
+            border-color: var(--cyan);
+            box-shadow: var(--shadow-cyan);
+        }
+
+        .ip-label {
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ip-btn.bedrock .ip-label {
+            color: var(--cyan);
+        }
+
+        .ip-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-1);
+            word-break: break-all;
+        }
+
+        .ip-sub {
+            font-size: 0.69rem;
+            color: var(--text-3);
+            font-weight: 600;
+        }
+
+        /* CARDS DE LINKS OFICIAIS */
+        .links-stack {
             width: 100%;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
-        .glass-link {
-            --accent: #f5c542;
+        .rvk-link-card {
+            --accent: var(--gold);
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 14px;
-            padding: 14px 16px;
-            border-radius: 18px;
+            gap: 13px;
+            padding: 13px 15px;
+            border-radius: 16px;
             text-decoration: none;
             color: var(--text-1);
-            background: linear-gradient(155deg, rgba(15, 26, 56, 0.76), rgba(8, 13, 30, 0.88));
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 26px -16px rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(14px);
+            background: linear-gradient(160deg, rgba(13, 21, 41, 0.9), rgba(8, 13, 28, 0.95));
+            border: 1px solid var(--border-1);
+            box-shadow: var(--shadow-card);
             position: relative;
             overflow: hidden;
+            min-height: 66px;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .glass-link::before {
+        .rvk-link-card::before {
             content: '';
             position: absolute;
             left: 0;
@@ -304,21 +359,20 @@
             width: 3px;
             border-radius: 0 4px 4px 0;
             background: var(--accent);
-            opacity: 0.9;
         }
 
-        .glass-link.discord-main {
-            background: linear-gradient(135deg, rgba(88, 101, 242, 0.34), rgba(14, 24, 54, 0.88));
-            border-color: rgba(129, 140, 248, 0.42);
+        .rvk-link-card.discord-featured {
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.25), rgba(10, 16, 35, 0.95));
+            border-color: rgba(129, 140, 248, 0.4);
         }
 
-        .glass-link:hover {
-            transform: translateY(-2.5px);
+        .rvk-link-card:hover {
+            transform: translateY(-2px);
             border-color: var(--accent);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 32px -14px rgba(0, 0, 0, 0.9), 0 0 24px -12px var(--accent);
+            box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.9), 0 0 24px -12px var(--accent);
         }
 
-        .gl-ico {
+        .rlc-ico {
             width: 42px;
             height: 42px;
             border-radius: 12px;
@@ -327,25 +381,28 @@
             justify-content: center;
             font-size: 1.15rem;
             color: var(--accent);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-1);
             flex-shrink: 0;
         }
 
-        .gl-body { flex: 1; min-width: 0; }
+        .rlc-body {
+            flex: 1;
+            min-width: 0;
+        }
 
-        .gl-title {
+        .rlc-title {
             font-family: 'Oxanium', sans-serif;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 800;
             color: var(--text-1);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
-        .gl-badge {
+        .rlc-badge {
             font-family: 'Poppins', sans-serif;
             font-size: 0.6rem;
             font-weight: 800;
@@ -353,107 +410,56 @@
             text-transform: uppercase;
             padding: 2px 7px;
             border-radius: 999px;
-            background: rgba(245, 197, 66, 0.15);
-            border: 1px solid rgba(245, 197, 66, 0.36);
+            background: rgba(245, 197, 66, 0.14);
+            border: 1px solid var(--border-gold);
             color: var(--gold-bright);
         }
 
-        .gl-sub {
-            font-size: 0.77rem;
+        .rlc-sub {
+            font-size: 0.76rem;
             color: var(--text-2);
             margin-top: 2px;
             line-height: 1.35;
         }
 
-        .gl-arrow {
+        .rlc-arrow {
             color: var(--text-3);
             font-size: 0.82rem;
             transition: transform 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
         }
 
-        .glass-link:hover .gl-arrow {
+        .rvk-link-card:hover .rlc-arrow {
             color: var(--accent);
             transform: translateX(3px);
         }
 
-        /* IPS JAVA & BEDROCK */
-        .ip-row {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .ip-pill {
-            background: linear-gradient(155deg, rgba(14, 25, 54, 0.8), rgba(7, 12, 28, 0.9));
-            border: 1px solid rgba(245, 197, 66, 0.3);
-            border-radius: 16px;
-            padding: 12px 14px;
-            text-align: left;
-            cursor: pointer;
-            font-family: inherit;
-            backdrop-filter: blur(12px);
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-
-        .ip-pill.bedrock { border-color: rgba(56, 217, 255, 0.3); }
-        .ip-pill:hover { transform: translateY(-2px); border-color: var(--gold-bright); box-shadow: 0 10px 24px -12px rgba(245, 197, 66, 0.35); }
-        .ip-pill.bedrock:hover { border-color: var(--cyan); box-shadow: 0 10px 24px -12px rgba(56, 217, 255, 0.35); }
-
-        .ip-kicker {
-            font-size: 0.66rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--gold-bright);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .ip-pill.bedrock .ip-kicker { color: var(--cyan); }
-
-        .ip-code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--text-1);
-        }
-
-        .ip-note {
-            font-size: 0.69rem;
-            color: var(--text-3);
-            font-weight: 600;
-        }
-
-        /* COMPARTILHAR & RODAPÉ */
-        .share-pill {
-            margin-top: 6px;
+        /* COMPARTILHAR E RODAPÉ */
+        .bio-share-btn {
+            margin-top: 4px;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 9px 18px;
+            padding: 10px 18px;
+            min-height: 42px;
             border-radius: 999px;
-            background: rgba(12, 22, 48, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-2);
             color: var(--text-2);
             font-family: inherit;
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
-            backdrop-filter: blur(10px);
             transition: all 0.2s ease;
         }
 
-        .share-pill:hover {
+        .bio-share-btn:hover {
             color: var(--gold-bright);
-            border-color: rgba(245, 197, 66, 0.45);
+            border-color: var(--border-gold);
+            background: rgba(245, 197, 66, 0.08);
         }
 
-        .bio-foot {
+        .bio-footer {
             margin-top: 6px;
             text-align: center;
             font-size: 0.72rem;
@@ -461,167 +467,158 @@
             line-height: 1.6;
         }
 
-        @media (max-width: 460px) {
-            .social-grid, .ip-row { grid-template-columns: 1fr; }
+        @media (max-width: 420px) {
+            body { padding: 18px 12px 36px; }
+            .bio-hero-card { padding: 22px 16px 20px; border-radius: 20px; }
+            .social-grid, .ip-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <div class="world-bg-top" aria-hidden="true"></div>
-    <canvas id="ravok-live-bg" style="opacity:0.55;"></canvas>
+    <div class="rvk-bg-glow"></div>
+    <div class="rvk-bg-grid"></div>
+    <canvas id="ravok-live-bg"></canvas>
 
-    <!-- Trilha dourada sutil serpenteando entre as seções -->
-    <svg class="constellation-svg" viewBox="0 0 680 1100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path d="M 520 0 C 650 180, 620 340, 340 460 C 60 580, 50 760, 320 880 C 560 990, 540 1050, 340 1100"
-              stroke="url(#rvkLine)" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>
-        <defs>
-            <linearGradient id="rvkLine" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f5c542" stop-opacity="0.9"/>
-                <stop offset="50%" stop-color="#38d9ff" stop-opacity="0.8"/>
-                <stop offset="100%" stop-color="#f5c542" stop-opacity="0.2"/>
-            </linearGradient>
-        </defs>
-    </svg>
-
-    <main class="bio-wrap">
-        <!-- PERFIL -->
-        <section class="bio-head">
+    <main class="bio-shell">
+        <!-- PERFIL NO PADRÃO RAVOK STUDIOS -->
+        <section class="bio-hero-card">
+            <div class="rvk-badge"><i class="fa-solid fa-crown"></i> Rede Ravok • Survival Custom</div>
             <div class="bio-logo-wrap">
                 <img src="/assets/showcase/ravok_logo_float.png" alt="RAVOK STUDIOS" class="bio-logo">
             </div>
-            <h1 class="bio-name">RAVOK <span>STUDIOS</span></h1>
+            <h1 class="bio-title">RAVOK <span>STUDIOS</span></h1>
             <div class="bio-handle"><i class="fa-solid fa-circle-check"></i> @ravoknetwork</div>
             <p class="bio-desc">Servidor brasileiro de Minecraft Survival Custom para Java &amp; Bedrock — cidades, pets 3D, eventos diários e plugins autorais.</p>
-            <div class="bio-live-pill">
+            <div class="bio-status-pill">
                 <span class="bio-dot" id="bio-dot"></span>
                 <span id="bio-status-txt">Conectando ao Reino Escondido...</span>
             </div>
         </section>
 
-        <!-- PRIORIDADE 1: REDES SOCIAIS @ravoknetwork -->
-        <div class="sec-label">Redes Oficiais</div>
+        <!-- PRIORIDADE 1: REDES OFICIAIS @ravoknetwork -->
+        <div class="bio-kicker">Redes Oficiais</div>
         <section class="social-grid" aria-label="Redes Sociais @ravoknetwork">
-            <a href="https://instagram.com/ravoknetwork" target="_blank" rel="noopener" class="glass-social" style="--accent:#f472b6; --ico-bg:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#bc1888);">
-                <div class="gs-ico"><i class="fa-brands fa-instagram"></i></div>
-                <div>
-                    <div class="gs-name">Instagram</div>
-                    <div class="gs-at">@ravoknetwork</div>
+            <a href="https://instagram.com/ravoknetwork" target="_blank" rel="noopener" class="social-card" style="--accent:#f472b6; --ico-bg:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#bc1888);">
+                <div class="social-ico"><i class="fa-brands fa-instagram"></i></div>
+                <div class="social-info">
+                    <div class="social-name">Instagram</div>
+                    <div class="social-at">@ravoknetwork</div>
                 </div>
             </a>
 
-            <a href="https://tiktok.com/@ravoknetwork" target="_blank" rel="noopener" class="glass-social" style="--accent:#38d9ff; --ico-bg:linear-gradient(135deg,#111827,#1f2937);">
-                <div class="gs-ico" style="color:#38d9ff;text-shadow:1.5px 1px 0 #ff2a6d;"><i class="fa-brands fa-tiktok"></i></div>
-                <div>
-                    <div class="gs-name">TikTok</div>
-                    <div class="gs-at">@ravoknetwork</div>
+            <a href="https://tiktok.com/@ravoknetwork" target="_blank" rel="noopener" class="social-card" style="--accent:#00d2ff; --ico-bg:linear-gradient(135deg,#0f172a,#1e293b);">
+                <div class="social-ico" style="color:#00d2ff;text-shadow:1.5px 1px 0 #ff2a6d;"><i class="fa-brands fa-tiktok"></i></div>
+                <div class="social-info">
+                    <div class="social-name">TikTok</div>
+                    <div class="social-at">@ravoknetwork</div>
                 </div>
             </a>
 
-            <a href="https://twitch.tv/ravoknetwork" target="_blank" rel="noopener" class="glass-social" style="--accent:#a855f7; --ico-bg:linear-gradient(135deg,#9146ff,#6d28d9);">
-                <div class="gs-ico"><i class="fa-brands fa-twitch"></i></div>
-                <div>
-                    <div class="gs-name">Twitch</div>
-                    <div class="gs-at">@ravoknetwork</div>
+            <a href="https://twitch.tv/ravoknetwork" target="_blank" rel="noopener" class="social-card" style="--accent:#a855f7; --ico-bg:linear-gradient(135deg,#9146ff,#6d28d9);">
+                <div class="social-ico"><i class="fa-brands fa-twitch"></i></div>
+                <div class="social-info">
+                    <div class="social-name">Twitch</div>
+                    <div class="social-at">@ravoknetwork</div>
                 </div>
             </a>
 
-            <a href="https://github.com/ravoknetwork" target="_blank" rel="noopener" class="glass-social" style="--accent:#60a5fa; --ico-bg:linear-gradient(135deg,#24292f,#0f172a);">
-                <div class="gs-ico"><i class="fa-brands fa-github"></i></div>
-                <div>
-                    <div class="gs-name">GitHub</div>
-                    <div class="gs-at">@ravoknetwork</div>
+            <a href="https://github.com/ravoknetwork" target="_blank" rel="noopener" class="social-card" style="--accent:#60a5fa; --ico-bg:linear-gradient(135deg,#1e293b,#0b1120);">
+                <div class="social-ico"><i class="fa-brands fa-github"></i></div>
+                <div class="social-info">
+                    <div class="social-name">GitHub</div>
+                    <div class="social-at">@ravoknetwork</div>
                 </div>
             </a>
         </section>
 
         <!-- DISCORD COM CONVITE AUTO-RENOVÁVEL -->
-        <a href="/discord" target="_blank" rel="noopener" class="glass-link discord-main" style="--accent:#818cf8;">
-            <div class="gl-ico" style="background:rgba(88,101,242,0.28);color:#e0e7ff;"><i class="fa-brands fa-discord"></i></div>
-            <div class="gl-body">
-                <div class="gl-title">Discord Oficial <span class="gl-badge" style="background:rgba(129,140,248,0.2);border-color:rgba(129,140,248,0.45);color:#c7d2fe;">Convite Ativo</span></div>
-                <div class="gl-sub">Eventos diários, sorteios, vitrine de prints e suporte da comunidade</div>
+        <a href="/discord" target="_blank" rel="noopener" class="rvk-link-card discord-featured" style="--accent:#818cf8;">
+            <div class="rlc-ico" style="background:rgba(88,101,242,0.28);color:#e0e7ff;border-color:rgba(129,140,248,0.4);"><i class="fa-brands fa-discord"></i></div>
+            <div class="rlc-body">
+                <div class="rlc-title">Discord Oficial <span class="rlc-badge" style="background:rgba(88,101,242,0.22);border-color:rgba(129,140,248,0.45);color:#c7d2fe;">Sempre Ativo</span></div>
+                <div class="rlc-sub">Eventos diários, sorteios, vitrine de prints e suporte da comunidade</div>
             </div>
-            <i class="fa-solid fa-chevron-right gl-arrow"></i>
+            <i class="fa-solid fa-chevron-right rlc-arrow"></i>
         </a>
 
         <!-- IPS JAVA & BEDROCK -->
-        <div class="sec-label">Jogue Agora</div>
-        <section class="ip-row">
-            <button type="button" class="ip-pill" onclick="copiarBio('ravok.network', 'IP Java copiado: ravok.network')">
-                <span class="ip-kicker"><span><i class="fa-solid fa-desktop"></i> Java (PC)</span><i class="fa-regular fa-copy"></i></span>
-                <span class="ip-code">ravok.network</span>
-                <span class="ip-note">Toque para copiar</span>
+        <div class="bio-kicker">Jogue Agora</div>
+        <section class="ip-grid" aria-label="IPs do Servidor">
+            <button type="button" class="ip-btn" onclick="copiarBio('ravok.network', 'IP Java copiado: ravok.network')">
+                <span class="ip-label"><span><i class="fa-solid fa-desktop"></i> Java (PC)</span><i class="fa-regular fa-copy"></i></span>
+                <span class="ip-val">ravok.network</span>
+                <span class="ip-sub">Toque para copiar</span>
             </button>
-            <button type="button" class="ip-pill bedrock" onclick="copiarBio('mc.ravok.network', 'IP Bedrock copiado! Porta: 26825')">
-                <span class="ip-kicker"><span><i class="fa-solid fa-mobile-screen"></i> Bedrock</span><i class="fa-regular fa-copy"></i></span>
-                <span class="ip-code">mc.ravok.network</span>
-                <span class="ip-note">Porta: 26825 • Copiar</span>
+            <button type="button" class="ip-btn bedrock" onclick="copiarBio('mc.ravok.network', 'IP Bedrock copiado! Porta: 26825')">
+                <span class="ip-label"><span><i class="fa-solid fa-mobile-screen"></i> Bedrock</span><i class="fa-regular fa-copy"></i></span>
+                <span class="ip-val">mc.ravok.network</span>
+                <span class="ip-sub">Porta: 26825 • Copiar</span>
             </button>
         </section>
 
         <!-- UNIVERSO RAVOK -->
-        <div class="sec-label">Universo Ravok</div>
-        <section class="link-stack">
-            <a href="/" class="glass-link" style="--accent:#f5c542;">
-                <div class="gl-ico"><i class="fa-solid fa-globe"></i></div>
-                <div class="gl-body">
-                    <div class="gl-title">Site Oficial — RAVOK STUDIOS</div>
-                    <div class="gl-sub">Conheça o Reino Escondido, mapa ao vivo e nossa equipe</div>
+        <div class="bio-kicker">Universo Ravok</div>
+        <section class="links-stack">
+            <a href="/" class="rvk-link-card" style="--accent:var(--gold);">
+                <div class="rlc-ico"><i class="fa-solid fa-globe"></i></div>
+                <div class="rlc-body">
+                    <div class="rlc-title">Site Oficial — RAVOK STUDIOS</div>
+                    <div class="rlc-sub">Mapa ao vivo do Reino Escondido, novidades e equipe</div>
                 </div>
-                <i class="fa-solid fa-chevron-right gl-arrow"></i>
+                <i class="fa-solid fa-chevron-right rlc-arrow"></i>
             </a>
 
-            <a href="/loja" class="glass-link" style="--accent:#4ade80;">
-                <div class="gl-ico"><i class="fa-solid fa-bag-shopping"></i></div>
-                <div class="gl-body">
-                    <div class="gl-title">Loja Oficial <span class="gl-badge">VIPs &amp; Pets</span></div>
-                    <div class="gl-sub">VIPs, Tags Animadas e Pets 3D entregues no /correio</div>
+            <a href="/loja" class="rvk-link-card" style="--accent:var(--emerald);">
+                <div class="rlc-ico"><i class="fa-solid fa-bag-shopping"></i></div>
+                <div class="rlc-body">
+                    <div class="rlc-title">Loja Oficial <span class="rlc-badge">VIPs &amp; Pets</span></div>
+                    <div class="rlc-sub">VIPs, Tags Animadas e Pets 3D com entrega no /correio</div>
                 </div>
-                <i class="fa-solid fa-chevron-right gl-arrow"></i>
+                <i class="fa-solid fa-chevron-right rlc-arrow"></i>
             </a>
 
-            <a href="/uploads/Ravok-ReinoEscondido-26.3.mrpack" download class="glass-link" style="--accent:#38d9ff;">
-                <div class="gl-ico"><i class="fa-solid fa-box-open"></i></div>
-                <div class="gl-body">
-                    <div class="gl-title">Modpack Base Oficial <span class="gl-badge" style="background:rgba(56,217,255,0.14);border-color:rgba(56,217,255,0.35);color:var(--cyan);">Fabric 26.3</span></div>
-                    <div class="gl-sub">Voice Chat, Emotes, Minimapa e Zoomify (.mrpack)</div>
+            <a href="/uploads/Ravok-ReinoEscondido-26.3.mrpack" download class="rvk-link-card" style="--accent:var(--cyan);">
+                <div class="rlc-ico"><i class="fa-solid fa-box-open"></i></div>
+                <div class="rlc-body">
+                    <div class="rlc-title">Modpack Base Oficial <span class="rlc-badge" style="background:rgba(0,210,255,0.12);border-color:var(--border-cyan);color:var(--cyan);">Fabric 26.3</span></div>
+                    <div class="rlc-sub">Voice Chat, Emotes, Minimapa e Zoomify (.mrpack)</div>
                 </div>
-                <i class="fa-solid fa-download gl-arrow"></i>
+                <i class="fa-solid fa-download rlc-arrow"></i>
             </a>
 
-            <a href="/wiki" class="glass-link" style="--accent:#a855f7;">
-                <div class="gl-ico"><i class="fa-solid fa-book-open"></i></div>
-                <div class="gl-body">
-                    <div class="gl-title">Wiki &amp; Guia do Jogador</div>
-                    <div class="gl-sub">Tutorial para iniciantes, terrenos e lista de comandos</div>
+            <a href="/wiki" class="rvk-link-card" style="--accent:var(--purple);">
+                <div class="rlc-ico"><i class="fa-solid fa-book-open"></i></div>
+                <div class="rlc-body">
+                    <div class="rlc-title">Wiki &amp; Guia do Jogador</div>
+                    <div class="rlc-sub">Tutorial para iniciantes, terrenos e lista de comandos</div>
                 </div>
-                <i class="fa-solid fa-chevron-right gl-arrow"></i>
+                <i class="fa-solid fa-chevron-right rlc-arrow"></i>
             </a>
 
-            <a href="/plugins" class="glass-link" style="--accent:#fb923c;">
-                <div class="gl-ico"><i class="fa-solid fa-puzzle-piece"></i></div>
-                <div class="gl-body">
-                    <div class="gl-title">Plugins Próprios &amp; Texturas</div>
-                    <div class="gl-sub">Catálogo dos sistemas autorais e menus pixel-art</div>
+            <a href="/plugins" class="rvk-link-card" style="--accent:#fb923c;">
+                <div class="rlc-ico"><i class="fa-solid fa-puzzle-piece"></i></div>
+                <div class="rlc-body">
+                    <div class="rlc-title">Plugins Próprios &amp; Texturas</div>
+                    <div class="rlc-sub">Catálogo dos sistemas autorais e menus pixel-art</div>
                 </div>
-                <i class="fa-solid fa-chevron-right gl-arrow"></i>
+                <i class="fa-solid fa-chevron-right rlc-arrow"></i>
             </a>
 
-            <a href="/portal" class="glass-link" style="--accent:#f472b6;">
-                <div class="gl-ico"><i class="fa-solid fa-lightbulb"></i></div>
-                <div class="gl-body">
-                    <div class="gl-title">Ravok Portal — Sugestões &amp; Bugs</div>
-                    <div class="gl-sub">Envie ideias e ajude a evoluir o servidor</div>
+            <a href="/portal" class="rvk-link-card" style="--accent:var(--rose);">
+                <div class="rlc-ico"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="rlc-body">
+                    <div class="rlc-title">Ravok Portal — Sugestões &amp; Bugs</div>
+                    <div class="rlc-sub">Envie ideias e ajude a evoluir o servidor</div>
                 </div>
-                <i class="fa-solid fa-chevron-right gl-arrow"></i>
+                <i class="fa-solid fa-chevron-right rlc-arrow"></i>
             </a>
         </section>
 
-        <button type="button" class="share-pill" onclick="compartilharBio()">
+        <button type="button" class="bio-share-btn" onclick="compartilharBio()">
             <i class="fa-solid fa-share-nodes"></i> Compartilhar esta página
         </button>
 
-        <footer class="bio-foot">
+        <footer class="bio-footer">
             <div>© 2026 RAVOK STUDIOS • @ravoknetwork • Reino Escondido</div>
             <div>Não somos afiliados à Mojang AB ou Microsoft.</div>
         </footer>

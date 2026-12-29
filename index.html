@@ -26,6 +26,16 @@
             .hero-desc { margin-left: auto; margin-right: auto; }
         }
 
+        @media (max-width: 600px) {
+            .hero-title { font-size: clamp(1.8rem, 8.2vw, 2.4rem); margin: 12px 0; }
+            .hero-desc { font-size: 0.9rem; margin-bottom: 18px; }
+            .hero-logo-float-wrap { max-width: 220px; margin: 0 auto; }
+            .hero-logo-float { max-width: 200px !important; }
+            .telemetry-grid { gap: 10px; }
+            .prints-stage { height: 220px !important; }
+            .map-stage { height: 340px !important; }
+        }
+
         .hero-title {
             font-family: 'Oxanium', sans-serif;
             font-size: clamp(2.25rem, 4.8vw, 3.85rem);
