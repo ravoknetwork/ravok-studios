@@ -113,28 +113,71 @@
         .btn {
             width: 100%;
             border: none;
-            border-radius: 10px;
+            border-radius: 11px;
             padding: 12px 20px;
-            font-weight: 600;
+            font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             margin-top: 8px;
-            color: white;
-            transition: all 0.2s ease;
-            font-size: 0.9rem;
+            color: #05070d;
+            transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
+            font-size: 0.88rem;
             text-decoration: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 rgba(0, 0, 0, 0.45);
         }
-        .btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-        .btn-sm { padding: 7px 12px; font-size: 0.78rem; width: auto; margin-top: 0; border-radius: 8px; }
-        .btn-primary { background: linear-gradient(135deg, #4f46e5, #3b82f6); }
-        .btn-success { background: linear-gradient(135deg, #16a34a, #22c55e); }
-        .btn-warning { background: linear-gradient(135deg, #d97706, #f59e0b); }
-        .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); }
-        .btn-cyan { background: linear-gradient(135deg, #00d2ff, #06b6d4); color: #050811; font-weight: 700; }
-        .btn-purple { background: linear-gradient(135deg, #9333ea, #a855f7); }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .btn:active { transform: translateY(1px); }
+        .btn-sm { padding: 7px 12px; font-size: 0.78rem; width: auto; margin-top: 0; border-radius: 9px; }
+        .btn-primary,
+        .btn-cyan {
+            background: linear-gradient(180deg, #ffe27a 0%, #f5c542 55%, #d69614 100%);
+            color: #05070d;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 0 #916207, 0 10px 24px -8px rgba(245, 197, 66, 0.42);
+        }
+        .btn-success {
+            background: linear-gradient(180deg, #6ee7b7 0%, #22c55e 55%, #15803d 100%);
+            color: #041a0d;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #14532d;
+        }
+        .btn-warning {
+            background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+            color: #05070d;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #78350f;
+        }
+        .btn-danger {
+            background: linear-gradient(180deg, #f87171 0%, #ef4444 55%, #b91c1c 100%);
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #7f1d1d;
+        }
+        .btn-purple {
+            background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #6b21a8 100%);
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #4c1d95;
+        }
+        .msg-preset-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .msg-preset-btn:hover { border-color: #f5c542; color: #ffe48f; }
+        .msg-preset-btn.active {
+            background: linear-gradient(180deg, #ffe27a 0%, #f5c542 55%, #d69614 100%);
+            color: #05070d;
+            border-color: transparent;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 3px 0 #916207;
+        }
 
         /* KANBAN & DEV CARDS */
         .kanban-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
@@ -711,9 +754,30 @@
                         </div>
                     </div>
 
+                    <div class="form-group" style="background: rgba(0,0,0,0.28); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px;">
+                        <label style="margin-bottom: 8px; display: block;">🔗 Botões de Link na Mensagem (até 5 botões — pré-configurados ou customizados)</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;" id="msg-botoes-presets">
+                            <button type="button" class="msg-preset-btn" data-key="site" onclick="togglePresetBotaoMsg('site')"><i class="fa-solid fa-globe"></i> Site Oficial</button>
+                            <button type="button" class="msg-preset-btn" data-key="loja" onclick="togglePresetBotaoMsg('loja')"><i class="fa-solid fa-bag-shopping"></i> Loja Oficial</button>
+                            <button type="button" class="msg-preset-btn" data-key="portal" onclick="togglePresetBotaoMsg('portal')"><i class="fa-solid fa-lightbulb"></i> Ravok Portal</button>
+                            <button type="button" class="msg-preset-btn" data-key="wiki" onclick="togglePresetBotaoMsg('wiki')"><i class="fa-solid fa-book-open"></i> Wiki &amp; Guia</button>
+                            <button type="button" class="msg-preset-btn" data-key="plugins" onclick="togglePresetBotaoMsg('plugins')"><i class="fa-solid fa-puzzle-piece"></i> Plugins</button>
+                            <button type="button" class="msg-preset-btn" data-key="modpack" onclick="togglePresetBotaoMsg('modpack')"><i class="fa-solid fa-box-open"></i> Modpack Base</button>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                            <input type="text" id="msg-btn-label" class="input-dark" style="flex: 1.2; min-width: 150px;" placeholder="Texto do botão (Ex: Ver Novidades)">
+                            <input type="text" id="msg-btn-url" class="input-dark" style="flex: 1.8; min-width: 200px;" placeholder="Link https://...">
+                            <input type="text" id="msg-btn-emoji" class="input-dark" style="width: 86px;" placeholder="Emoji">
+                            <button type="button" onclick="adicionarBotaoCustomMsg()" class="btn btn-sm btn-primary" style="white-space: nowrap;"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
+
+                        <div id="msg-botoes-ativos" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+                    </div>
+
                     <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
                         <button type="button" id="btn-enviar-msg-bot" onclick="enviarMensagemSimples()" class="btn btn-primary" style="flex: 1; min-width: 200px;"><i class="fa-solid fa-paper-plane"></i> Enviar Mensagem no Discord</button>
-                        <button type="button" onclick="limparFormularioMsg()" class="btn btn-sm" style="background: rgba(255,255,255,0.07); color: #fff; padding: 0 18px;"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                        <button type="button" onclick="limparFormularioMsg()" class="btn btn-sm" style="background: rgba(255,255,255,0.08); color: #fff; padding: 0 18px; box-shadow: none;"><i class="fa-solid fa-eraser"></i> Limpar</button>
                     </div>
                 </div>
             </div>
@@ -1613,6 +1677,66 @@
 
         let msgImagemBase64 = null;
         let msgImagemNome = null;
+        let msgBotoesLista = [];
+
+        const MSG_BOTOES_PRESETS = {
+            site:    { key: 'site',    label: 'Site Oficial',  url: 'https://ravok-studios.vercel.app', emoji: '1577520246506524702', icon: '🌐' },
+            loja:    { key: 'loja',    label: 'Loja Oficial',  url: 'https://ravok-studios.vercel.app/loja', emoji: '1575985005904007198', icon: '🛍️' },
+            portal:  { key: 'portal',  label: 'Ravok Portal',  url: 'https://ravok-studios.vercel.app/portal', emoji: '1575984995883950232', icon: '💡' },
+            wiki:    { key: 'wiki',    label: 'Wiki & Guia',   url: 'https://ravok-studios.vercel.app/wiki', emoji: '1575985014586216601', icon: '📖' },
+            plugins: { key: 'plugins', label: 'Plugins',       url: 'https://ravok-studios.vercel.app/plugins', emoji: '1575985040024670432', icon: '🧩' },
+            modpack: { key: 'modpack', label: 'Modpack Base',  url: 'https://ravok-studios.vercel.app/uploads/Ravok-ReinoEscondido-26.3.mrpack', emoji: '1575985014586216601', icon: '📦' }
+        };
+
+        function renderBotoesMsg() {
+            const box = document.getElementById('msg-botoes-ativos');
+            document.querySelectorAll('#msg-botoes-presets .msg-preset-btn').forEach(btn => {
+                const k = btn.getAttribute('data-key');
+                btn.classList.toggle('active', msgBotoesLista.some(b => b.key === k));
+            });
+            if (!box) return;
+            if (!msgBotoesLista.length) {
+                box.innerHTML = '<span style="font-size:0.76rem;color:var(--text-muted);">Nenhum botão adicionado ainda. Clique nos atalhos acima ou adicione um botão customizado.</span>';
+                return;
+            }
+            box.innerHTML = msgBotoesLista.map((b, i) => `
+                <span style="display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.35);font-size:0.78rem;font-weight:700;color:#ffe48f;">
+                    <span>${b.icon || '🔗'} ${b.label}</span>
+                    <button type="button" onclick="removerBotaoMsg(${i})" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:0.85rem;padding:0 2px;" title="Remover"><i class="fa-solid fa-xmark"></i></button>
+                </span>
+            `).join('');
+        }
+
+        function togglePresetBotaoMsg(key) {
+            const idx = msgBotoesLista.findIndex(b => b.key === key);
+            if (idx >= 0) {
+                msgBotoesLista.splice(idx, 1);
+            } else {
+                if (msgBotoesLista.length >= 5) return showToast('Limite máximo de 5 botões por mensagem no Discord!', 'error');
+                msgBotoesLista.push({ ...MSG_BOTOES_PRESETS[key] });
+            }
+            renderBotoesMsg();
+        }
+
+        function adicionarBotaoCustomMsg() {
+            const label = (document.getElementById('msg-btn-label')?.value || '').trim();
+            const url = (document.getElementById('msg-btn-url')?.value || '').trim();
+            const emoji = (document.getElementById('msg-btn-emoji')?.value || '').trim();
+            if (!label || !/^https?:\/\//i.test(url)) {
+                return showToast('Informe o texto do botão e um link válido (https://...)!', 'error');
+            }
+            if (msgBotoesLista.length >= 5) return showToast('Limite máximo de 5 botões por mensagem!', 'error');
+            msgBotoesLista.push({ key: null, label, url, emoji, icon: emoji || '🔗' });
+            document.getElementById('msg-btn-label').value = '';
+            document.getElementById('msg-btn-url').value = '';
+            document.getElementById('msg-btn-emoji').value = '';
+            renderBotoesMsg();
+        }
+
+        function removerBotaoMsg(idx) {
+            msgBotoesLista.splice(idx, 1);
+            renderBotoesMsg();
+        }
 
         function lerArquivoComoDataUrl(file) {
             return new Promise((resolve, reject) => {
@@ -1698,6 +1822,8 @@
             document.getElementById('msg-footer').value = '';
             document.getElementById('msg-thumb').value = '';
             document.getElementById('msg-cargos').value = '';
+            msgBotoesLista = [];
+            renderBotoesMsg();
             limparImagemMsg();
         }
 
@@ -1737,7 +1863,8 @@
                         url_imagem,
                         url_thumb,
                         imagem_base64: msgImagemBase64,
-                        imagem_nome: msgImagemNome
+                        imagem_nome: msgImagemNome,
+                        botoes: msgBotoesLista.map(b => ({ label: b.label, url: b.url, emoji: b.emoji || '' }))
                     })
                 });
                 const d = await r.json().catch(() => ({}));
