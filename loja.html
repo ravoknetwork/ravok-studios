@@ -846,6 +846,17 @@
             line-height: 1.45;
             margin: 0;
         }
+        @media (max-width: 720px) {
+            .shop-hero { padding: 22px 16px !important; border-radius: 18px; }
+            .shop-toolbar { padding: 10px 12px; gap: 10px; }
+            .cat-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+            .cat-tabs::-webkit-scrollbar { display: none; }
+            .cat-tab { flex: 0 0 auto; white-space: nowrap; }
+            .products-grid, .vip-5col-row, .staff-tags-grid { grid-template-columns: 1fr !important; gap: 14px; }
+            .cart-drawer { width: 100vw !important; max-width: 100% !important; }
+            .detail-modal-box { padding: 18px 14px !important; max-height: 92dvh; border-radius: 18px; }
+            .cart-trigger { width: 100%; justify-content: center; }
+        }
     </style>
 </head>
 <body>

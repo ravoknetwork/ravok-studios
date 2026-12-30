@@ -445,6 +445,18 @@
             color: var(--text-2);
             line-height: 1.5;
         }
+        @media (max-width: 680px) {
+            .wiki-wrap { padding: 22px 0 54px; }
+            .wiki-hero { padding: 22px 16px; border-radius: 18px; }
+            .wiki-hero-actions { width: 100%; flex-direction: column; }
+            .wiki-hero-actions .btn-rvk { width: 100%; }
+            .tut-grid, .cmd-grid { grid-template-columns: 1fr !important; gap: 14px; }
+            .claim-demo-box { padding: 16px; gap: 16px; }
+            .cmd-toolbar { padding: 12px; }
+            .cmd-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+            .cmd-tabs::-webkit-scrollbar { display: none; }
+            .cmd-tab { flex: 0 0 auto; white-space: nowrap; }
+        }
     </style>
 </head>
 <body>
